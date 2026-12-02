@@ -4,7 +4,7 @@ node_modules
 .git
 .github
 .DS_Store
-.env.*
+.env.example
 dist
 dist-ssr
 *.local
