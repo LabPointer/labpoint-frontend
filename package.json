@@ -6,12 +6,12 @@
     "#/*": "./src/*"
   },
   "scripts": {
+    "start": "node --env-file .env .output/server/index.mjs",
     "dev": "vite dev --port 3000",
     "dev:host": "vite dev --host --port 3000",
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
-    "prod": "node --env-file .env .output/server/index.mjs",
     "format": "biome format --host --port 8080",
     "lint": "biome lint",
     "check": "biome check",
