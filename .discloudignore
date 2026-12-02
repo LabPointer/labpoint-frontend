@@ -1,13 +1,13 @@
-docs
 node_modules
-src
+.claude
+.output
 .git
 .github
 .DS_Store
+.env.example
 dist
 dist-ssr
 *.local
-.env.example
 .nitro
 .tanstack
 .wrangler
@@ -15,4 +15,3 @@ dist-ssr
 __unconfig*
 todos.json
 package-lock.json
-

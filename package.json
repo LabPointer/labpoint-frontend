@@ -6,12 +6,12 @@
     "#/*": "./src/*"
   },
   "scripts": {
+    "start": "node --env-file .env .output/server/index.mjs",
     "dev": "vite dev --port 3000",
     "dev:host": "vite dev --host --port 3000",
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
-    "prod": "node --env-file .env .output/server/index.mjs",
     "format": "biome format --host --port 8080",
     "lint": "biome lint",
     "check": "biome check",
@@ -46,7 +46,6 @@
     "jspdf-autotable": "latest",
     "lucide-react": "latest",
     "next-themes": "latest",
-    "nitro": "^3.0.261103-rc",
     "openapi-fetch": "latest",
     "react": "latest",
     "react-day-picker": "latest",
@@ -72,12 +71,9 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@vitejs/plugin-react": "latest",
+    "nitro": "npm:nitro-nightly@latest",
     "typescript": "^6.0.3",
     "vite": "latest"
-  },
-  "overrides": {
-    "@types/node": "$@types/node",
-    "typescript": "$typescript"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
