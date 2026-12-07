@@ -535,7 +535,7 @@ export interface paths {
         put?: never;
         /**
          * Entrar
-         * @description Autentica por matrícula e senha e grava o cookie de sessão.
+         * @description Autentica por matrícula e senha, grava o cookie de sessão e devolve um bearer token ML-DSA-65.
          */
         post: {
             parameters: {
@@ -557,7 +557,11 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "text/plain": components["schemas"]["SignInResponseDTO"];
+                        "application/json": components["schemas"]["SignInResponseDTO"];
+                        "text/json": components["schemas"]["SignInResponseDTO"];
+                    };
                 };
                 /** @description Unauthorized */
                 401: {
@@ -4390,6 +4394,12 @@ export interface components {
             password: string;
             /** @default false */
             rememberMe: boolean;
+        };
+        SignInResponseDTO: {
+            accessToken: string;
+            tokenType: string;
+            /** Format: int32 */
+            expiresIn: number | string;
         };
         SignUpRequestDTO: {
             username: string;

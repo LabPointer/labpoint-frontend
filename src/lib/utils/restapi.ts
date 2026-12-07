@@ -3,18 +3,20 @@ import type { components, paths } from "./api";
 
 /**
  * Endereço da API.
- * - Dev (navegador): http(s)://<host da página>:8080, como antes.
+ * - Dev (navegador): VITE_API_URL, ou http(s)://<host da página>:8080.
  * - Produção (navegador): "/api" no próprio domínio do front. A Vercel repassa para o backend (ver vercel.json),
  *   então os cookies de login são do mesmo site do front, sem depender de cookie de terceiros nem de CORS.
  * - Servidor (SSR): VITE_API_URL (URL do backend, ex.: https://labpoint-backend.onrender.com) ou localhost:8080.
  */
 const getBaseUrl = () => {
+  const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
+
   if (typeof window !== "undefined") {
     return import.meta.env.DEV
-      ? `${window.location.protocol}//${window.location.hostname}:8080`
+      ? configuredApiUrl || `${window.location.protocol}//${window.location.hostname}:8080`
       : `${window.location.origin}/api`;
   }
-  return import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+  return configuredApiUrl || "http://localhost:8080";
 };
 
 const client = createClient<paths>({ 
