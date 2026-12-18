@@ -72,7 +72,7 @@
     "@types/react-dom": "latest",
     "@vitejs/plugin-react": "latest",
     "nitro": "npm:nitro-nightly@latest",
-    "typescript": "^6.0.3",
+    "typescript": "latest",
     "vite": "latest"
   },
   "pnpm": {
