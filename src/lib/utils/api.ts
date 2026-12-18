@@ -1445,17 +1445,6 @@ export interface paths {
                         "text/json": components["schemas"]["ErroResponseDTO"];
                     };
                 };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
             };
         };
         put?: never;
@@ -1810,17 +1799,6 @@ export interface paths {
                 };
                 /** @description Bad Request */
                 400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
                     headers: {
                         [name: string]: unknown;
                     };
