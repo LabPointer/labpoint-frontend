@@ -6,18 +6,31 @@ Labpoint é um sistema de agendamento de laboratórios, criado em primeiro momen
 
 
 > [!WARNING]
-> Versão recomendada do [NodeJs](https://nodejs.org/en/download) é 24 LTS ou superior
+> Versão recomendada do [NodeJs](https://nodejs.org/en/download) é 26 LTS ou superior
 >
 > Também é necessario rodar o [labpoint-backend](https://github.com/LabPointer/labpoint-backend) para que a aplicação funcione normalmente para testes.
+
+## Configuração (`.env`)
+
+O frontend usa apenas o arquivo `.env` (copie de `.env.example`):
+
+```env
+HOST=0.0.0.0
+PORT=80
+VITE_API_URL=http://localhost:8080
+```
+
+O navegador sempre chama `/api` na própria origem (`localhost` ou IP da máquina na rede local), e o frontend encaminha as requisições para `VITE_API_URL` (tanto em desenvolvimento quanto em produção).
 
 ## Comandos
 
 Rodar a aplicação:
 
 ```bash
-npm install   # Instala as dependencias
-npm run dev   # Roda a aplicação na porta 3000
-npm run generate:types   # Atualiza a tipagem das rotas do backend para facilitar a requisição
+npm install            # Instala as dependências
+npm run dev            # Roda localmente em http://localhost
+npm run dev:host       # Roda exposto na rede local (http://<ip-da-maquina>)
+npm run generate:types # Atualiza a tipagem das rotas do backend para facilitar a requisição
 ```
 
 > [!WARNING]
