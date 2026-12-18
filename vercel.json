@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://labpoint-backend.onrender.com/:path*"
+      "destination": "https://<url>/:path*"
     }
   ]
 }

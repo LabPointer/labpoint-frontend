@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/account/@me": {
+    "/api/account/@me": {
         parameters: {
             query?: never;
             header?: never;
@@ -56,7 +56,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/account/edit": {
+    "/api/account/edit": {
         parameters: {
             query?: never;
             header?: never;
@@ -148,7 +148,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/account/admin": {
+    "/api/account/admin": {
         parameters: {
             query?: never;
             header?: never;
@@ -218,7 +218,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/account/admin/edit": {
+    "/api/account/admin/edit": {
         parameters: {
             query?: never;
             header?: never;
@@ -317,7 +317,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/account/admin/delete": {
+    "/api/account/admin/delete": {
         parameters: {
             query?: never;
             header?: never;
@@ -406,7 +406,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/sign-up": {
+    "/api/auth/sign-up": {
         parameters: {
             query?: never;
             header?: never;
@@ -461,7 +461,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/confirm-email": {
+    "/api/auth/confirm-email": {
         parameters: {
             query?: never;
             header?: never;
@@ -481,7 +481,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/resend-confirmation": {
+    "/api/auth/resend-confirmation": {
         parameters: {
             query?: never;
             header?: never;
@@ -524,7 +524,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/sign-in": {
+    "/api/auth/sign-in": {
         parameters: {
             query?: never;
             header?: never;
@@ -593,7 +593,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/sign-out": {
+    "/api/auth/sign-out": {
         parameters: {
             query?: never;
             header?: never;
@@ -630,7 +630,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/forgot-password": {
+    "/api/auth/forgot-password": {
         parameters: {
             query?: never;
             header?: never;
@@ -684,7 +684,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/reset-password": {
+    "/api/auth/reset-password": {
         parameters: {
             query?: never;
             header?: never;
@@ -738,7 +738,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/calendar/days": {
+    "/api/calendar/days": {
         parameters: {
             query?: never;
             header?: never;
@@ -794,7 +794,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/calendar/admin/release": {
+    "/api/calendar/admin/release": {
         parameters: {
             query?: never;
             header?: never;
@@ -848,7 +848,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/calendar/admin/affected": {
+    "/api/calendar/admin/affected": {
         parameters: {
             query?: never;
             header?: never;
@@ -892,7 +892,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/calendar/admin/revoke": {
+    "/api/calendar/admin/revoke": {
         parameters: {
             query?: never;
             header?: never;
@@ -958,7 +958,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/calendar/admin/holiday": {
+    "/api/calendar/admin/holiday": {
         parameters: {
             query?: never;
             header?: never;
@@ -1012,7 +1012,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/calendar/admin/holiday/{holidayId}": {
+    "/api/calendar/admin/holiday/{holidayId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1073,7 +1073,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/report": {
+    "/api/report": {
         parameters: {
             query?: never;
             header?: never;
@@ -1137,7 +1137,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/report/resources": {
+    "/api/report/resources": {
         parameters: {
             query?: never;
             header?: never;
@@ -1198,7 +1198,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/token/{token}": {
+    "/api/usage/token/{token}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1263,7 +1263,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/token/{token}/check-in": {
+    "/api/usage/token/{token}/check-in": {
         parameters: {
             query?: never;
             header?: never;
@@ -1330,7 +1330,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/token/{token}/check-out": {
+    "/api/usage/token/{token}/check-out": {
         parameters: {
             query?: never;
             header?: never;
@@ -1397,7 +1397,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/mine": {
+    "/api/usage/mine": {
         parameters: {
             query?: never;
             header?: never;
@@ -1455,7 +1455,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/{usageId}/check-in": {
+    "/api/usage/{usageId}/check-in": {
         parameters: {
             query?: never;
             header?: never;
@@ -1519,7 +1519,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/{usageId}/entries": {
+    "/api/usage/{usageId}/entries": {
         parameters: {
             query?: never;
             header?: never;
@@ -1586,7 +1586,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/{usageId}/check-out": {
+    "/api/usage/{usageId}/check-out": {
         parameters: {
             query?: never;
             header?: never;
@@ -1650,7 +1650,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/reserve/space/{spaceReserveId}": {
+    "/api/usage/reserve/space/{spaceReserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1704,7 +1704,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/reserve/resource/{resourceReserveId}": {
+    "/api/usage/reserve/resource/{resourceReserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1758,7 +1758,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/admin": {
+    "/api/usage/admin": {
         parameters: {
             query?: never;
             header?: never;
@@ -1818,7 +1818,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/admin/{usageId}/entries": {
+    "/api/usage/admin/{usageId}/entries": {
         parameters: {
             query?: never;
             header?: never;
@@ -1885,7 +1885,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/usage/admin/{usageId}/check-out": {
+    "/api/usage/admin/{usageId}/check-out": {
         parameters: {
             query?: never;
             header?: never;
@@ -1952,7 +1952,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource": {
+    "/api/resource": {
         parameters: {
             query?: never;
             header?: never;
@@ -2028,7 +2028,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource/admin/create": {
+    "/api/resource/admin/create": {
         parameters: {
             query?: never;
             header?: never;
@@ -2082,7 +2082,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource/admin/edit": {
+    "/api/resource/admin/edit": {
         parameters: {
             query?: never;
             header?: never;
@@ -2147,7 +2147,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/resource/admin/delete": {
+    "/api/resource/admin/delete": {
         parameters: {
             query?: never;
             header?: never;
@@ -2212,7 +2212,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource-reserve": {
+    "/api/resource-reserve": {
         parameters: {
             query?: never;
             header?: never;
@@ -2286,7 +2286,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource-reserve/availability/{resourceId}": {
+    "/api/resource-reserve/availability/{resourceId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2358,7 +2358,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource-reserve/create/{resourceId}": {
+    "/api/resource-reserve/create/{resourceId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2426,7 +2426,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource-reserve/edit/{resourceReserveId}": {
+    "/api/resource-reserve/edit/{resourceReserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2494,7 +2494,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/resource-reserve/cancel/{resourceReserveId}": {
+    "/api/resource-reserve/cancel/{resourceReserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2555,7 +2555,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource-reserve/admin": {
+    "/api/resource-reserve/admin": {
         parameters: {
             query?: never;
             header?: never;
@@ -2628,7 +2628,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/resource-reserve/admin/edit/{resourceReserveId}": {
+    "/api/resource-reserve/admin/edit/{resourceReserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2695,7 +2695,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/schedule": {
+    "/api/schedule": {
         parameters: {
             query?: never;
             header?: never;
@@ -2765,7 +2765,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/schedule/admin/create": {
+    "/api/schedule/admin/create": {
         parameters: {
             query?: never;
             header?: never;
@@ -2819,7 +2819,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/schedule/admin/edit": {
+    "/api/schedule/admin/edit": {
         parameters: {
             query?: never;
             header?: never;
@@ -2884,7 +2884,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/schedule/admin/delete": {
+    "/api/schedule/admin/delete": {
         parameters: {
             query?: never;
             header?: never;
@@ -2949,7 +2949,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space": {
+    "/api/space": {
         parameters: {
             query?: never;
             header?: never;
@@ -3023,7 +3023,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space/admin/create": {
+    "/api/space/admin/create": {
         parameters: {
             query?: never;
             header?: never;
@@ -3077,7 +3077,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space/admin/edit": {
+    "/api/space/admin/edit": {
         parameters: {
             query?: never;
             header?: never;
@@ -3142,7 +3142,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/space/admin/delete": {
+    "/api/space/admin/delete": {
         parameters: {
             query?: never;
             header?: never;
@@ -3207,7 +3207,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space-reserve": {
+    "/api/space-reserve": {
         parameters: {
             query?: never;
             header?: never;
@@ -3275,7 +3275,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space-reserve/existing-schedules/{spaceId}": {
+    "/api/space-reserve/existing-schedules/{spaceId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3343,7 +3343,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space-reserve/create/{spaceId}": {
+    "/api/space-reserve/create/{spaceId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3421,7 +3421,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space-reserve/edit/{reserveId}": {
+    "/api/space-reserve/edit/{reserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3488,7 +3488,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/space-reserve/cancel/{id}": {
+    "/api/space-reserve/cancel/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3549,7 +3549,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space-reserve/admin": {
+    "/api/space-reserve/admin": {
         parameters: {
             query?: never;
             header?: never;
@@ -3620,7 +3620,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/space-reserve/admin/edit/{reserveId}": {
+    "/api/space-reserve/admin/edit/{reserveId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3687,7 +3687,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/subject": {
+    "/api/subject": {
         parameters: {
             query?: never;
             header?: never;
@@ -3755,7 +3755,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/subject/admin/create": {
+    "/api/subject/admin/create": {
         parameters: {
             query?: never;
             header?: never;
@@ -3809,7 +3809,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/subject/admin/edit": {
+    "/api/subject/admin/edit": {
         parameters: {
             query?: never;
             header?: never;
@@ -3874,7 +3874,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/subject/admin/delete": {
+    "/api/subject/admin/delete": {
         parameters: {
             query?: never;
             header?: never;

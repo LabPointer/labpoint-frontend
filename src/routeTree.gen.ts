@@ -26,6 +26,7 @@ import { Route as PublicForgetPasswordRouteImport } from './routes/_public/forge
 import { Route as PublicResendEmailConfirmationRouteImport } from './routes/_public/resend-email-confirmation'
 import { Route as PublicResetPasswordRouteImport } from './routes/_public/reset-password'
 import { Route as PublicSignUpRouteImport } from './routes/_public/sign-up'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as PrivateAdminManageCalendarRouteImport } from './routes/_private/admin/manage-calendar'
 import { Route as PrivateAdminManageCheckOutRouteImport } from './routes/_private/admin/manage-check-out'
 import { Route as PrivateAdminManageResourceReservesRouteImport } from './routes/_private/admin/manage-resource-reserves'
@@ -122,6 +123,11 @@ const PublicSignUpRoute = PublicSignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => PublicRouteRoute,
 } as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivateAdminManageCalendarRoute =
   PrivateAdminManageCalendarRouteImport.update({
     id: '/manage-calendar',
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/resend-email-confirmation': typeof PublicResendEmailConfirmationRoute
   '/reset-password': typeof PublicResetPasswordRoute
   '/sign-up': typeof PublicSignUpRoute
+  '/api/$': typeof ApiSplatRoute
   '/admin/manage-calendar': typeof PrivateAdminManageCalendarRoute
   '/admin/manage-check-out': typeof PrivateAdminManageCheckOutRoute
   '/admin/manage-resource-reserves': typeof PrivateAdminManageResourceReservesRoute
@@ -231,6 +238,7 @@ export interface FileRoutesByTo {
   '/resend-email-confirmation': typeof PublicResendEmailConfirmationRoute
   '/reset-password': typeof PublicResetPasswordRoute
   '/sign-up': typeof PublicSignUpRoute
+  '/api/$': typeof ApiSplatRoute
   '/admin/manage-calendar': typeof PrivateAdminManageCalendarRoute
   '/admin/manage-check-out': typeof PrivateAdminManageCheckOutRoute
   '/admin/manage-resource-reserves': typeof PrivateAdminManageResourceReservesRoute
@@ -261,6 +269,7 @@ export interface FileRoutesById {
   '/_public/resend-email-confirmation': typeof PublicResendEmailConfirmationRoute
   '/_public/reset-password': typeof PublicResetPasswordRoute
   '/_public/sign-up': typeof PublicSignUpRoute
+  '/api/$': typeof ApiSplatRoute
   '/_public/': typeof PublicIndexRoute
   '/_private/admin/manage-calendar': typeof PrivateAdminManageCalendarRoute
   '/_private/admin/manage-check-out': typeof PrivateAdminManageCheckOutRoute
@@ -292,6 +301,7 @@ export interface FileRouteTypes {
     | '/resend-email-confirmation'
     | '/reset-password'
     | '/sign-up'
+    | '/api/$'
     | '/admin/manage-calendar'
     | '/admin/manage-check-out'
     | '/admin/manage-resource-reserves'
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/resend-email-confirmation'
     | '/reset-password'
     | '/sign-up'
+    | '/api/$'
     | '/admin/manage-calendar'
     | '/admin/manage-check-out'
     | '/admin/manage-resource-reserves'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/_public/resend-email-confirmation'
     | '/_public/reset-password'
     | '/_public/sign-up'
+    | '/api/$'
     | '/_public/'
     | '/_private/admin/manage-calendar'
     | '/_private/admin/manage-check-out'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   PrivateRouteRoute: typeof PrivateRouteRouteWithChildren
   PublicRouteRoute: typeof PublicRouteRouteWithChildren
   UsageRoute: typeof UsageRoute
+  ApiSplatRoute: typeof ApiSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -489,6 +502,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/sign-up'
       preLoaderRoute: typeof PublicSignUpRouteImport
       parentRoute: typeof PublicRouteRoute
+    }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_private/admin/manage-calendar': {
       id: '/_private/admin/manage-calendar'
@@ -654,6 +674,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivateRouteRoute: PrivateRouteRouteWithChildren,
   PublicRouteRoute: PublicRouteRouteWithChildren,
   UsageRoute: UsageRoute,
+  ApiSplatRoute: ApiSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

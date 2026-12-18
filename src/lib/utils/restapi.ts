@@ -1,26 +1,38 @@
 import createClient, { type Middleware } from "openapi-fetch";
 import type { components, paths } from "./api";
 
+type ApiPaths = {
+  [Path in keyof paths as Path extends `/api${infer Route}` ? Route : never]: paths[Path];
+};
+
 /**
  * Endereço da API.
- * - Dev (navegador): VITE_API_URL, ou http(s)://<host da página>:8080.
- * - Produção (navegador): "/api" no próprio domínio do front. A Vercel repassa para o backend (ver vercel.json),
- *   então os cookies de login são do mesmo site do front, sem depender de cookie de terceiros nem de CORS.
- * - Servidor (SSR): VITE_API_URL (URL do backend, ex.: https://labpoint-backend.onrender.com) ou localhost:8080.
+ * - Navegador: usa /api no próprio domínio do front; o Vite ou a Vercel repassa para o backend.
+ * - Servidor (SSR): VITE_API_URL (URL do backend, com ou sem /api) ou localhost:8080.
  */
 const getBaseUrl = () => {
-  const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
-
   if (typeof window !== "undefined") {
-    return import.meta.env.DEV
-      ? configuredApiUrl || `${window.location.protocol}//${window.location.hostname}:8080`
-      : `${window.location.origin}/api`;
+    return window.location.origin;
   }
+
+  const runtimeEnv = typeof process !== "undefined" ? process.env : undefined;
+  const configuredApiUrl = (
+    runtimeEnv?.VITE_API_URL?.trim() ||
+    runtimeEnv?.API_URL?.trim() ||
+    import.meta.env.VITE_API_URL?.trim() ||
+    ""
+  ).replace(/\/+$/, "");
+
   return configuredApiUrl || "http://localhost:8080";
 };
 
-const client = createClient<paths>({ 
-  baseUrl: getBaseUrl(),
+const getApiBaseUrl = () => {
+  const baseUrl = getBaseUrl().replace(/\/+$/, "");
+  return baseUrl.endsWith("/api") ? baseUrl : `${baseUrl}/api`;
+};
+
+const client = createClient<ApiPaths>({
+  baseUrl: getApiBaseUrl(),
   credentials: "include"
 });
 
