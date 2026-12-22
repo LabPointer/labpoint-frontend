@@ -22,7 +22,10 @@ import {
   ManageReserveSearchBar,
   type ReserveFilters,
 } from "@/components/manage-reserves/ManageReserveSearchBar";
-import { ManageReserveTable, reserveColumns } from "@/components/manage-reserves/ManageReserveTable";
+import {
+  ManageReserveTable,
+  reserveColumns,
+} from "@/components/manage-reserves/ManageReserveTable";
 import { sameResources } from "@/components/reserve/ReserveResourcesField";
 import { ColumnChooser } from "@/components/shared/data-table/ColumnChooser";
 import { SelectionExportButton } from "@/components/shared/data-table/SelectionExportButton";
@@ -63,7 +66,9 @@ function RouteComponent() {
         id: Number(r.id),
         title: r.spaces.name,
         subtitle: `${r.account.username} (${r.account.registration}) · ${
-          r.dateFrom === r.dateTo ? formatDay(r.dateFrom) : `${formatDay(r.dateFrom)} a ${formatDay(r.dateTo)}`
+          r.dateFrom === r.dateTo
+            ? formatDay(r.dateFrom)
+            : `${formatDay(r.dateFrom)} a ${formatDay(r.dateTo)}`
         }`,
       })),
     );
@@ -90,16 +95,30 @@ function RouteComponent() {
 
     const startAt = toApiDate(data.range.from);
     const endAt = toApiDate(data.range.to ?? data.range.from);
-    const scheduleIds = data.schedules.map((schedule) => schedule.id).sort((a, b) => a - b);
-    const currentScheduleIds = reserve.schedules.map((schedule) => Number(schedule.id)).sort((a, b) => a - b);
+    const scheduleIds = data.schedules
+      .map((schedule) => schedule.id)
+      .sort((a, b) => a - b);
+    const currentScheduleIds = reserve.schedules
+      .map((schedule) => Number(schedule.id))
+      .sort((a, b) => a - b);
 
-    const datesChanged = startAt !== reserve.dateFrom || endAt !== reserve.dateTo;
-    const schedulesChanged = scheduleIds.join(",") !== currentScheduleIds.join(",");
+    const datesChanged =
+      startAt !== reserve.dateFrom || endAt !== reserve.dateTo;
+    const schedulesChanged =
+      scheduleIds.join(",") !== currentScheduleIds.join(",");
     const statusChanged = data.status !== Number(reserve.status);
-    const resourcesChanged = !sameResources(data.resources, activeAdminLinkedResources(reserve));
+    const resourcesChanged = !sameResources(
+      data.resources,
+      activeAdminLinkedResources(reserve),
+    );
 
     // sem alterações: não há o que enviar (o backend recusa PATCH vazio)
-    if (!datesChanged && !schedulesChanged && !statusChanged && !resourcesChanged) {
+    if (
+      !datesChanged &&
+      !schedulesChanged &&
+      !statusChanged &&
+      !resourcesChanged
+    ) {
       editDialog.close();
       return;
     }
@@ -114,7 +133,10 @@ function RouteComponent() {
           endAt: datesChanged ? endAt : null,
           scheduleIds: schedulesChanged ? scheduleIds : null,
           resources: resourcesChanged
-            ? data.resources.map((resource) => ({ resourceId: resource.id, quantity: resource.quantity }))
+            ? data.resources.map((resource) => ({
+                resourceId: resource.id,
+                quantity: resource.quantity,
+              }))
             : null,
         },
       }),
@@ -126,7 +148,8 @@ function RouteComponent() {
     const reserve = cancelDialog.target;
     if (!reserve) return;
 
-    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id)))) cancelDialog.close();
+    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id))))
+      cancelDialog.close();
   }
 
   return (

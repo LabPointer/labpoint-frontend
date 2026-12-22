@@ -9,7 +9,12 @@ type SelectionExportButtonProps = {
 };
 
 /** Ação contextual da barra da tabela: aparece só com linhas marcadas (exportar os relatórios em PDF). */
-export function SelectionExportButton({ count, isPending = false, onExport, onClear }: SelectionExportButtonProps) {
+export function SelectionExportButton({
+  count,
+  isPending = false,
+  onExport,
+  onClear,
+}: SelectionExportButtonProps) {
   if (count === 0) return null;
   return (
     <div className="flex items-center gap-1">
@@ -23,7 +28,9 @@ export function SelectionExportButton({ count, isPending = false, onExport, onCl
       >
         {/* No celular fica só o ícone e a contagem, para a barra caber sem rolar para os lados. */}
         <FileDown className="size-4" />
-        <span className="hidden sm:inline">{isPending ? "Gerando PDF..." : "Exportar PDF"}</span>
+        <span className="hidden sm:inline">
+          {isPending ? "Gerando PDF..." : "Exportar PDF"}
+        </span>
         <span className="tabular-nums">({count})</span>
       </Button>
       <Button

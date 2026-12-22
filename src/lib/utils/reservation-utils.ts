@@ -1,9 +1,16 @@
 import { addDays, parseISO } from "date-fns";
 import type { CalendarEvent } from "#/components/reui/event-calendar/event-calendar-types.tsx";
-import { RESERVE_STATUS, type Reserve, statusFromNumber } from "#/lib/queries/reserves";
+import {
+  RESERVE_STATUS,
+  type Reserve,
+  statusFromNumber,
+} from "#/lib/queries/reserves";
 import type { ResourceReserve } from "#/lib/queries/resource-reserves";
 import { sortSchedules } from "#/lib/queries/schedules";
-import type { ReservationEventData, ReservationStatus } from "#/lib/types/reservation-types";
+import type {
+  ReservationEventData,
+  ReservationStatus,
+} from "#/lib/types/reservation-types";
 
 // ---------------------------------------------------------------------------
 // Status → Cor (CSS var do Tailwind)
@@ -38,12 +45,24 @@ export function statusLabel(status: ReservationStatus): string {
 }
 
 /** Todos os status, na ordem em que aparecem nos filtros. */
-export const RESERVE_STATUS_LIST: ReservationStatus[] = ["BOOKING", "CONFIRMED", "CANCELED", "REJECTED", "BLOCKED"];
+export const RESERVE_STATUS_LIST: ReservationStatus[] = [
+  "BOOKING",
+  "CONFIRMED",
+  "CANCELED",
+  "REJECTED",
+  "BLOCKED",
+];
 
 /** Opções de um filtro de status único (`undefined` = todos), com o valor numérico de `EReserveStatus`. */
-export const reserveStatusFilterOptions: { label: string; value: number | undefined }[] = [
+export const reserveStatusFilterOptions: {
+  label: string;
+  value: number | undefined;
+}[] = [
   { label: "Todos os status", value: undefined },
-  ...RESERVE_STATUS_LIST.map((key) => ({ label: STATUS_LABEL_MAP[key], value: RESERVE_STATUS[key] })),
+  ...RESERVE_STATUS_LIST.map((key) => ({
+    label: STATUS_LABEL_MAP[key],
+    value: RESERVE_STATUS[key],
+  })),
 ];
 
 // ---------------------------------------------------------------------------
@@ -52,13 +71,21 @@ export const reserveStatusFilterOptions: { label: string; value: number | undefi
 
 export function statusVariantClass(status: ReservationStatus): string {
   const map: Record<ReservationStatus, string> = {
-    BOOKING: "bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30",
-    CONFIRMED: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
-    CANCELED: "bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/30",
-    REJECTED: "bg-orange-500/20 text-orange-600 dark:text-orange-400 border-orange-500/30",
-    BLOCKED: "bg-blue-500/20 text-blue-600 dark:text-blue-400 border-blue-500/30",
+    BOOKING:
+      "bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30",
+    CONFIRMED:
+      "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+    CANCELED:
+      "bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/30",
+    REJECTED:
+      "bg-orange-500/20 text-orange-600 dark:text-orange-400 border-orange-500/30",
+    BLOCKED:
+      "bg-blue-500/20 text-blue-600 dark:text-blue-400 border-blue-500/30",
   };
-  return map[status] ?? "bg-slate-500/20 text-slate-600 dark:text-slate-400 border-slate-500/30";
+  return (
+    map[status] ??
+    "bg-slate-500/20 text-slate-600 dark:text-slate-400 border-slate-500/30"
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -102,7 +129,9 @@ function reserveToEvent(reserve: Reserve): CalendarEvent<ReservationEventData> {
 }
 
 /** Reserva avulsa de recurso (sem sala): vira um card próprio no calendário. */
-function resourceReserveToEvent(reserve: ResourceReserve): CalendarEvent<ReservationEventData> {
+function resourceReserveToEvent(
+  reserve: ResourceReserve,
+): CalendarEvent<ReservationEventData> {
   const status = statusFromNumber(reserve.status);
 
   return {
@@ -124,7 +153,13 @@ function resourceReserveToEvent(reserve: ResourceReserve): CalendarEvent<Reserva
       schedules: sortSchedules(reserve.schedules),
       reservedDateFrom: reserve.dateFrom,
       reservedDateTo: reserve.dateTo,
-      resources: [{ name: reserve.resource.name, quantity: Number(reserve.quantity), status }],
+      resources: [
+        {
+          name: reserve.resource.name,
+          quantity: Number(reserve.quantity),
+          status,
+        },
+      ],
     },
   };
 }
@@ -139,6 +174,8 @@ export function reservesToCalendarEvents(
 ): CalendarEvent<ReservationEventData>[] {
   return [
     ...reserves.map(reserveToEvent),
-    ...resourceReserves.filter((reserve) => !reserve.spaceReserve).map(resourceReserveToEvent),
+    ...resourceReserves
+      .filter((reserve) => !reserve.spaceReserve)
+      .map(resourceReserveToEvent),
   ];
 }

@@ -25,10 +25,18 @@ const formSchema = z.object({
 interface SignInFormProps {
   isLoading: boolean;
   isRedirecting: boolean;
-  onFormSubmit: (registration: string, password: string, rememberMe: boolean) => Promise<void>;
+  onFormSubmit: (
+    registration: string,
+    password: string,
+    rememberMe: boolean,
+  ) => Promise<void>;
 }
 
-export function SignInForm({ onFormSubmit, isLoading, isRedirecting }: SignInFormProps) {
+export function SignInForm({
+  onFormSubmit,
+  isLoading,
+  isRedirecting,
+}: SignInFormProps) {
   const LinkButton = createLink(Button);
   const isDisabled = isRedirecting || isLoading;
 
@@ -46,7 +54,11 @@ export function SignInForm({ onFormSubmit, isLoading, isRedirecting }: SignInFor
       description="Use sua matrícula institucional para acessar o sistema."
       footer={
         <Field orientation="vertical">
-          <SubmitButton form="sign-in-form" isLoading={isLoading} disabled={isDisabled}>
+          <SubmitButton
+            form="sign-in-form"
+            isLoading={isLoading}
+            disabled={isDisabled}
+          >
             Entrar
           </SubmitButton>
           <LinkButton
@@ -121,7 +133,8 @@ export function SignInForm({ onFormSubmit, isLoading, isRedirecting }: SignInFor
           <form.Field
             name="rememberMe"
             children={(field) => {
-              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              const isInvalid =
+                field.state.meta.isTouched && !field.state.meta.isValid;
               return (
                 <Field data-invalid={isInvalid}>
                   <div className="flex items-center space-x-2">
@@ -129,7 +142,9 @@ export function SignInForm({ onFormSubmit, isLoading, isRedirecting }: SignInFor
                       disabled={isDisabled}
                       id={field.name}
                       checked={field.state.value}
-                      onCheckedChange={(checked) => field.handleChange(checked === true)}
+                      onCheckedChange={(checked) =>
+                        field.handleChange(checked === true)
+                      }
                       onBlur={field.handleBlur}
                     />
                     <Label htmlFor={field.name}>Lembrar-me</Label>

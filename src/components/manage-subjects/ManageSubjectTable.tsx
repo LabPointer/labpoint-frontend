@@ -7,7 +7,13 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
 
 export const subjectColumns: DataColumn<Subject>[] = [
-  { id: "name", label: "Nome", hideable: false, cellClassName: "font-bold", cell: (subject) => subject.name },
+  {
+    id: "name",
+    label: "Nome",
+    hideable: false,
+    cellClassName: "font-bold",
+    cell: (subject) => subject.name,
+  },
   {
     id: "status",
     label: "Status",
@@ -25,7 +31,12 @@ type ManageSubjectTableProps = {
   onDelete: (subject: Subject) => void;
 };
 
-export function ManageSubjectTable({ subjects, columns, onEdit, onDelete }: ManageSubjectTableProps) {
+export function ManageSubjectTable({
+  subjects,
+  columns,
+  onEdit,
+  onDelete,
+}: ManageSubjectTableProps) {
   return (
     <DataTable
       rows={subjects}
@@ -35,10 +46,18 @@ export function ManageSubjectTable({ subjects, columns, onEdit, onDelete }: Mana
       caption="Lista de matérias."
       actions={(subject) => (
         <>
-          <Button variant="outline" size="icon" aria-label={`Editar ${subject.name}`} onClick={() => onEdit(subject)}>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label={`Editar ${subject.name}`}
+            onClick={() => onEdit(subject)}
+          >
             <Pencil className="size-4" />
           </Button>
-          <DeleteButton label={`Excluir ${subject.name}`} onClick={() => onDelete(subject)} />
+          <DeleteButton
+            label={`Excluir ${subject.name}`}
+            onClick={() => onDelete(subject)}
+          />
         </>
       )}
     />

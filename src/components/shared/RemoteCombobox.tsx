@@ -14,7 +14,10 @@ import {
 } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
 
-export type RemoteOption<TId extends number | string = number> = { id: TId; name: string };
+export type RemoteOption<TId extends number | string = number> = {
+  id: TId;
+  name: string;
+};
 
 type CommonProps<TId extends number | string = number> = {
   id: string;
@@ -29,7 +32,11 @@ type CommonProps<TId extends number | string = number> = {
   className?: string;
 };
 
-function emptyMessage({ isLoading, isError, emptyText }: Pick<CommonProps, "isLoading" | "isError" | "emptyText">) {
+function emptyMessage({
+  isLoading,
+  isError,
+  emptyText,
+}: Pick<CommonProps, "isLoading" | "isError" | "emptyText">) {
   if (isError) return "Erro ao carregar opções.";
   if (isLoading) return "Carregando...";
   return emptyText ?? "Nenhum resultado encontrado.";
@@ -62,7 +69,10 @@ export function RemoteCombobox({
     () => (anyLabel ? { id: ANY_ID, name: anyLabel } : undefined),
     [anyLabel],
   );
-  const items = useMemo(() => (anyOption ? [anyOption, ...options] : [...options]), [anyOption, options]);
+  const items = useMemo(
+    () => (anyOption ? [anyOption, ...options] : [...options]),
+    [anyOption, options],
+  );
   const selected = value ?? anyOption ?? null;
 
   return (
@@ -75,7 +85,9 @@ export function RemoteCombobox({
       <Combobox
         items={items}
         value={selected}
-        onValueChange={(option) => onValueChange(!option || option.id === ANY_ID ? undefined : option)}
+        onValueChange={(option) =>
+          onValueChange(!option || option.id === ANY_ID ? undefined : option)
+        }
         itemToStringLabel={(option) => option.name}
         isItemEqualToValue={(a, b) => a.id === b.id}
         // a busca é feita no servidor: desliga o filtro local do base-ui
@@ -87,9 +99,16 @@ export function RemoteCombobox({
           if (!open) onSearchChange("");
         }}
       >
-        <ComboboxInput id={id} placeholder={placeholder ?? anyLabel} className="w-full" showClear={false} />
+        <ComboboxInput
+          id={id}
+          placeholder={placeholder ?? anyLabel}
+          className="w-full"
+          showClear={false}
+        />
         <ComboboxContent>
-          <ComboboxEmpty>{emptyMessage({ isLoading, isError, emptyText })}</ComboboxEmpty>
+          <ComboboxEmpty>
+            {emptyMessage({ isLoading, isError, emptyText })}
+          </ComboboxEmpty>
           <ComboboxList>
             {(option: RemoteOption) => (
               <ComboboxItem key={option.id} value={option}>
@@ -103,7 +122,10 @@ export function RemoteCombobox({
   );
 }
 
-type MultiProps<TId extends number | string> = Omit<CommonProps<TId>, "onSearchChange"> & {
+type MultiProps<TId extends number | string> = Omit<
+  CommonProps<TId>,
+  "onSearchChange"
+> & {
   value: RemoteOption<TId>[];
   onValueChange: (value: RemoteOption<TId>[]) => void;
   /** Sem `onSearchChange` o filtro é feito localmente (listas pequenas e já carregadas). */
@@ -165,13 +187,18 @@ export function RemoteMultiCombobox<TId extends number | string = number>({
                 {selected.map((option) => (
                   <ComboboxChip key={option.id}>{option.name}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput id={id} placeholder={selected.length > 0 ? "" : placeholder} />
+                <ComboboxChipsInput
+                  id={id}
+                  placeholder={selected.length > 0 ? "" : placeholder}
+                />
               </Fragment>
             )}
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>{emptyMessage({ isLoading, isError, emptyText })}</ComboboxEmpty>
+          <ComboboxEmpty>
+            {emptyMessage({ isLoading, isError, emptyText })}
+          </ComboboxEmpty>
           <ComboboxList>
             {(option: RemoteOption<TId>) => (
               <ComboboxItem key={option.id} value={option}>

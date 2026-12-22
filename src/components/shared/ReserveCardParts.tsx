@@ -60,7 +60,11 @@ export function AvailabilityBadge({
           : "border-rose-500/30 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300",
       )}
     >
-      {available ? <CircleCheck aria-hidden="true" /> : <UnavailableIcon aria-hidden="true" />}
+      {available ? (
+        <CircleCheck aria-hidden="true" />
+      ) : (
+        <UnavailableIcon aria-hidden="true" />
+      )}
       {available ? availableLabel : unavailableLabel}
     </Badge>
   );
@@ -76,17 +80,35 @@ type ReserveCardStatProps = {
 };
 
 /** Número de destaque do card (capacidade, unidades). Use dentro de um `<dl>`. */
-export function ReserveCardStat({ icon, label, value, unit, children }: ReserveCardStatProps) {
+export function ReserveCardStat({
+  icon,
+  label,
+  value,
+  unit,
+  children,
+}: ReserveCardStatProps) {
   return (
     <div className="flex items-center gap-2.5 rounded-lg bg-neutral-100/70 px-3 py-2 dark:bg-white/5">
-      <span className="text-violet-600 dark:text-violet-400 [&_svg]:size-4" aria-hidden="true">
+      <span
+        className="text-violet-600 dark:text-violet-400 [&_svg]:size-4"
+        aria-hidden="true"
+      >
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <dt className="text-xs leading-none tracking-wide text-neutral-500 uppercase dark:text-neutral-400">{label}</dt>
+        <dt className="text-xs leading-none tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
+          {label}
+        </dt>
         <dd className="mt-1 leading-none">
-          <span className="text-lg font-bold text-neutral-900 tabular-nums dark:text-neutral-100">{value}</span>
-          {unit && <span className="text-xs text-neutral-500 dark:text-neutral-400"> {unit}</span>}
+          <span className="text-lg font-bold text-neutral-900 tabular-nums dark:text-neutral-100">
+            {value}
+          </span>
+          {unit && (
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">
+              {" "}
+              {unit}
+            </span>
+          )}
           {children}
         </dd>
       </div>
@@ -95,12 +117,18 @@ export function ReserveCardStat({ icon, label, value, unit, children }: ReserveC
 }
 
 /** Descrição curta (3 linhas); o texto inteiro aparece ao passar o mouse. */
-export function ReserveCardDescription({ text }: { text: string | null | undefined }) {
+export function ReserveCardDescription({
+  text,
+}: {
+  text: string | null | undefined;
+}) {
   return (
     <p
       className={cn(
         "line-clamp-3 text-sm leading-relaxed",
-        text ? "text-neutral-600 dark:text-neutral-300" : "text-neutral-400 italic dark:text-neutral-500",
+        text
+          ? "text-neutral-600 dark:text-neutral-300"
+          : "text-neutral-400 italic dark:text-neutral-500",
       )}
       title={text || undefined}
     >
@@ -110,7 +138,10 @@ export function ReserveCardDescription({ text }: { text: string | null | undefin
 }
 
 /** Botão principal do card, com o nome do item no rótulo acessível. */
-export function ReserveCardButton({ itemName, ...props }: ComponentProps<typeof Button> & { itemName: string }) {
+export function ReserveCardButton({
+  itemName,
+  ...props
+}: ComponentProps<typeof Button> & { itemName: string }) {
   return (
     <Button
       className="h-10 w-full rounded-xl bg-[#5925dc] font-medium text-white shadow-sm transition-colors hover:bg-[#4b1ec0]"

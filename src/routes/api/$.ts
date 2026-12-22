@@ -31,10 +31,56 @@ function getBackendBaseUrl(): string {
   return configured.replace(/\/+$/, "").replace(/\/api$/, "");
 }
 
-async function proxyApiRequest(request: Request, splat: string): Promise<Response> {
+function getSetCookieHeaders(headers: Headers): string[] {
+  if (typeof headers.getSetCookie === "function") {
+    return headers.getSetCookie();
+  }
+
+  const combinedHeader = headers.get("set-cookie");
+  return combinedHeader
+    ? combinedHeader.split(/,(?=\s*[^;,\s=]+\s*=)/)
+    : [];
+}
+
+function normalizeAuthInfoCookie(cookie: string, requestUrl: URL): string {
+  const [cookiePair, ...attributes] = cookie.split(";");
+  if (!cookiePair || cookiePair.split("=")[0].trim() !== "auth-info") {
+    return cookie;
+  }
+
+  const frontendAttributes = attributes.filter((attribute) => {
+    const name = attribute.trim().split("=")[0].toLowerCase();
+    return (
+      name !== "path" &&
+      name !== "domain" &&
+      !(name === "secure" && requestUrl.protocol !== "https:")
+    );
+  });
+
+  frontendAttributes.push(" Path=/");
+  return [cookiePair, ...frontendAttributes].join(";");
+}
+
+async function proxyApiRequest(
+  request: Request,
+  splat: string,
+): Promise<Response> {
   const incomingUrl = new URL(request.url);
   const pathSuffix = splat ? `/${splat.replace(/^\/+/, "")}` : "";
   const targetUrl = `${getBackendBaseUrl()}/api${pathSuffix}${incomingUrl.search}`;
+  let cancellationLogged = false;
+  const logClientCancellation = () => {
+    if (cancellationLogged) {
+      return;
+    }
+
+    cancellationLogged = true;
+    console.info(
+      `[api-proxy] Client cancelled ${request.method} ${targetUrl}`,
+    );
+  };
+  const respondToClientCancellation = () =>
+    new Response(null, { status: 499 });
 
   const headers = new Headers();
   request.headers.forEach((value, key) => {
@@ -45,11 +91,21 @@ async function proxyApiRequest(request: Request, splat: string): Promise<Respons
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
 
+  if (request.signal.aborted) {
+    logClientCancellation();
+    return respondToClientCancellation();
+  }
+
+  request.signal.addEventListener("abort", logClientCancellation, {
+    once: true,
+  });
+
   try {
     const upstream = await fetch(targetUrl, {
       method: request.method,
       headers,
       body: hasBody ? request.body : undefined,
+      signal: request.signal,
       redirect: "manual",
       ...(hasBody ? { duplex: "half" } : {}),
     } as RequestInit);
@@ -63,12 +119,12 @@ async function proxyApiRequest(request: Request, splat: string): Promise<Respons
       responseHeaders.set(key, value);
     });
 
-    const setCookies =
-      typeof upstream.headers.getSetCookie === "function"
-        ? upstream.headers.getSetCookie()
-        : [];
+    const setCookies = getSetCookieHeaders(upstream.headers);
     for (const cookie of setCookies) {
-      responseHeaders.append("set-cookie", cookie);
+      responseHeaders.append(
+        "set-cookie",
+        normalizeAuthInfoCookie(cookie, incomingUrl),
+      );
     }
 
     return new Response(upstream.body, {
@@ -77,7 +133,15 @@ async function proxyApiRequest(request: Request, splat: string): Promise<Respons
       headers: responseHeaders,
     });
   } catch (error) {
-    console.error(`[api-proxy] Failed to reach backend at ${targetUrl}:`, error);
+    if (request.signal.aborted) {
+      logClientCancellation();
+      return respondToClientCancellation();
+    }
+
+    console.error(
+      `[api-proxy] Failed to reach backend at ${targetUrl}:`,
+      error,
+    );
     return Response.json(
       { message: "Não foi possível conectar ao backend.", target: targetUrl },
       { status: 502 },
@@ -88,13 +152,20 @@ async function proxyApiRequest(request: Request, splat: string): Promise<Respons
 export const Route = createFileRoute("/api/$")({
   server: {
     handlers: {
-      GET: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
-      POST: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
-      PUT: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
-      PATCH: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
-      DELETE: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
-      OPTIONS: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
-      HEAD: ({ request, params }) => proxyApiRequest(request, params._splat ?? ""),
+      GET: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
+      POST: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
+      PUT: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
+      PATCH: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
+      DELETE: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
+      OPTIONS: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
+      HEAD: ({ request, params }) =>
+        proxyApiRequest(request, params._splat ?? ""),
     },
   },
 });

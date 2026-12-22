@@ -2,9 +2,19 @@ import { useForm, useStore } from "@tanstack/react-form";
 import z from "zod";
 import { BooleanField } from "@/components/shared/BooleanField";
 import { FormDialog } from "@/components/shared/FormDialog";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group";
 
 export type ResourceFormData = {
   name: string;
@@ -38,16 +48,27 @@ const QUANTITY_MAX = 100000;
 
 const nameRule = z.string().max(100, "Nome deve ter no máximo 100 caracteres.");
 const sharedRules = {
-  description: z.string().max(DESCRIPTION_MAX, `Descrição deve ter no máximo ${DESCRIPTION_MAX} caracteres.`),
+  description: z
+    .string()
+    .max(
+      DESCRIPTION_MAX,
+      `Descrição deve ter no máximo ${DESCRIPTION_MAX} caracteres.`,
+    ),
   enabled: z.boolean(),
   reservable: z.boolean(),
   quantity: z.number(),
 };
 
 /** Quantidade só é obrigatória (inteiro ≥ 1) quando o recurso é reservável. */
-function quantityRule(value: { reservable: boolean; quantity: number }, ctx: z.RefinementCtx) {
+function quantityRule(
+  value: { reservable: boolean; quantity: number },
+  ctx: z.RefinementCtx,
+) {
   const { reservable, quantity } = value;
-  if (reservable && (!Number.isInteger(quantity) || quantity < 1 || quantity > QUANTITY_MAX)) {
+  if (
+    reservable &&
+    (!Number.isInteger(quantity) || quantity < 1 || quantity > QUANTITY_MAX)
+  ) {
     ctx.addIssue({
       code: "custom",
       path: ["quantity"],
@@ -56,11 +77,21 @@ function quantityRule(value: { reservable: boolean; quantity: number }, ctx: z.R
   }
 }
 
-const createSchema = z.object({ name: nameRule.min(1, "Nome é obrigatório."), ...sharedRules }).superRefine(quantityRule);
-const editSchema = z.object({ name: nameRule, ...sharedRules }).superRefine(quantityRule);
+const createSchema = z
+  .object({ name: nameRule.min(1, "Nome é obrigatório."), ...sharedRules })
+  .superRefine(quantityRule);
+const editSchema = z
+  .object({ name: nameRule, ...sharedRules })
+  .superRefine(quantityRule);
 
 /** Dialog único de criação/edição. O pai deve remontá-lo (`key`) a cada abertura. */
-export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }: ManageResourceDialogProps) {
+export function ManageResourceDialog({
+  mode,
+  resource,
+  open,
+  onClose,
+  onSubmit,
+}: ManageResourceDialogProps) {
   const isEdit = mode === "edit";
 
   const form = useForm({
@@ -73,7 +104,11 @@ export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }
     },
     validators: { onSubmit: isEdit ? editSchema : createSchema },
     onSubmit: async ({ value }) => {
-      await onSubmit({ ...value, name: value.name.trim(), description: value.description.trim() });
+      await onSubmit({
+        ...value,
+        name: value.name.trim(),
+        description: value.description.trim(),
+      });
     },
   });
 
@@ -101,7 +136,8 @@ export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }
     >
       <form.Field name="name">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -112,7 +148,11 @@ export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }
                 onBlur={field.handleBlur}
                 onChange={(event) => field.handleChange(event.target.value)}
                 aria-invalid={isInvalid}
-                placeholder={isEdit ? `Nome atual: ${resource?.name ?? ""}` : "Nome do recurso..."}
+                placeholder={
+                  isEdit
+                    ? `Nome atual: ${resource?.name ?? ""}`
+                    : "Nome do recurso..."
+                }
                 autoComplete="off"
               />
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -123,10 +163,13 @@ export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }
 
       <form.Field name="description">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor="resource-description">Descrição (opcional)</FieldLabel>
+              <FieldLabel htmlFor="resource-description">
+                Descrição (opcional)
+              </FieldLabel>
               <InputGroup>
                 <InputGroupTextarea
                   id="resource-description"
@@ -167,7 +210,8 @@ export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }
       {reservable && (
         <form.Field name="quantity">
           {(field) => {
-            const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+            const isInvalid =
+              field.state.meta.isTouched && !field.state.meta.isValid;
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor="resource-quantity">Quantidade</FieldLabel>
@@ -178,12 +222,18 @@ export function ManageResourceDialog({ mode, resource, open, onClose, onSubmit }
                   min={1}
                   max={QUANTITY_MAX}
                   step={1}
-                  value={Number.isNaN(field.state.value) ? "" : field.state.value}
+                  value={
+                    Number.isNaN(field.state.value) ? "" : field.state.value
+                  }
                   onBlur={field.handleBlur}
-                  onChange={(event) => field.handleChange(event.target.valueAsNumber)}
+                  onChange={(event) =>
+                    field.handleChange(event.target.valueAsNumber)
+                  }
                   aria-invalid={isInvalid}
                 />
-                <FieldDescription>Unidades disponíveis para reserva ao mesmo tempo.</FieldDescription>
+                <FieldDescription>
+                  Unidades disponíveis para reserva ao mesmo tempo.
+                </FieldDescription>
                 {isInvalid && <FieldError errors={field.state.meta.errors} />}
               </Field>
             );

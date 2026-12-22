@@ -22,7 +22,13 @@ type SpaceInfoDialogProps = {
  * Dialog (e não popover) para "ver mais info": em telas pequenas um popover fica espremido
  * ou sai da tela, enquanto o dialog ocupa a largura útil e rola o conteúdo.
  */
-export function SpaceInfoDialog({ open, onClose, title, description, children }: SpaceInfoDialogProps) {
+export function SpaceInfoDialog({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+}: SpaceInfoDialogProps) {
   return (
     <Dialog
       open={open}
@@ -37,7 +43,9 @@ export function SpaceInfoDialog({ open, onClose, title, description, children }:
         </DialogHeader>
         <div className="text-sm">{children}</div>
         <DialogFooter className="flex border-t bg-transparent">
-          <DialogClose render={<Button type="button" variant="outline" />}>Fechar</DialogClose>
+          <DialogClose render={<Button type="button" variant="outline" />}>
+            Fechar
+          </DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

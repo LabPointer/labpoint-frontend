@@ -31,7 +31,11 @@ export const resourceColumns: DataColumn<Resource, ResourceTableContext>[] = [
     cellClassName: "text-center",
     cell: (resource, { onDescription }) =>
       resource.description ? (
-        <IconCountButton icon={Info} label="Ver descrição" onClick={() => onDescription(resource)} />
+        <IconCountButton
+          icon={Info}
+          label="Ver descrição"
+          onClick={() => onDescription(resource)}
+        />
       ) : (
         <span className="text-muted-foreground">—</span>
       ),
@@ -43,7 +47,11 @@ export const resourceColumns: DataColumn<Resource, ResourceTableContext>[] = [
     headClassName: "text-center",
     cellClassName: "text-center",
     cell: (resource) =>
-      resource.reservable ? <InfoBadge>Reservável</InfoBadge> : <InfoBadge className={fixedBadgeClass}>Fixo</InfoBadge>,
+      resource.reservable ? (
+        <InfoBadge>Reservável</InfoBadge>
+      ) : (
+        <InfoBadge className={fixedBadgeClass}>Fixo</InfoBadge>
+      ),
   },
   {
     id: "quantity",
@@ -69,10 +77,18 @@ type ManageResourceTableProps = {
   onDelete: (resource: Resource) => void;
 };
 
-export function ManageResourceTable({ resources, columns, onEdit, onDelete }: ManageResourceTableProps) {
+export function ManageResourceTable({
+  resources,
+  columns,
+  onEdit,
+  onDelete,
+}: ManageResourceTableProps) {
   const description = useFormDialog<Resource>();
   const openDescription = description.open;
-  const context = useMemo<ResourceTableContext>(() => ({ onDescription: openDescription }), [openDescription]);
+  const context = useMemo<ResourceTableContext>(
+    () => ({ onDescription: openDescription }),
+    [openDescription],
+  );
   const target = description.target;
 
   return (
@@ -84,7 +100,9 @@ export function ManageResourceTable({ resources, columns, onEdit, onDelete }: Ma
           title={`Descrição · ${target.name}`}
           description="Descrição do recurso."
         >
-          <p className="whitespace-pre-wrap wrap-break-word">{target.description}</p>
+          <p className="whitespace-pre-wrap wrap-break-word">
+            {target.description}
+          </p>
         </InfoDialog>
       )}
 
@@ -104,7 +122,10 @@ export function ManageResourceTable({ resources, columns, onEdit, onDelete }: Ma
             >
               <Pencil className="size-4" />
             </Button>
-            <DeleteButton label={`Excluir ${resource.name}`} onClick={() => onDelete(resource)} />
+            <DeleteButton
+              label={`Excluir ${resource.name}`}
+              onClick={() => onDelete(resource)}
+            />
           </>
         )}
       />

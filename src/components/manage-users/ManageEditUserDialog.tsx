@@ -28,20 +28,35 @@ export type ManageEditUserDialogProps = {
 };
 
 const formSchema = z.object({
-  username: z.string().min(1, "Nome é obrigatório.").max(100, "Nome deve ter no máximo 100 caracteres."),
-  registration: z.string().min(1, "Matrícula é obrigatória.").max(30, "Matrícula deve ter no máximo 30 caracteres."),
+  username: z
+    .string()
+    .min(1, "Nome é obrigatório.")
+    .max(100, "Nome deve ter no máximo 100 caracteres."),
+  registration: z
+    .string()
+    .min(1, "Matrícula é obrigatória.")
+    .max(30, "Matrícula deve ter no máximo 30 caracteres."),
   role: z.number(),
   subject: z.object({ id: z.number(), name: z.string() }).or(z.undefined()),
   enabled: z.boolean(),
 });
 
-const roleOptions = ROLE_LABELS.map((label, index) => ({ label, value: index }));
+const roleOptions = ROLE_LABELS.map((label, index) => ({
+  label,
+  value: index,
+}));
 
 /**
  * Os valores iniciais vêm da conta selecionada. Para o formulário refletir outra conta,
  * o pai deve remontar o componente (`key`) a cada abertura.
  */
-export function ManageEditUserDialog({ account, viewerRole, open, onClose, onSubmit }: ManageEditUserDialogProps) {
+export function ManageEditUserDialog({
+  account,
+  viewerRole,
+  open,
+  onClose,
+  onSubmit,
+}: ManageEditUserDialogProps) {
   // Regras (também validadas no backend): só o Root altera cargos; ativar/desativar a conta exige
   // cargo superior ao do usuário editado.
   const canChangeRole = viewerRole === ROLE_RANK.Root;
@@ -52,7 +67,9 @@ export function ManageEditUserDialog({ account, viewerRole, open, onClose, onSub
     username: account.username,
     registration: account.registration,
     role: account.role,
-    subject: subject ? { id: Number(subject.id), name: subject.name } : (undefined as RemoteOption | undefined),
+    subject: subject
+      ? { id: Number(subject.id), name: subject.name }
+      : (undefined as RemoteOption | undefined),
     enabled: account.enabled,
   };
 
@@ -83,7 +100,8 @@ export function ManageEditUserDialog({ account, viewerRole, open, onClose, onSub
     >
       <form.Field name="username">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -104,7 +122,8 @@ export function ManageEditUserDialog({ account, viewerRole, open, onClose, onSub
 
       <form.Field name="registration">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={field.name}>Matrícula</FieldLabel>
@@ -135,7 +154,9 @@ export function ManageEditUserDialog({ account, viewerRole, open, onClose, onSub
               disabled={!canChangeRole}
             />
             {!canChangeRole && (
-              <p className="text-xs text-muted-foreground">Somente o administrador geral (Root) pode alterar cargos.</p>
+              <p className="text-xs text-muted-foreground">
+                Somente o administrador geral (Root) pode alterar cargos.
+              </p>
             )}
           </div>
         )}

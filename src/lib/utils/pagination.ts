@@ -15,7 +15,10 @@ export type Paged<T> = { items: T[]; hasNext: boolean };
  * A requisição pede `limit + 1` itens: o item extra não é exibido, serve só para saber se existe próxima página.
  * Aqui ele é descartado e vira `hasNext`.
  */
-export function toPaged<T>(rows: readonly T[] | undefined, limit: number): Paged<T> {
+export function toPaged<T>(
+  rows: readonly T[] | undefined,
+  limit: number,
+): Paged<T> {
   const list = rows ?? [];
   return { items: list.slice(0, limit), hasNext: list.length > limit };
 }
@@ -24,7 +27,10 @@ export function toPaged<T>(rows: readonly T[] | undefined, limit: number): Paged
  * Para endpoints que (ainda) não têm Limit/Offset no backend: recebe a lista completa e pagina no cliente,
  * com a mesma regra do `limit + 1`.
  */
-export function paginateLocal<T>(rows: readonly T[] | undefined, { page, limit }: { page: number; limit: number }) {
+export function paginateLocal<T>(
+  rows: readonly T[] | undefined,
+  { page, limit }: { page: number; limit: number },
+) {
   const start = page * limit;
   return toPaged(rows?.slice(start, start + limit + 1), limit);
 }

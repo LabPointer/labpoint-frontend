@@ -3,7 +3,12 @@ import { ptBR } from "date-fns/locale";
 import { CalendarDays, Clock, FileText, Pencil, X } from "lucide-react";
 import { useMemo } from "react";
 import { statusFromNumber } from "#/lib/queries/reserves";
-import { hhmm, type Schedule, shiftLabels, sortSchedules } from "#/lib/queries/schedules";
+import {
+  hhmm,
+  type Schedule,
+  shiftLabels,
+  sortSchedules,
+} from "#/lib/queries/schedules";
 import { statusLabel, statusVariantClass } from "#/lib/utils/reservation-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,34 +23,58 @@ export function ReserveStatusBadge({ status }: { status: number | string }) {
   return (
     <Badge
       variant="outline"
-      className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-normal", statusVariantClass(value))}
+      className={cn(
+        "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-normal",
+        statusVariantClass(value),
+      )}
     >
       {statusLabel(value)}
     </Badge>
   );
 }
 
-const fmtShort = (date: string) => format(parseISO(date), "dd/MM", { locale: ptBR });
-const fmtFull = (date: string) => format(parseISO(date), "dd/MM/yyyy", { locale: ptBR });
+const fmtShort = (date: string) =>
+  format(parseISO(date), "dd/MM", { locale: ptBR });
+const fmtFull = (date: string) =>
+  format(parseISO(date), "dd/MM/yyyy", { locale: ptBR });
 
 /** Dia (com o dia da semana) ou período (com a quantidade de dias). */
-export function ReservePeriodStat({ dateFrom, dateTo }: { dateFrom: string; dateTo: string }) {
+export function ReservePeriodStat({
+  dateFrom,
+  dateTo,
+}: {
+  dateFrom: string;
+  dateTo: string;
+}) {
   const singleDay = dateFrom === dateTo;
-  const days = differenceInCalendarDays(parseISO(dateTo), parseISO(dateFrom)) + 1;
+  const days =
+    differenceInCalendarDays(parseISO(dateTo), parseISO(dateFrom)) + 1;
   return (
     <dl>
       <ReserveCardStat
         icon={<CalendarDays />}
         label={singleDay ? "Data" : "Período"}
-        value={singleDay ? fmtFull(dateFrom) : `${fmtShort(dateFrom)} a ${fmtFull(dateTo)}`}
-        unit={singleDay ? format(parseISO(dateFrom), "EEEE", { locale: ptBR }) : `${days} dias`}
+        value={
+          singleDay
+            ? fmtFull(dateFrom)
+            : `${fmtShort(dateFrom)} a ${fmtFull(dateTo)}`
+        }
+        unit={
+          singleDay
+            ? format(parseISO(dateFrom), "EEEE", { locale: ptBR })
+            : `${days} dias`
+        }
       />
     </dl>
   );
 }
 
 /** Horários agrupados por turno: o turno como rótulo e cada horário como um chip. */
-export function ReserveSchedules({ schedules }: { schedules: Pick<Schedule, "shift" | "startAt" | "endAt">[] }) {
+export function ReserveSchedules({
+  schedules,
+}: {
+  schedules: Pick<Schedule, "shift" | "startAt" | "endAt">[];
+}) {
   const groups = useMemo(() => {
     const byShift = new Map<number, string[]>();
     for (const schedule of sortSchedules(schedules)) {
@@ -63,10 +92,16 @@ export function ReserveSchedules({ schedules }: { schedules: Pick<Schedule, "shi
       {groups.map(([shift, times]) => (
         <div key={shift} className="flex flex-col gap-1">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            <Clock className="size-3.5 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+            <Clock
+              className="size-3.5 text-violet-600 dark:text-violet-400"
+              aria-hidden="true"
+            />
             {shiftLabels[shift] ?? "—"}
           </span>
-          <ul className="flex flex-wrap gap-1.5" aria-label={`Horários da ${shiftLabels[shift] ?? "turno"}`}>
+          <ul
+            className="flex flex-wrap gap-1.5"
+            aria-label={`Horários da ${shiftLabels[shift] ?? "turno"}`}
+          >
             {times.map((time) => (
               <li key={time}>
                 <Badge
@@ -85,7 +120,11 @@ export function ReserveSchedules({ schedules }: { schedules: Pick<Schedule, "shi
 }
 
 /** Propósito informado na reserva. */
-export function ReservePurpose({ purpose }: { purpose: string | null | undefined }) {
+export function ReservePurpose({
+  purpose,
+}: {
+  purpose: string | null | undefined;
+}) {
   return (
     <div className="mt-auto rounded-lg border-l-2 border-violet-500/40 bg-violet-500/5 px-3 py-2 dark:bg-violet-400/5">
       <p className="text-[0.7rem] leading-none tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
@@ -94,7 +133,9 @@ export function ReservePurpose({ purpose }: { purpose: string | null | undefined
       <p
         className={cn(
           "mt-1 line-clamp-2 text-sm",
-          purpose ? "text-neutral-700 dark:text-neutral-200" : "text-neutral-400 italic dark:text-neutral-500",
+          purpose
+            ? "text-neutral-700 dark:text-neutral-200"
+            : "text-neutral-400 italic dark:text-neutral-500",
         )}
         title={purpose || undefined}
       >
@@ -115,14 +156,26 @@ type HistoryCardActionsProps = {
 };
 
 /** Rodapé do histórico: relatório de uso e Alterar/Cancelar. Some quando não há nenhuma ação. */
-export function HistoryCardActions({ reports, onReport, showCTA, onEdit, onCancel }: HistoryCardActionsProps) {
+export function HistoryCardActions({
+  reports,
+  onReport,
+  showCTA,
+  onEdit,
+  onCancel,
+}: HistoryCardActionsProps) {
   const showReport = reports > 0 && onReport !== undefined;
   if (!showReport && !showCTA) return null;
 
   return (
-    <CardFooter className={cn(RESERVE_CARD_FOOTER_CLASS, "flex flex-col gap-2")}>
+    <CardFooter
+      className={cn(RESERVE_CARD_FOOTER_CLASS, "flex flex-col gap-2")}
+    >
       {showReport && (
-        <Button variant="outline" className="h-10 w-full gap-2 rounded-xl" onClick={onReport}>
+        <Button
+          variant="outline"
+          className="h-10 w-full gap-2 rounded-xl"
+          onClick={onReport}
+        >
           <FileText className="size-4" />
           Ver relatório de uso ({reports})
         </Button>

@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { endOfYear, startOfMonth, startOfYear } from "date-fns";
 import { useState } from "react";
-import { useCalendarDays, useReleaseDates, useRevokeDate } from "#/lib/queries/calendar";
+import {
+  useCalendarDays,
+  useReleaseDates,
+  useRevokeDate,
+} from "#/lib/queries/calendar";
 import { toApiDate } from "#/lib/queries/reserves";
 import { succeeded } from "#/lib/utils/api-result";
 import { ExtraHolidaysCard } from "@/components/manage-calendar/ExtraHolidaysCard";
@@ -21,18 +25,27 @@ const CARD_CLASS =
 function RouteComponent() {
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   // O ano inteiro numa consulta: serve ao mês visível e à lista de feriados.
-  const days = useCalendarDays({ startAt: startOfYear(month), endAt: endOfYear(month) });
+  const days = useCalendarDays({
+    startAt: startOfYear(month),
+    endAt: endOfYear(month),
+  });
   const release = useReleaseDates();
   const revoke = useRevokeDate();
   const [revokeTarget, setRevokeTarget] = useState<Date | null>(null);
 
   const allDays = days.data ?? [];
   const pending = release.isPending || revoke.isPending;
-  const handleRelease = (dates: string[]) => succeeded(release.mutateAsync(dates));
+  const handleRelease = (dates: string[]) =>
+    succeeded(release.mutateAsync(dates));
 
   async function handleRevoke(keepReserves: boolean) {
     if (!revokeTarget) return;
-    if (await succeeded(revoke.mutateAsync({ date: toApiDate(revokeTarget), keepReserves }))) setRevokeTarget(null);
+    if (
+      await succeeded(
+        revoke.mutateAsync({ date: toApiDate(revokeTarget), keepReserves }),
+      )
+    )
+      setRevokeTarget(null);
   }
 
   return (
@@ -52,7 +65,8 @@ function RouteComponent() {
         <div>
           <h2 className="text-xl font-bold">Fins de semana e feriados</h2>
           <p className="text-sm text-muted-foreground">
-            Por padrão esses dias não aceitam reservas. Libere os dias do mês em que haverá aula.
+            Por padrão esses dias não aceitam reservas. Libere os dias do mês em
+            que haverá aula.
           </p>
         </div>
 

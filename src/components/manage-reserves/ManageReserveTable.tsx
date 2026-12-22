@@ -26,7 +26,13 @@ type ReserveTableContext = {
 };
 
 export const reserveColumns: DataColumn<AdminReserve, ReserveTableContext>[] = [
-  { id: "space", label: "Espaço", hideable: false, cellClassName: "font-bold", cell: (reserve) => reserve.spaces.name },
+  {
+    id: "space",
+    label: "Espaço",
+    hideable: false,
+    cellClassName: "font-bold",
+    cell: (reserve) => reserve.spaces.name,
+  },
   {
     id: "user",
     label: "Usuário",
@@ -34,7 +40,9 @@ export const reserveColumns: DataColumn<AdminReserve, ReserveTableContext>[] = [
     cell: (reserve) => (
       <div className="flex flex-col">
         <span>{reserve.account.username}</span>
-        <span className="text-xs text-muted-foreground">{reserve.account.registration}</span>
+        <span className="text-xs text-muted-foreground">
+          {reserve.account.registration}
+        </span>
       </div>
     ),
   },
@@ -44,7 +52,9 @@ export const reserveColumns: DataColumn<AdminReserve, ReserveTableContext>[] = [
     defaultVisible: true,
     headClassName: "text-center",
     cellClassName: "text-center",
-    cell: (reserve) => <PeriodText from={reserve.dateFrom} to={reserve.dateTo} />,
+    cell: (reserve) => (
+      <PeriodText from={reserve.dateFrom} to={reserve.dateTo} />
+    ),
   },
   {
     id: "schedules",
@@ -80,7 +90,9 @@ export const reserveColumns: DataColumn<AdminReserve, ReserveTableContext>[] = [
     defaultVisible: true,
     headClassName: "text-center",
     cellClassName: "text-center",
-    cell: (reserve) => <ReserveStatusBadge status={statusFromNumber(reserve.status)} />,
+    cell: (reserve) => (
+      <ReserveStatusBadge status={statusFromNumber(reserve.status)} />
+    ),
   },
   {
     id: "report",
@@ -89,7 +101,10 @@ export const reserveColumns: DataColumn<AdminReserve, ReserveTableContext>[] = [
     headClassName: "text-center",
     cellClassName: "text-center",
     cell: (reserve, { onReport }) => (
-      <ReportButton count={reportCount(reserve.usage)} onClick={() => onReport(reserve)} />
+      <ReportButton
+        count={reportCount(reserve.usage)}
+        onClick={() => onReport(reserve)}
+      />
     ),
   },
 ];
@@ -103,9 +118,16 @@ type ManageReserveTableProps = {
   selection?: RowSelection<AdminReserve>;
 };
 
-const fmtDate = (date: string) => format(parseISO(date), "dd/MM/yyyy", { locale: ptBR });
+const fmtDate = (date: string) =>
+  format(parseISO(date), "dd/MM/yyyy", { locale: ptBR });
 
-export function ManageReserveTable({ reserves, columns, onEdit, onCancel, selection }: ManageReserveTableProps) {
+export function ManageReserveTable({
+  reserves,
+  columns,
+  onEdit,
+  onCancel,
+  selection,
+}: ManageReserveTableProps) {
   const schedulesDialog = useFormDialog<AdminReserve>();
   const resourcesDialog = useFormDialog<AdminReserve>();
   const reportDialog = useFormDialog<AdminReserve>();
@@ -113,7 +135,11 @@ export function ManageReserveTable({ reserves, columns, onEdit, onCancel, select
   const reportTarget = reportDialog.target;
   const resourcesTarget = resourcesDialog.target;
   const context = useMemo<ReserveTableContext>(
-    () => ({ onSchedules: schedulesDialog.open, onResources: resourcesDialog.open, onReport: reportDialog.open }),
+    () => ({
+      onSchedules: schedulesDialog.open,
+      onResources: resourcesDialog.open,
+      onReport: reportDialog.open,
+    }),
     [schedulesDialog.open, resourcesDialog.open, reportDialog.open],
   );
 
@@ -144,7 +170,9 @@ export function ManageReserveTable({ reserves, columns, onEdit, onCancel, select
           description={`Recursos reservados junto com a sala por ${resourcesTarget.account.username}.`}
         >
           {resourcesTarget.resources.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum recurso associado a esta reserva.</p>
+            <p className="text-muted-foreground">
+              Nenhum recurso associado a esta reserva.
+            </p>
           ) : (
             <div className="rounded-md border p-2">
               <ReservedResourcesList
@@ -179,10 +207,17 @@ export function ManageReserveTable({ reserves, columns, onEdit, onCancel, select
         getRowKey={(reserve) => reserve.id}
         caption="Lista de reservas."
         selection={selection}
-        rowLabel={(reserve) => `${reserve.spaces.name}, ${reserve.account.username}`}
+        rowLabel={(reserve) =>
+          `${reserve.spaces.name}, ${reserve.account.username}`
+        }
         actions={(reserve) => (
           <>
-            <Button variant="outline" size="icon" aria-label="Alterar reserva" onClick={() => onEdit(reserve)}>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Alterar reserva"
+              onClick={() => onEdit(reserve)}
+            >
               <Pencil className="size-4" />
             </Button>
             <Button
@@ -204,7 +239,8 @@ export function ManageReserveTable({ reserves, columns, onEdit, onCancel, select
 
 /** Período da reserva; no celular a data final quebra linha em vez de alargar a tabela. */
 export function PeriodText({ from, to }: { from: string; to: string }) {
-  if (from === to) return <span className="whitespace-nowrap">{fmtDate(from)}</span>;
+  if (from === to)
+    return <span className="whitespace-nowrap">{fmtDate(from)}</span>;
   return (
     <span className="inline-flex flex-wrap justify-center gap-x-1">
       <span className="whitespace-nowrap">{fmtDate(from)} a</span>
@@ -213,11 +249,18 @@ export function PeriodText({ from, to }: { from: string; to: string }) {
   );
 }
 
-export function ReserveStatusBadge({ status }: { status: ReturnType<typeof statusFromNumber> }) {
+export function ReserveStatusBadge({
+  status,
+}: {
+  status: ReturnType<typeof statusFromNumber>;
+}) {
   return (
     <Badge
       variant="outline"
-      className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", statusVariantClass(status))}
+      className={cn(
+        "rounded-full px-2.5 py-0.5 text-xs font-medium",
+        statusVariantClass(status),
+      )}
     >
       {statusLabel(status)}
     </Badge>
@@ -225,7 +268,13 @@ export function ReserveStatusBadge({ status }: { status: ReturnType<typeof statu
 }
 
 /** Relatório de uso: ícone + (n), n = turnos com check-in. Sem nenhum, fica desabilitado. */
-export function ReportButton({ count, onClick }: { count: number; onClick: () => void }) {
+export function ReportButton({
+  count,
+  onClick,
+}: {
+  count: number;
+  onClick: () => void;
+}) {
   return (
     <IconCountButton
       icon={FileText}

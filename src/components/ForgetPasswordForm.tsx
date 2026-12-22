@@ -18,7 +18,11 @@ interface Props {
   onSubmitForm: (email: string) => Promise<void>;
 }
 
-export function ForgetPasswordForm({ onSubmitForm, isSubmitting, isRedirectting }: Props) {
+export function ForgetPasswordForm({
+  onSubmitForm,
+  isSubmitting,
+  isRedirectting,
+}: Props) {
   const LinkButton = createLink(Button);
   const isDisabled = isSubmitting || isRedirectting;
 
@@ -37,7 +41,11 @@ export function ForgetPasswordForm({ onSubmitForm, isSubmitting, isRedirectting 
       description="Informe seu e-mail institucional e enviaremos as instruções de redefinição."
       footer={
         <Field orientation="vertical">
-          <SubmitButton form="forget-password-form" isLoading={isSubmitting} disabled={isDisabled}>
+          <SubmitButton
+            form="forget-password-form"
+            isLoading={isSubmitting}
+            disabled={isDisabled}
+          >
             Enviar
           </SubmitButton>
           <LinkButton

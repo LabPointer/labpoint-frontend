@@ -2,7 +2,12 @@ import { format } from "date-fns";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { hhmm, shiftLabels, sortSchedules } from "#/lib/queries/schedules";
-import { hasCheckIn, modalityLabel, type UsageSession, usageStatusLabel } from "#/lib/queries/usage";
+import {
+  hasCheckIn,
+  modalityLabel,
+  type UsageSession,
+  usageStatusLabel,
+} from "#/lib/queries/usage";
 
 /**
  * PDF dos relatórios de uso (folha "Controle de uso diário"), desenhado com jsPDF como o PDF dos relatórios mensais
@@ -31,7 +36,11 @@ const CONTENT_W = PAGE_W - MARGIN * 2;
 const BOTTOM = PAGE_H - 20;
 
 /** Um grupo de sessões com título próprio (ex.: uma reserva). */
-export type UsagePdfGroup = { title: string; subtitle?: string; sessions: UsageSession[] };
+export type UsagePdfGroup = {
+  title: string;
+  subtitle?: string;
+  sessions: UsageSession[];
+};
 
 const fill = (doc: jsPDF, c: RGB) => doc.setFillColor(c[0], c[1], c[2]);
 const stroke = (doc: jsPDF, c: RGB) => doc.setDrawColor(c[0], c[1], c[2]);
@@ -46,10 +55,12 @@ const fmtDate = (date: string) => {
   const [year, month, day] = date.split("-");
   return `${day}/${month}/${year}`;
 };
-const fmtInstant = (instant: string) => format(new Date(instant), "dd/MM/yyyy HH:mm");
+const fmtInstant = (instant: string) =>
+  format(new Date(instant), "dd/MM/yyyy HH:mm");
 const count = (value: number | string | null | undefined) =>
   value === null || value === undefined ? "—" : String(value);
-const place = (session: UsageSession) => session.spaceName ?? session.resources[0]?.name ?? "Reserva";
+const place = (session: UsageSession) =>
+  session.spaceName ?? session.resources[0]?.name ?? "Reserva";
 
 function ensureSpace(doc: jsPDF, y: number, needed: number) {
   if (y + needed <= BOTTOM) return y;
@@ -69,9 +80,18 @@ function drawHeader(doc: jsPDF, title: string, subtitle: string) {
   doc.text(title, MARGIN, 19);
   font(doc, 10);
   ink(doc, COLOR.violet200);
-  doc.text(doc.splitTextToSize(subtitle, CONTENT_W - 50)[0] ?? "", MARGIN, 25.5);
+  doc.text(
+    doc.splitTextToSize(subtitle, CONTENT_W - 50)[0] ?? "",
+    MARGIN,
+    25.5,
+  );
   font(doc, 8);
-  doc.text(`Gerado em ${format(new Date(), "dd/MM/yyyy HH:mm")}`, PAGE_W - MARGIN, 10, { align: "right" });
+  doc.text(
+    `Gerado em ${format(new Date(), "dd/MM/yyyy HH:mm")}`,
+    PAGE_W - MARGIN,
+    10,
+    { align: "right" },
+  );
   return height;
 }
 
@@ -103,18 +123,35 @@ function drawSession(doc: jsPDF, session: UsageSession, startY: number) {
   doc.roundedRect(MARGIN, y, CONTENT_W, 8, 1.5, 1.5, "FD");
   font(doc, 9.5, "bold");
   ink(doc, COLOR.ink);
-  doc.text(`${place(session)} · ${fmtDate(session.date)} · ${shift}`, MARGIN + 3, y + 5.4);
+  doc.text(
+    `${place(session)} · ${fmtDate(session.date)} · ${shift}`,
+    MARGIN + 3,
+    y + 5.4,
+  );
   font(doc, 8.5, "bold");
   ink(doc, COLOR.violet700);
-  doc.text(usageStatusLabel(status), PAGE_W - MARGIN - 3, y + 5.4, { align: "right" });
+  doc.text(usageStatusLabel(status), PAGE_W - MARGIN - 3, y + 5.4, {
+    align: "right",
+  });
   y += 12;
 
   const info: [string, string][] = [
-    ["Professor(a)", `${session.account.userName ?? "Sem nome"} (${session.account.registration})`],
-    ["Horários", schedules.map((s) => `${hhmm(s.startAt)} às ${hhmm(s.endAt)}`).join(" · ") || "—"],
+    [
+      "Professor(a)",
+      `${session.account.userName ?? "Sem nome"} (${session.account.registration})`,
+    ],
+    [
+      "Horários",
+      schedules
+        .map((s) => `${hhmm(s.startAt)} às ${hhmm(s.endAt)}`)
+        .join(" · ") || "—",
+    ],
   ];
   if (session.resources.length > 0)
-    info.push(["Recursos", session.resources.map((r) => `${r.name} × ${r.quantity}`).join(", ")]);
+    info.push([
+      "Recursos",
+      session.resources.map((r) => `${r.name} × ${r.quantity}`).join(", "),
+    ]);
   info.push([
     "Check-in / check-out",
     `${session.checkedInAt ? fmtInstant(session.checkedInAt) : "—"} / ${
@@ -136,14 +173,18 @@ function drawSession(doc: jsPDF, session: UsageSession, startY: number) {
     font(doc, 8.5);
     ink(doc, COLOR.muted);
     doc.text(
-      status === 3 ? "Sem check-in no prazo: o turno foi marcado como ausente." : "Aguardando o check-in.",
+      status === 3
+        ? "Sem check-in no prazo: o turno foi marcado como ausente."
+        : "Aguardando o check-in.",
       MARGIN,
       y + 2,
     );
     return y + 10;
   }
 
-  const entries = new Map(session.entries.map((entry) => [Number(entry.scheduleId), entry]));
+  const entries = new Map(
+    session.entries.map((entry) => [Number(entry.scheduleId), entry]),
+  );
   const body = schedules.map((schedule) => {
     const entry = entries.get(Number(schedule.id));
     const label = `${hhmm(schedule.startAt)} às ${hhmm(schedule.endAt)}`;
@@ -184,7 +225,12 @@ function drawSession(doc: jsPDF, session: UsageSession, startY: number) {
       textColor: COLOR.ink,
       valign: "middle",
     },
-    headStyles: { fillColor: COLOR.violet700, textColor: COLOR.white, fontStyle: "bold", valign: "middle" },
+    headStyles: {
+      fillColor: COLOR.violet700,
+      textColor: COLOR.white,
+      fontStyle: "bold",
+      valign: "middle",
+    },
     alternateRowStyles: { fillColor: COLOR.zebra },
     columnStyles: {
       0: { cellWidth: 30 },
@@ -197,7 +243,10 @@ function drawSession(doc: jsPDF, session: UsageSession, startY: number) {
       if (data.section !== "body") return;
       const row = body[data.row.index];
       // saída diferente da entrada em destaque, como na tela
-      const mismatch = row[5] !== "" && row[5] !== "—" && (row[5] !== row[3] || row[6] !== row[4]);
+      const mismatch =
+        row[5] !== "" &&
+        row[5] !== "—" &&
+        (row[5] !== row[3] || row[6] !== row[4]);
       if (mismatch && data.column.index >= 5) {
         data.cell.styles.textColor = COLOR.rose600;
         data.cell.styles.fontStyle = "bold";
@@ -219,14 +268,19 @@ function drawFooters(doc: jsPDF, label: string) {
     font(doc, 7.5);
     ink(doc, COLOR.muted);
     doc.text(`Labpoint · ${label}`, MARGIN, PAGE_H - 9);
-    doc.text(`Página ${page} de ${pages}`, PAGE_W - MARGIN, PAGE_H - 9, { align: "right" });
+    doc.text(`Página ${page} de ${pages}`, PAGE_W - MARGIN, PAGE_H - 9, {
+      align: "right",
+    });
   }
 }
 
 /** Monta o PDF (sem salvar). `subtitle` descreve o conteúdo (ex.: a reserva ou "3 sessões selecionadas"). */
 export function buildUsagePdf(groups: UsagePdfGroup[], subtitle: string) {
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
-  doc.setProperties({ title: `Relatório de uso - ${subtitle}`, creator: "Labpoint" });
+  doc.setProperties({
+    title: `Relatório de uso - ${subtitle}`,
+    creator: "Labpoint",
+  });
 
   let y = drawHeader(doc, "Relatório de uso", subtitle) + 8;
   for (const group of groups) {
@@ -246,7 +300,11 @@ export function buildUsagePdf(groups: UsagePdfGroup[], subtitle: string) {
 }
 
 /** Gera e baixa o PDF (executa só no navegador). */
-export function exportUsagePdf(groups: UsagePdfGroup[], subtitle: string, fileName: string) {
+export function exportUsagePdf(
+  groups: UsagePdfGroup[],
+  subtitle: string,
+  fileName: string,
+) {
   buildUsagePdf(groups, subtitle).save(`${fileName}.pdf`);
 }
 

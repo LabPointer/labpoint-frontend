@@ -7,13 +7,25 @@ import { api } from "#/lib/utils/restapi";
 
 export const reportKeys = {
   all: ["report"] as const,
-  period: ({ from, to }: MonthYearPeriod) => [...reportKeys.all, from.year, from.month, to.year, to.month] as const,
+  period: ({ from, to }: MonthYearPeriod) =>
+    [...reportKeys.all, from.year, from.month, to.year, to.month] as const,
   resources: ({ from, to }: MonthYearPeriod) =>
-    [...reportKeys.all, "resources", from.year, from.month, to.year, to.month] as const,
+    [
+      ...reportKeys.all,
+      "resources",
+      from.year,
+      from.month,
+      to.year,
+      to.month,
+    ] as const,
 };
 
 /** `month` do front vai de 0 a 11; o backend espera 1 a 12. */
-async function fetchReport({ from, to }: MonthYearPeriod, refresh: boolean, signal?: AbortSignal) {
+async function fetchReport(
+  { from, to }: MonthYearPeriod,
+  refresh: boolean,
+  signal?: AbortSignal,
+) {
   return unwrap(
     await api.GET("/report", {
       params: {
@@ -59,7 +71,11 @@ export function useRefreshReport() {
 }
 
 /** `month` do front vai de 0 a 11; o backend espera 1 a 12. */
-async function fetchResourceReport({ from, to }: MonthYearPeriod, refresh: boolean, signal?: AbortSignal) {
+async function fetchResourceReport(
+  { from, to }: MonthYearPeriod,
+  refresh: boolean,
+  signal?: AbortSignal,
+) {
   return unwrap(
     await api.GET("/report/resources", {
       params: {

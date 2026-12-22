@@ -12,8 +12,21 @@ import {
   ComboboxList,
   ComboboxValue,
 } from "../ui/combobox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "../ui/field";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../ui/dialog";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "../ui/field";
 import { Input } from "../ui/input";
 
 export type ManageEditScheduleData = {
@@ -60,7 +73,12 @@ const shiftRecord: Record<string, number> = {
   Noite: 2,
 };
 
-export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: ManageEditScheduleDialogProps) {
+export function ManageEditScheduleDialog({
+  data,
+  isOpen,
+  onClose,
+  onSubmit,
+}: ManageEditScheduleDialogProps) {
   const shifts = ["Manha", "Tarde", "Noite"];
   const [shift, setShift] = useState(shifts[data.shift ?? 0] ?? shifts[0]);
 
@@ -99,7 +117,8 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
         <DialogHeader>
           <DialogTitle>Editar horario</DialogTitle>
           <DialogDescription>
-            Por favor, preencha os detalhes necessários para prosseguir com a edição do horario.
+            Por favor, preencha os detalhes necessários para prosseguir com a
+            edição do horario.
           </DialogDescription>
         </DialogHeader>
 
@@ -114,10 +133,13 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="startAt"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Horário de início</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>
+                      Horário de início
+                    </FieldLabel>
                     <Input
                       type="time"
                       id="time-picker-start"
@@ -126,7 +148,9 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
                       onChange={(e) => field.setValue(e.target.value)}
                       className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -134,10 +158,13 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="endAt"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Horário de término</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>
+                      Horário de término
+                    </FieldLabel>
                     <Input
                       type="time"
                       id="time-picker-end"
@@ -146,7 +173,9 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
                       onChange={(e) => field.setValue(e.target.value)}
                       className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -154,7 +183,8 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="shift"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field className="w-full">
                     <FieldLabel htmlFor="shift-status" className="font-bold">
@@ -186,7 +216,9 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
                         </ComboboxList>
                       </ComboboxContent>
                     </Combobox>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -194,7 +226,8 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="enabled"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Ativo</FieldLabel>
@@ -208,10 +241,16 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
                       <FieldLabel htmlFor="enabled-checkbox-basic">
                         {(field.state.value as boolean) ? "Ativo" : "Inativo"}
                       </FieldLabel>
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
                     </Field>
-                    <FieldDescription>Uma trava para usar o horario.</FieldDescription>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    <FieldDescription>
+                      Uma trava para usar o horario.
+                    </FieldDescription>
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -220,7 +259,11 @@ export function ManageEditScheduleDialog({ data, isOpen, onClose, onSubmit }: Ma
         </form>
         <DialogFooter className="flex bg-transparent border-t">
           <Field orientation="horizontal" className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => form.reset()}
+            >
               Limpar
             </Button>
             <Button type="submit" form="edit-schedule-form">

@@ -1,8 +1,26 @@
 import z from "zod";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../ui/dialog";
 import { useForm } from "@tanstack/react-form";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "../ui/field";
-import { InputGroup, InputGroupTextarea, InputGroupAddon, InputGroupText } from "../ui/input-group";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "../ui/field";
+import {
+  InputGroup,
+  InputGroupTextarea,
+  InputGroupAddon,
+  InputGroupText,
+} from "../ui/input-group";
 import { Checkbox } from "../ui/checkbox";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -20,12 +38,19 @@ export type ManageCreateResourceDialogProps = {
 };
 
 const formSchema = z.object({
-  name: z.string().min(1, "Nome é obrigatório.").max(100, "Nome deve ter no máximo 100 caracteres."),
+  name: z
+    .string()
+    .min(1, "Nome é obrigatório.")
+    .max(100, "Nome deve ter no máximo 100 caracteres."),
   canBeReserved: z.boolean(),
   enabled: z.boolean(),
 });
 
-export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: ManageCreateResourceDialogProps) {
+export function ManageCreateResourceDialog({
+  isOpen,
+  onClose,
+  onSubmit,
+}: ManageCreateResourceDialogProps) {
   const form = useForm({
     defaultValues: {
       name: "",
@@ -54,7 +79,8 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
         <DialogHeader>
           <DialogTitle>Criar novo recurso</DialogTitle>
           <DialogDescription>
-            Por favor, preencha os detalhes necessários para prosseguir com a criação do recurso.
+            Por favor, preencha os detalhes necessários para prosseguir com a
+            criação do recurso.
           </DialogDescription>
         </DialogHeader>
 
@@ -69,7 +95,8 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
             <form.Field
               name="name"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -84,7 +111,9 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
                       placeholder="Nome do recurso..."
                       autoComplete="off"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -92,7 +121,8 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
             <form.Field
               name="canBeReserved"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Reservavel</FieldLabel>
@@ -103,11 +133,19 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
                         checked={field.state.value as boolean}
                         onCheckedChange={(e) => field.setValue(e)}
                       />
-                      <FieldLabel htmlFor="canBeReserved-checkbox-basic">{field.state.value as boolean ? 'Sim' : 'Não'}</FieldLabel>
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      <FieldLabel htmlFor="canBeReserved-checkbox-basic">
+                        {(field.state.value as boolean) ? "Sim" : "Não"}
+                      </FieldLabel>
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
                     </Field>
-                    <FieldDescription>Recurso pode ser reservado.</FieldDescription>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    <FieldDescription>
+                      Recurso pode ser reservado.
+                    </FieldDescription>
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -115,7 +153,8 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
             <form.Field
               name="enabled"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Ativo</FieldLabel>
@@ -126,11 +165,19 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
                         checked={field.state.value as boolean}
                         onCheckedChange={(e) => field.setValue(e)}
                       />
-                      <FieldLabel htmlFor="enabled-checkbox-basic">{field.state.value as boolean ? 'Ativo' : 'Inativo'}</FieldLabel>
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      <FieldLabel htmlFor="enabled-checkbox-basic">
+                        {(field.state.value as boolean) ? "Ativo" : "Inativo"}
+                      </FieldLabel>
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
                     </Field>
-                    <FieldDescription>Uma trava para usar o recurso.</FieldDescription>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    <FieldDescription>
+                      Uma trava para usar o recurso.
+                    </FieldDescription>
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -139,7 +186,11 @@ export function ManageCreateResourceDialog({ isOpen, onClose, onSubmit }: Manage
         </form>
         <DialogFooter className="flex bg-transparent border-t">
           <Field orientation="horizontal" className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => form.reset()}
+            >
               Limpar
             </Button>
             <Button type="submit" form="create-resource-form">

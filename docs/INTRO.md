@@ -21,16 +21,16 @@ A aplicação será disponibilizada em `http://localhost:3000`.
 
 Comandos úteis:
 
-| Comando | Finalidade |
-| --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm run build` | Gera a versão de produção |
-| `npm run preview` | Executa localmente a versão de produção |
-| `npm run check` | Executa as verificações do Biome |
-| `npm run format` | Formata os arquivos com o Biome |
-| `npm run lint` | Executa o lint do projeto |
-| `npm run generate-routes` | Regenera a árvore de rotas do TanStack Router |
-| `npm run generate:types` | Gera tipos TypeScript a partir da documentação OpenAPI da API |
+| Comando                   | Finalidade                                                    |
+| ------------------------- | ------------------------------------------------------------- |
+| `npm run dev`             | Inicia o servidor de desenvolvimento                          |
+| `npm run build`           | Gera a versão de produção                                     |
+| `npm run preview`         | Executa localmente a versão de produção                       |
+| `npm run check`           | Executa as verificações do Biome                              |
+| `npm run format`          | Formata os arquivos com o Biome                               |
+| `npm run lint`            | Executa o lint do projeto                                     |
+| `npm run generate-routes` | Regenera a árvore de rotas do TanStack Router                 |
+| `npm run generate:types`  | Gera tipos TypeScript a partir da documentação OpenAPI da API |
 
 ## Estrutura principal
 

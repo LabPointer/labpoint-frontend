@@ -4,7 +4,7 @@ export class ApiError extends Error {
 
   constructor(message: string, status: number, logout?: boolean) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
     this.status = status;
     this.logout = logout ?? false;
   }

@@ -2,12 +2,27 @@ import { createFileRoute, useRouteContext } from "@tanstack/react-router";
 import { useState } from "react";
 import { useFormDialog } from "#/hooks/use-form-dialog";
 import { usePagination } from "#/hooks/use-pagination";
-import { type Account, highestRole, useAccountsPage, useDeleteAccount, useEditAccount } from "#/lib/queries/accounts";
+import {
+  type Account,
+  highestRole,
+  useAccountsPage,
+  useDeleteAccount,
+  useEditAccount,
+} from "#/lib/queries/accounts";
 import { succeeded } from "#/lib/utils/api-result";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
-import { type ManageEditUserData, ManageEditUserDialog } from "@/components/manage-users/ManageEditUserDialog";
-import { ManageUserSearchBar, type UserFilters } from "@/components/manage-users/ManageUserSearchBar";
-import { ManageUserTable, userColumns } from "@/components/manage-users/ManageUserTable";
+import {
+  type ManageEditUserData,
+  ManageEditUserDialog,
+} from "@/components/manage-users/ManageEditUserDialog";
+import {
+  ManageUserSearchBar,
+  type UserFilters,
+} from "@/components/manage-users/ManageUserSearchBar";
+import {
+  ManageUserTable,
+  userColumns,
+} from "@/components/manage-users/ManageUserTable";
 import { DeleteConfirmDialog } from "@/components/shared/DeleteConfirmDialog";
 import { ColumnChooser } from "@/components/shared/data-table/ColumnChooser";
 import { useColumnPreferences } from "@/components/shared/data-table/use-column-preferences";
@@ -31,7 +46,12 @@ function RouteComponent() {
   const [filters, setFilters] = useState<UserFilters>(initialFilters);
   const pagination = usePagination(filters);
   const accounts = useAccountsPage(
-    { search: filters.search, role: filters.role, subjectId: filters.subjectId, enabled: filters.enabled },
+    {
+      search: filters.search,
+      role: filters.role,
+      subjectId: filters.subjectId,
+      enabled: filters.enabled,
+    },
     pagination,
   );
   const editAccount = useEditAccount();
@@ -46,7 +66,12 @@ function RouteComponent() {
   async function handleDelete() {
     const account = deleteDialog.target;
     if (!account) return;
-    const ok = await succeeded(deleteAccount.mutateAsync({ id: account.id, confirmName: account.username }));
+    const ok = await succeeded(
+      deleteAccount.mutateAsync({
+        id: account.id,
+        confirmName: account.username,
+      }),
+    );
     if (ok) deleteDialog.close();
   }
 
@@ -55,14 +80,18 @@ function RouteComponent() {
     if (!editing) return;
 
     // PATCH: campos `null` não são alterados pelo backend, então só enviamos o que mudou.
-    const previousSubjectId = editing.subject ? Number(editing.subject.id) : undefined;
-    const subjectChanged = data.subject !== undefined && data.subject.id !== previousSubjectId;
+    const previousSubjectId = editing.subject
+      ? Number(editing.subject.id)
+      : undefined;
+    const subjectChanged =
+      data.subject !== undefined && data.subject.id !== previousSubjectId;
 
     const ok = await succeeded(
       editAccount.mutateAsync({
         id: data.id,
         username: data.username !== editing.username ? data.username : null,
-        registration: data.registration !== editing.registration ? data.registration : null,
+        registration:
+          data.registration !== editing.registration ? data.registration : null,
         role: data.role !== editing.role ? data.role : null,
         lockAccount: data.enabled !== editing.enabled ? !data.enabled : null,
         subjectId: subjectChanged ? (data.subject?.id ?? null) : null,

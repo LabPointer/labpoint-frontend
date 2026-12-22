@@ -23,8 +23,14 @@ import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { ResultsHeader } from "@/components/shared/ResultsHeader";
 import { Button } from "@/components/ui/button";
 import { exportSessionsUsagePdf } from "@/components/usage/export-usage-reports";
-import { type CheckOutFilters, ManageCheckOutSearchBar } from "@/components/usage/ManageCheckOutSearchBar";
-import { checkOutColumns, ManageCheckOutTable } from "@/components/usage/ManageCheckOutTable";
+import {
+  type CheckOutFilters,
+  ManageCheckOutSearchBar,
+} from "@/components/usage/ManageCheckOutSearchBar";
+import {
+  checkOutColumns,
+  ManageCheckOutTable,
+} from "@/components/usage/ManageCheckOutTable";
 import { UsageFormDialog } from "@/components/usage/UsageFormDialog";
 import { UsageReportView } from "@/components/usage/UsageReportView";
 import { UsageSessionSummary } from "@/components/usage/UsageSessionSummary";
@@ -36,7 +42,10 @@ export const Route = createFileRoute("/_private/admin/manage-check-out")({
 
 const sessionKey = (session: UsageSession) => session.id;
 
-type FormTarget = { session: UsageSession; mode: "admin-edit" | "admin-check-out" };
+type FormTarget = {
+  session: UsageSession;
+  mode: "admin-edit" | "admin-check-out";
+};
 
 function RouteComponent() {
   // A barra de pesquisa emite os filtros iniciais (mês atual, em aberto) na montagem; a query só roda depois disso.
@@ -72,7 +81,12 @@ function RouteComponent() {
     const target = formDialog.target;
     if (!target) return;
     const mutation = target.mode === "admin-check-out" ? checkOut : saveEntries;
-    if (await succeeded(mutation.mutateAsync({ usageId: Number(target.session.id), body }))) formDialog.close();
+    if (
+      await succeeded(
+        mutation.mutateAsync({ usageId: Number(target.session.id), body }),
+      )
+    )
+      formDialog.close();
   }
 
   const formTarget = formDialog.target;
@@ -122,13 +136,21 @@ function RouteComponent() {
           key={formDialog.session}
           session={formTarget.session}
           mode={formTarget.mode}
-          title={formTarget.mode === "admin-check-out" ? "Fechar check-out" : "Editar relatório"}
+          title={
+            formTarget.mode === "admin-check-out"
+              ? "Fechar check-out"
+              : "Editar relatório"
+          }
           description={
             formTarget.mode === "admin-check-out"
               ? "Confira e registre os notebooks e fontes devolvidos em todos os horários."
               : "Corrija as informações registradas pelo usuário."
           }
-          submitLabel={formTarget.mode === "admin-check-out" ? "Encerrar check-out" : "Salvar relatório"}
+          submitLabel={
+            formTarget.mode === "admin-check-out"
+              ? "Encerrar check-out"
+              : "Salvar relatório"
+          }
           open={formDialog.isOpen}
           onClose={formDialog.close}
           onSubmit={handleSubmit}
@@ -168,8 +190,12 @@ function RouteComponent() {
             sessions={items}
             columns={columns.visibleColumns}
             onView={viewDialog.open}
-            onEdit={(session) => formDialog.open({ session, mode: "admin-edit" })}
-            onCheckOut={(session) => formDialog.open({ session, mode: "admin-check-out" })}
+            onEdit={(session) =>
+              formDialog.open({ session, mode: "admin-edit" })
+            }
+            onCheckOut={(session) =>
+              formDialog.open({ session, mode: "admin-check-out" })
+            }
             selection={selection}
           />
         </QueryBoundary>

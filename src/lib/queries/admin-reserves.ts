@@ -1,11 +1,21 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import type { components } from "#/lib/utils/api";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { api } from "#/lib/utils/restapi";
-import { invalidateReservations, RESERVE_STATUS, reserveKeys } from "./reserves";
+import {
+  invalidateReservations,
+  RESERVE_STATUS,
+  reserveKeys,
+} from "./reserves";
 
-export type AdminReserve = components["schemas"]["AdminSpaceReserveResponseDTO"];
+export type AdminReserve =
+  components["schemas"]["AdminSpaceReserveResponseDTO"];
 
 export type AdminReserveParams = {
   /** só reservas desses espaços (vazio = todos) */
@@ -20,7 +30,8 @@ export type AdminReserveParams = {
 };
 
 export const adminReserveKeys = {
-  list: (params: AdminReserveParams) => [...reserveKeys.all, "admin", "list", params] as const,
+  list: (params: AdminReserveParams) =>
+    [...reserveKeys.all, "admin", "list", params] as const,
 };
 
 export function useAdminReserves(params: AdminReserveParams) {
@@ -63,8 +74,19 @@ export function useEditAdminReserve() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ reserveId, body }: { reserveId: number; body: AdminEditBody }) =>
-      assertOk(await api.PATCH("/space-reserve/admin/edit/{reserveId}", { params: { path: { reserveId } }, body })),
+    mutationFn: async ({
+      reserveId,
+      body,
+    }: {
+      reserveId: number;
+      body: AdminEditBody;
+    }) =>
+      assertOk(
+        await api.PATCH("/space-reserve/admin/edit/{reserveId}", {
+          params: { path: { reserveId } },
+          body,
+        }),
+      ),
     onSuccess: () => {
       notifySuccess("Reserva atualizada com sucesso!");
       return invalidateReservations(queryClient);
@@ -82,7 +104,12 @@ export function useCancelAdminReserve() {
       assertOk(
         await api.PATCH("/space-reserve/admin/edit/{reserveId}", {
           params: { path: { reserveId } },
-          body: { status: RESERVE_STATUS.CANCELED, startAt: null, endAt: null, scheduleIds: null },
+          body: {
+            status: RESERVE_STATUS.CANCELED,
+            startAt: null,
+            endAt: null,
+            scheduleIds: null,
+          },
         }),
       ),
     onSuccess: () => {

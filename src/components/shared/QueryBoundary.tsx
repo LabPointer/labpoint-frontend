@@ -30,7 +30,9 @@ export function QueryBoundary({
   if (isPending) {
     return (
       <div className="flex h-32 items-center justify-center">
-        <p className="animate-pulse font-bold text-muted-foreground">{loadingText}</p>
+        <p className="animate-pulse font-bold text-muted-foreground">
+          {loadingText}
+        </p>
       </div>
     );
   }
@@ -54,7 +56,10 @@ export function QueryBoundary({
   }
 
   return (
-    <div className={cn("transition-opacity", isFetching && "opacity-60")} aria-busy={isFetching}>
+    <div
+      className={cn("transition-opacity", isFetching && "opacity-60")}
+      aria-busy={isFetching}
+    >
       {children}
     </div>
   );

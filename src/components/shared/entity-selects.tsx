@@ -2,15 +2,30 @@ import { useMemo, useState } from "react";
 import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { useAccounts } from "#/lib/queries/accounts";
 import { useResources } from "#/lib/queries/resources";
-import { SCHEDULE_OPTIONS_LIMIT, scheduleLabel, sortSchedules, useSchedules } from "#/lib/queries/schedules";
+import {
+  SCHEDULE_OPTIONS_LIMIT,
+  scheduleLabel,
+  sortSchedules,
+  useSchedules,
+} from "#/lib/queries/schedules";
 import { useSpaces } from "#/lib/queries/spaces";
 import { useSubjects } from "#/lib/queries/subjects";
-import { RemoteCombobox, RemoteMultiCombobox, type RemoteOption } from "./RemoteCombobox";
+import {
+  RemoteCombobox,
+  RemoteMultiCombobox,
+  type RemoteOption,
+} from "./RemoteCombobox";
 
 /** Máximo de itens retornados pelas buscas remotas dos comboboxes. */
 const OPTIONS_LIMIT = 20;
 
-const toOption = ({ id, name }: { id: number | string; name: string }): RemoteOption => ({ id: Number(id), name });
+const toOption = ({
+  id,
+  name,
+}: {
+  id: number | string;
+  name: string;
+}): RemoteOption => ({ id: Number(id), name });
 
 /** Texto digitado + versão com debounce (o servidor só é consultado quando o usuário pára de digitar). */
 function useRemoteSearch() {
@@ -21,9 +36,18 @@ function useRemoteSearch() {
 
 function useSubjectOptions(enabledOnly: boolean) {
   const { search, setText } = useRemoteSearch();
-  const query = useSubjects({ name: search, enabled: enabledOnly ? true : undefined, limit: OPTIONS_LIMIT });
+  const query = useSubjects({
+    name: search,
+    enabled: enabledOnly ? true : undefined,
+    limit: OPTIONS_LIMIT,
+  });
   const options = useMemo(() => (query.data ?? []).map(toOption), [query.data]);
-  return { options, setText, isLoading: query.isFetching, isError: query.isError };
+  return {
+    options,
+    setText,
+    isLoading: query.isFetching,
+    isError: query.isError,
+  };
 }
 
 type SubjectSelectProps = {
@@ -47,7 +71,8 @@ export function SubjectSelect({
   enabledOnly = false,
   className,
 }: SubjectSelectProps) {
-  const { options, setText, isLoading, isError } = useSubjectOptions(enabledOnly);
+  const { options, setText, isLoading, isError } =
+    useSubjectOptions(enabledOnly);
 
   return (
     <RemoteCombobox
@@ -85,7 +110,8 @@ export function SubjectMultiSelect({
   enabledOnly = false,
   className,
 }: MultiSelectProps) {
-  const { options, setText, isLoading, isError } = useSubjectOptions(enabledOnly);
+  const { options, setText, isLoading, isError } =
+    useSubjectOptions(enabledOnly);
 
   return (
     <RemoteMultiCombobox
@@ -172,7 +198,10 @@ export function SpaceMultiSelect({
   const { search, setText } = useRemoteSearch();
   const query = useSpaces({ search, limit: SPACE_OPTIONS_LIMIT });
   // o backend devolve Limit + 1 itens (indicador de próxima página): mostramos só os 10 primeiros
-  const options = useMemo(() => (query.data ?? []).slice(0, SPACE_OPTIONS_LIMIT).map(toOption), [query.data]);
+  const options = useMemo(
+    () => (query.data ?? []).slice(0, SPACE_OPTIONS_LIMIT).map(toOption),
+    [query.data],
+  );
 
   return (
     <RemoteMultiCombobox
@@ -191,7 +220,10 @@ export function SpaceMultiSelect({
   );
 }
 
-type ScheduleMultiSelectProps = Pick<MultiSelectProps, "id" | "value" | "onValueChange" | "className"> & {
+type ScheduleMultiSelectProps = Pick<
+  MultiSelectProps,
+  "id" | "value" | "onValueChange" | "className"
+> & {
   label?: string;
   /** Lista apenas horários ativos. */
   enabledOnly?: boolean;
@@ -206,10 +238,16 @@ export function ScheduleMultiSelect({
   enabledOnly = false,
   className,
 }: ScheduleMultiSelectProps) {
-  const query = useSchedules({ enabled: enabledOnly ? true : undefined, limit: SCHEDULE_OPTIONS_LIMIT });
+  const query = useSchedules({
+    enabled: enabledOnly ? true : undefined,
+    limit: SCHEDULE_OPTIONS_LIMIT,
+  });
   const options = useMemo<RemoteOption[]>(
     () =>
-      sortSchedules(query.data ?? []).map((schedule) => ({ id: Number(schedule.id), name: scheduleLabel(schedule) })),
+      sortSchedules(query.data ?? []).map((schedule) => ({
+        id: Number(schedule.id),
+        name: scheduleLabel(schedule),
+      })),
     [query.data],
   );
 
@@ -249,7 +287,10 @@ export function AccountMultiSelect({
   const query = useAccounts({ search, limit: OPTIONS_LIMIT });
   const options = useMemo<RemoteOption<string>[]>(
     () =>
-      (query.data ?? []).map((account) => ({ id: account.id, name: `${account.username} (${account.registration})` })),
+      (query.data ?? []).map((account) => ({
+        id: account.id,
+        name: `${account.username} (${account.registration})`,
+      })),
     [query.data],
   );
 

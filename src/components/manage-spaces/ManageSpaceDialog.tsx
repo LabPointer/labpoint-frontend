@@ -1,7 +1,10 @@
 import { useForm, useStore } from "@tanstack/react-form";
 import z from "zod";
 import { BooleanField } from "@/components/shared/BooleanField";
-import { ResourceMultiSelect, SubjectMultiSelect } from "@/components/shared/entity-selects";
+import {
+  ResourceMultiSelect,
+  SubjectMultiSelect,
+} from "@/components/shared/entity-selects";
 import { FormDialog } from "@/components/shared/FormDialog";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -30,7 +33,10 @@ type ManageSpaceDialogProps = {
 const optionSchema = z.object({ id: z.number(), name: z.string() });
 
 const formSchema = z.object({
-  name: z.string().min(1, "Nome é obrigatório.").max(100, "Nome deve ter no máximo 100 caracteres."),
+  name: z
+    .string()
+    .min(1, "Nome é obrigatório.")
+    .max(100, "Nome deve ter no máximo 100 caracteres."),
   description: z
     .string()
     .trim()
@@ -46,7 +52,13 @@ const formSchema = z.object({
 });
 
 /** Dialog único de criação/edição. O pai deve remontá-lo (`key`) a cada abertura. */
-export function ManageSpaceDialog({ mode, space, open, onClose, onSubmit }: ManageSpaceDialogProps) {
+export function ManageSpaceDialog({
+  mode,
+  space,
+  open,
+  onClose,
+  onSubmit,
+}: ManageSpaceDialogProps) {
   const isEdit = mode === "edit";
 
   const form = useForm({
@@ -86,7 +98,8 @@ export function ManageSpaceDialog({ mode, space, open, onClose, onSubmit }: Mana
     >
       <form.Field name="name">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={`${mode}-space-name`}>Nome</FieldLabel>
@@ -108,10 +121,13 @@ export function ManageSpaceDialog({ mode, space, open, onClose, onSubmit }: Mana
 
       <form.Field name="capacity">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={`${mode}-space-capacity`}>Capacidade</FieldLabel>
+              <FieldLabel htmlFor={`${mode}-space-capacity`}>
+                Capacidade
+              </FieldLabel>
               <Input
                 id={`${mode}-space-capacity`}
                 name={field.name}
@@ -121,7 +137,9 @@ export function ManageSpaceDialog({ mode, space, open, onClose, onSubmit }: Mana
                 inputMode="numeric"
                 value={Number.isNaN(field.state.value) ? "" : field.state.value}
                 onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.valueAsNumber)}
+                onChange={(event) =>
+                  field.handleChange(event.target.valueAsNumber)
+                }
                 aria-invalid={isInvalid}
               />
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -132,10 +150,13 @@ export function ManageSpaceDialog({ mode, space, open, onClose, onSubmit }: Mana
 
       <form.Field name="description">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor={`${mode}-space-description`}>Descrição</FieldLabel>
+              <FieldLabel htmlFor={`${mode}-space-description`}>
+                Descrição
+              </FieldLabel>
               <Textarea
                 id={`${mode}-space-description`}
                 name={field.name}

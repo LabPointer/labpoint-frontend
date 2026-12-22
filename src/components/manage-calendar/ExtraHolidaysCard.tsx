@@ -33,13 +33,20 @@ export function ExtraHolidaysCard({ year, days }: ExtraHolidaysCardProps) {
   const [date, setDate] = useState<Date | undefined>();
   const [name, setName] = useState("");
 
-  const holidays = days.flatMap((day) => day.holidays.map((holiday) => ({ ...holiday, released: day.released })));
-  const canSubmit = date !== undefined && name.trim().length >= 2 && !addHoliday.isPending;
+  const holidays = days.flatMap((day) =>
+    day.holidays.map((holiday) => ({ ...holiday, released: day.released })),
+  );
+  const canSubmit =
+    date !== undefined && name.trim().length >= 2 && !addHoliday.isPending;
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!canSubmit || !date) return;
-    if (await succeeded(addHoliday.mutateAsync({ date: toApiDate(date), name: name.trim() }))) {
+    if (
+      await succeeded(
+        addHoliday.mutateAsync({ date: toApiDate(date), name: name.trim() }),
+      )
+    ) {
       setDate(undefined);
       setName("");
     }
@@ -50,12 +57,21 @@ export function ExtraHolidaysCard({ year, days }: ExtraHolidaysCardProps) {
       <div>
         <h3 className="font-bold">Feriados de {year}</h3>
         <p className="text-xs text-muted-foreground">
-          Nacionais, de Goiás e de Anápolis entram sozinhos. Cadastre aqui recessos e outros dias sem aula.
+          Nacionais, de Goiás e de Anápolis entram sozinhos. Cadastre aqui
+          recessos e outros dias sem aula.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-[10rem_1fr_auto] sm:items-end">
-        <DatePickerField id="holiday-date" label="Data" value={date} onChange={setDate} />
+      <form
+        onSubmit={handleSubmit}
+        className="grid gap-3 sm:grid-cols-[10rem_1fr_auto] sm:items-end"
+      >
+        <DatePickerField
+          id="holiday-date"
+          label="Data"
+          value={date}
+          onChange={setDate}
+        />
         <Field>
           <FieldLabel htmlFor="holiday-name">Nome</FieldLabel>
           <Input
@@ -72,17 +88,32 @@ export function ExtraHolidaysCard({ year, days }: ExtraHolidaysCardProps) {
       </form>
 
       <ul className="flex flex-col divide-y rounded-md border dark:border-violet-500/10">
-        {holidays.length === 0 && <li className="px-3 py-2 text-sm text-muted-foreground">Nenhum feriado no ano.</li>}
+        {holidays.length === 0 && (
+          <li className="px-3 py-2 text-sm text-muted-foreground">
+            Nenhum feriado no ano.
+          </li>
+        )}
         {holidays.map((holiday) => {
           const custom = Number(holiday.source) === HOLIDAY_SOURCE.CUSTOM;
           return (
-            <li key={holiday.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm">
+            <li
+              key={holiday.id}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm"
+            >
               <span className="w-12 shrink-0 font-medium tabular-nums">
                 {format(parseApiDate(holiday.date), "dd/MM")}
               </span>
-              <span className="min-w-0 flex-1 basis-32 wrap-break-word">{holiday.name}</span>
-              {holiday.released && <span className="text-xs text-emerald-600 dark:text-emerald-400">Liberado</span>}
-              <Badge variant="outline">{holidaySourceLabel(holiday.source)}</Badge>
+              <span className="min-w-0 flex-1 basis-32 wrap-break-word">
+                {holiday.name}
+              </span>
+              {holiday.released && (
+                <span className="text-xs text-emerald-600 dark:text-emerald-400">
+                  Liberado
+                </span>
+              )}
+              <Badge variant="outline">
+                {holidaySourceLabel(holiday.source)}
+              </Badge>
               {custom ? (
                 <Button
                   type="button"

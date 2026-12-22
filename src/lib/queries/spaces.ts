@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import type { components } from "#/lib/utils/api";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
@@ -26,8 +31,22 @@ export const spaceKeys = {
   list: (params: SpaceParams) => [...spaceKeys.all, "list", params] as const,
 };
 
-export function useSpaces(params: SpaceParams = {}, options: { enabled?: boolean } = {}) {
-  const { search, subjects, resources, locked, capacity, startAt, endAt, schedules, limit = 30, offset = 0 } = params;
+export function useSpaces(
+  params: SpaceParams = {},
+  options: { enabled?: boolean } = {},
+) {
+  const {
+    search,
+    subjects,
+    resources,
+    locked,
+    capacity,
+    startAt,
+    endAt,
+    schedules,
+    limit = 30,
+    offset = 0,
+  } = params;
 
   return useQuery({
     queryKey: spaceKeys.list({

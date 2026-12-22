@@ -8,9 +8,19 @@ import { DateRangeField } from "@/components/reserve/DateRangeField";
 import { ReserveScheduleField } from "@/components/reserve/ReserveScheduleField";
 import { FormDialog } from "@/components/shared/FormDialog";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group";
 
 export type ResourceReserveFormData = {
   range: DateRange;
@@ -31,7 +41,13 @@ type ResourceReserveModalProps = {
 const PURPOSE_MAX = 200;
 
 /** Reserva avulsa (sem sala) de N unidades de um recurso. O pai deve remontá-lo (`key`) a cada abertura. */
-export function ResourceReserveModal({ resource, initialRange, open, onClose, onSubmit }: ResourceReserveModalProps) {
+export function ResourceReserveModal({
+  resource,
+  initialRange,
+  open,
+  onClose,
+  onSubmit,
+}: ResourceReserveModalProps) {
   const total = Number(resource.quantity ?? 1);
 
   const formSchema = useMemo(
@@ -39,12 +55,18 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
       z.object({
         range: z
           .custom<DateRange | undefined>()
-          .refine((range) => Boolean(range?.from), "Selecione a data da reserva.")
           .refine(
-            (range) => !range?.from || range.from >= startOfDay(addDays(new Date(), 1)),
+            (range) => Boolean(range?.from),
+            "Selecione a data da reserva.",
+          )
+          .refine(
+            (range) =>
+              !range?.from || range.from >= startOfDay(addDays(new Date(), 1)),
             "A data da reserva deve começar a partir de amanhã.",
           ),
-        schedules: z.array(z.object({ id: z.number(), name: z.string() })).min(1, "Selecione pelo menos um horário."),
+        schedules: z
+          .array(z.object({ id: z.number(), name: z.string() }))
+          .min(1, "Selecione pelo menos um horário."),
         quantity: z
           .number({ error: "Informe a quantidade." })
           .int("A quantidade deve ser um número inteiro.")
@@ -54,7 +76,10 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
           .string()
           .trim()
           .min(1, "Campo 'propósito' é obrigatório.")
-          .max(PURPOSE_MAX, `Propósito deve ter no máximo ${PURPOSE_MAX} caracteres.`),
+          .max(
+            PURPOSE_MAX,
+            `Propósito deve ter no máximo ${PURPOSE_MAX} caracteres.`,
+          ),
       }),
     [total],
   );
@@ -93,7 +118,8 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
         <div className="flex flex-col items-start rounded-md border p-2 shadow-md dark:border-violet-400/20 dark:shadow-violet-400/20">
           <span className="text-base font-bold">{resource.name}</span>
           <span className="text-xs text-muted-foreground">
-            {total} unidade(s){resource.description ? ` · ${resource.description}` : ""}
+            {total} unidade(s)
+            {resource.description ? ` · ${resource.description}` : ""}
           </span>
         </div>
       }
@@ -110,7 +136,9 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
             calendarRules="block"
             label="Data da reserva"
             value={field.state.value}
-            errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+            errors={
+              field.state.meta.isTouched ? field.state.meta.errors : undefined
+            }
             onChange={(range) => {
               field.handleChange(range);
               form.setFieldValue("schedules", []);
@@ -121,10 +149,13 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
 
       <form.Field name="quantity">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor="resource-reserve-quantity">Quantidade</FieldLabel>
+              <FieldLabel htmlFor="resource-reserve-quantity">
+                Quantidade
+              </FieldLabel>
               <Input
                 id="resource-reserve-quantity"
                 type="number"
@@ -133,17 +164,26 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
                 max={total}
                 value={Number.isNaN(field.state.value) ? "" : field.state.value}
                 onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.valueAsNumber)}
+                onChange={(event) =>
+                  field.handleChange(event.target.valueAsNumber)
+                }
                 aria-invalid={isInvalid}
               />
-              <FieldDescription>Os horários sem essa quantidade livre no período não aparecem.</FieldDescription>
+              <FieldDescription>
+                Os horários sem essa quantidade livre no período não aparecem.
+              </FieldDescription>
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
             </Field>
           );
         }}
       </form.Field>
 
-      <form.Subscribe selector={(state) => ({ range: state.values.range, quantity: state.values.quantity })}>
+      <form.Subscribe
+        selector={(state) => ({
+          range: state.values.range,
+          quantity: state.values.quantity,
+        })}
+      >
         {({ range, quantity }) => (
           <form.Field name="schedules">
             {(field) => (
@@ -151,11 +191,19 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
                 id="resource-reserve-schedules"
                 range={range}
                 resources={[
-                  { id: Number(resource.id), quantity: Number.isInteger(quantity) && quantity > 0 ? quantity : 1 },
+                  {
+                    id: Number(resource.id),
+                    quantity:
+                      Number.isInteger(quantity) && quantity > 0 ? quantity : 1,
+                  },
                 ]}
                 value={field.state.value}
                 onChange={field.handleChange}
-                errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                errors={
+                  field.state.meta.isTouched
+                    ? field.state.meta.errors
+                    : undefined
+                }
               />
             )}
           </form.Field>
@@ -164,10 +212,13 @@ export function ResourceReserveModal({ resource, initialRange, open, onClose, on
 
       <form.Field name="purpose">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor="resource-reserve-purpose">Propósito</FieldLabel>
+              <FieldLabel htmlFor="resource-reserve-purpose">
+                Propósito
+              </FieldLabel>
               <InputGroup>
                 <InputGroupTextarea
                   id="resource-reserve-purpose"

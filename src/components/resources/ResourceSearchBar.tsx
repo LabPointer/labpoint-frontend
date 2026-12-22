@@ -3,7 +3,10 @@ import type { DateRange } from "react-day-picker";
 import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
 import { DateRangeField } from "@/components/reserve/DateRangeField";
-import { ReservableResourceMultiSelect, ScheduleMultiSelect } from "@/components/shared/entity-selects";
+import {
+  ReservableResourceMultiSelect,
+  ScheduleMultiSelect,
+} from "@/components/shared/entity-selects";
 import { PageLimitSelect } from "@/components/shared/PageLimitSelect";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
 import { SearchPanel, SearchTextField } from "@/components/shared/SearchPanel";
@@ -85,7 +88,12 @@ export function ResourceSearchBar({
             onValueChange={setSearch}
           />
         )}
-        <PageLimitSelect id="resource-limit" value={limit} onValueChange={setLimit} className="w-full sm:w-40" />
+        <PageLimitSelect
+          id="resource-limit"
+          value={limit}
+          onValueChange={setLimit}
+          className="w-full sm:w-40"
+        />
       </div>
       {/* Colunas de no mínimo 16rem: o período não quebra linha; os campos descem quando não cabem. */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">

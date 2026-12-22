@@ -10,7 +10,13 @@ import {
   ReserveCardStat,
 } from "@/components/shared/ReserveCardParts";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export type ListData = {
   id: number;
@@ -32,7 +38,15 @@ export type SpaceCardProps = {
 const MAX_VISIBLE_RESOURCES = 4;
 
 export function SpaceCard(props: SpaceCardProps) {
-  const { name, capacity, description, resources = [], subjects = [], locked, onReserve } = props;
+  const {
+    name,
+    capacity,
+    description,
+    resources = [],
+    subjects = [],
+    locked,
+    onReserve,
+  } = props;
   const visibleResources = resources.slice(0, MAX_VISIBLE_RESOURCES);
   const hiddenResources = resources.slice(MAX_VISIBLE_RESOURCES);
   const subjectNames = subjects.map((subject) => subject.name).join(", ");
@@ -55,7 +69,9 @@ export function SpaceCard(props: SpaceCardProps) {
             title={subjectNames || undefined}
           >
             <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="line-clamp-2">{subjectNames || "Sem matérias vinculadas"}</span>
+            <span className="line-clamp-2">
+              {subjectNames || "Sem matérias vinculadas"}
+            </span>
           </p>
         </div>
         <AvailabilityBadge available={!locked} unavailableLabel="Bloqueado" />
@@ -64,7 +80,12 @@ export function SpaceCard(props: SpaceCardProps) {
       <CardContent className="flex flex-1 flex-col gap-4 p-0">
         {/* Números que decidem a escolha da sala */}
         <dl className="grid grid-cols-2 gap-2">
-          <ReserveCardStat icon={<Users />} label="Capacidade" value={capacity} unit="lugares" />
+          <ReserveCardStat
+            icon={<Users />}
+            label="Capacidade"
+            value={capacity}
+            unit="lugares"
+          />
           <ReserveCardStat
             icon={<Package />}
             label="Recursos"
@@ -76,7 +97,10 @@ export function SpaceCard(props: SpaceCardProps) {
         <ReserveCardDescription text={description} />
 
         {resources.length > 0 && (
-          <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Recursos da sala">
+          <ul
+            className="mt-auto flex flex-wrap gap-1.5"
+            aria-label="Recursos da sala"
+          >
             {visibleResources.map((resource) => (
               <li key={resource.id}>
                 <Badge
@@ -92,7 +116,9 @@ export function SpaceCard(props: SpaceCardProps) {
                 <Badge
                   variant="outline"
                   className="rounded-md text-neutral-500 dark:text-neutral-400"
-                  title={hiddenResources.map((resource) => resource.name).join(", ")}
+                  title={hiddenResources
+                    .map((resource) => resource.name)
+                    .join(", ")}
                 >
                   +{hiddenResources.length}
                 </Badge>

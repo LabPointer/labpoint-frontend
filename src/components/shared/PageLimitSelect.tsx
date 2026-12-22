@@ -1,6 +1,12 @@
 import { PAGE_LIMIT_OPTIONS } from "#/lib/utils/pagination";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 type PageLimitSelectProps = {
@@ -14,7 +20,10 @@ type PageLimitSelectProps = {
   selectClassName?: string;
 };
 
-const items = PAGE_LIMIT_OPTIONS.map((option) => ({ label: String(option), value: option }));
+const items = PAGE_LIMIT_OPTIONS.map((option) => ({
+  label: String(option),
+  value: option,
+}));
 
 /** Quantidade de itens por página (10 a 50, de 10 em 10). Lista fechada: só aceita valores válidos. */
 export function PageLimitSelect({
@@ -31,7 +40,11 @@ export function PageLimitSelect({
       <FieldLabel htmlFor={id} className={cn("font-bold", labelClassName)}>
         {label}
       </FieldLabel>
-      <Select items={items} value={value} onValueChange={(next) => next !== null && onValueChange(Number(next))}>
+      <Select
+        items={items}
+        value={value}
+        onValueChange={(next) => next !== null && onValueChange(Number(next))}
+      >
         <SelectTrigger id={id} className={cn("w-full", selectClassName)}>
           <SelectValue />
         </SelectTrigger>

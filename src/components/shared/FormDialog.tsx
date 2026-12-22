@@ -65,7 +65,12 @@ export function FormDialog({
 
         <DialogFooter className="flex border-t bg-transparent">
           <Field orientation="horizontal" className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={onReset} disabled={isSubmitting}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onReset}
+              disabled={isSubmitting}
+            >
               Limpar
             </Button>
             <Button type="submit" form={formId} disabled={isSubmitting}>

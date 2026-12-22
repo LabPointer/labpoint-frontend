@@ -20,11 +20,20 @@ type ManageSubjectDialogProps = {
 };
 
 const nameRule = z.string().max(100, "Nome deve ter no máximo 100 caracteres.");
-const createSchema = z.object({ name: nameRule.min(1, "Nome é obrigatório."), enabled: z.boolean() });
+const createSchema = z.object({
+  name: nameRule.min(1, "Nome é obrigatório."),
+  enabled: z.boolean(),
+});
 const editSchema = z.object({ name: nameRule, enabled: z.boolean() });
 
 /** Dialog único de criação/edição. O pai deve remontá-lo (`key`) a cada abertura. */
-export function ManageSubjectDialog({ mode, subject, open, onClose, onSubmit }: ManageSubjectDialogProps) {
+export function ManageSubjectDialog({
+  mode,
+  subject,
+  open,
+  onClose,
+  onSubmit,
+}: ManageSubjectDialogProps) {
   const isEdit = mode === "edit";
 
   const form = useForm({
@@ -58,7 +67,8 @@ export function ManageSubjectDialog({ mode, subject, open, onClose, onSubmit }: 
     >
       <form.Field name="name">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -69,7 +79,11 @@ export function ManageSubjectDialog({ mode, subject, open, onClose, onSubmit }: 
                 onBlur={field.handleBlur}
                 onChange={(event) => field.handleChange(event.target.value)}
                 aria-invalid={isInvalid}
-                placeholder={isEdit ? `Nome atual: ${subject?.name ?? ""}` : "Nome da matéria..."}
+                placeholder={
+                  isEdit
+                    ? `Nome atual: ${subject?.name ?? ""}`
+                    : "Nome da matéria..."
+                }
                 autoComplete="off"
               />
               {isInvalid && <FieldError errors={field.state.meta.errors} />}

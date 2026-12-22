@@ -17,7 +17,13 @@ type InfoTarget = { space: Space; kind: InfoKind };
 type SpaceTableContext = { onInfo: (space: Space, kind: InfoKind) => void };
 
 export const spaceColumns: DataColumn<Space, SpaceTableContext>[] = [
-  { id: "name", label: "Nome", hideable: false, cellClassName: "font-bold", cell: (space) => space.name },
+  {
+    id: "name",
+    label: "Nome",
+    hideable: false,
+    cellClassName: "font-bold",
+    cell: (space) => space.name,
+  },
   {
     id: "capacity",
     label: "Capacidade",
@@ -33,7 +39,11 @@ export const spaceColumns: DataColumn<Space, SpaceTableContext>[] = [
     cellClassName: "text-center",
     cell: (space, { onInfo }) =>
       space.description ? (
-        <IconCountButton icon={FileText} label="Ver descrição" onClick={() => onInfo(space, "description")} />
+        <IconCountButton
+          icon={FileText}
+          label="Ver descrição"
+          onClick={() => onInfo(space, "description")}
+        />
       ) : (
         "—"
       ),
@@ -95,7 +105,12 @@ const infoTitles: Record<InfoKind, string> = {
   resources: "Recursos",
 };
 
-export function ManageSpaceTable({ spaces, columns, onEdit, onDelete }: ManageSpaceTableProps) {
+export function ManageSpaceTable({
+  spaces,
+  columns,
+  onEdit,
+  onDelete,
+}: ManageSpaceTableProps) {
   const info = useFormDialog<InfoTarget>();
   const target = info.target;
   const openInfo = info.open;
@@ -125,10 +140,18 @@ export function ManageSpaceTable({ spaces, columns, onEdit, onDelete }: ManageSp
         caption="Lista de espaços."
         actions={(space) => (
           <>
-            <Button variant="outline" size="icon" aria-label={`Editar ${space.name}`} onClick={() => onEdit(space)}>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label={`Editar ${space.name}`}
+              onClick={() => onEdit(space)}
+            >
               <Pencil className="size-4" />
             </Button>
-            <DeleteButton label={`Excluir ${space.name}`} onClick={() => onDelete(space)} />
+            <DeleteButton
+              label={`Excluir ${space.name}`}
+              onClick={() => onDelete(space)}
+            />
           </>
         )}
       />
@@ -140,13 +163,19 @@ function SpaceInfoContent({ target }: { target: InfoTarget }) {
   const { space, kind } = target;
 
   if (kind === "description") {
-    return <p className="whitespace-pre-wrap wrap-break-word">{space.description || "Sem descrição."}</p>;
+    return (
+      <p className="whitespace-pre-wrap wrap-break-word">
+        {space.description || "Sem descrição."}
+      </p>
+    );
   }
 
   const items = kind === "subjects" ? space.subjects : space.resources;
   if (items.length === 0) {
     return (
-      <p className="text-muted-foreground">{kind === "subjects" ? "Sem matérias vinculadas." : "Sem recursos."}</p>
+      <p className="text-muted-foreground">
+        {kind === "subjects" ? "Sem matérias vinculadas." : "Sem recursos."}
+      </p>
     );
   }
 
@@ -154,7 +183,10 @@ function SpaceInfoContent({ target }: { target: InfoTarget }) {
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
         <li key={item.id}>
-          <Badge variant="outline" className="rounded-full px-2.5 py-0.5 text-xs font-normal">
+          <Badge
+            variant="outline"
+            className="rounded-full px-2.5 py-0.5 text-xs font-normal"
+          >
             {item.name}
           </Badge>
         </li>

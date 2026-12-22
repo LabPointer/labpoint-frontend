@@ -11,9 +11,18 @@ import {
 } from "#/lib/queries/resources";
 import { succeeded } from "#/lib/utils/api-result";
 import { DEFAULT_PAGE_LIMIT, toPaged } from "#/lib/utils/pagination";
-import { ManageResourceDialog, type ResourceFormData } from "@/components/manage-resources/ManageResourceDialog";
-import { ManageResourceSearchBar, type ResourceFilters } from "@/components/manage-resources/ManageResourceSearchBar";
-import { ManageResourceTable, resourceColumns } from "@/components/manage-resources/ManageResourceTable";
+import {
+  ManageResourceDialog,
+  type ResourceFormData,
+} from "@/components/manage-resources/ManageResourceDialog";
+import {
+  ManageResourceSearchBar,
+  type ResourceFilters,
+} from "@/components/manage-resources/ManageResourceSearchBar";
+import {
+  ManageResourceTable,
+  resourceColumns,
+} from "@/components/manage-resources/ManageResourceTable";
 import { DeleteConfirmDialog } from "@/components/shared/DeleteConfirmDialog";
 import { ColumnChooser } from "@/components/shared/data-table/ColumnChooser";
 import { useColumnPreferences } from "@/components/shared/data-table/use-column-preferences";
@@ -53,7 +62,12 @@ function RouteComponent() {
   async function handleDelete() {
     const resource = deleteDialog.target;
     if (!resource) return;
-    const ok = await succeeded(deleteResource.mutateAsync({ id: resource.id, confirmName: resource.name }));
+    const ok = await succeeded(
+      deleteResource.mutateAsync({
+        id: resource.id,
+        confirmName: resource.name,
+      }),
+    );
     if (ok) deleteDialog.close();
   }
 
@@ -74,16 +88,24 @@ function RouteComponent() {
     const resource = editDialog.target;
     if (!resource) return;
 
-    const currentQuantity = resource.quantity == null ? null : Number(resource.quantity);
+    const currentQuantity =
+      resource.quantity == null ? null : Number(resource.quantity);
     const ok = await succeeded(
       editResource.mutateAsync({
         id: resource.id,
         name: data.name.length > 0 ? data.name : null,
         enabled: data.enabled,
         // "" remove a descrição; `null` mantém a atual
-        description: data.description === (resource.description ?? "") ? null : data.description,
-        reservable: data.reservable === resource.reservable ? null : data.reservable,
-        quantity: data.reservable && data.quantity !== currentQuantity ? data.quantity : null,
+        description:
+          data.description === (resource.description ?? "")
+            ? null
+            : data.description,
+        reservable:
+          data.reservable === resource.reservable ? null : data.reservable,
+        quantity:
+          data.reservable && data.quantity !== currentQuantity
+            ? data.quantity
+            : null,
       }),
     );
     if (ok) editDialog.close();
@@ -125,7 +147,10 @@ function RouteComponent() {
       )}
 
       <section className="container mb-8">
-        <ManageResourceSearchBar onSearch={setFilters} onAddNewResource={() => createDialog.open()} />
+        <ManageResourceSearchBar
+          onSearch={setFilters}
+          onAddNewResource={() => createDialog.open()}
+        />
       </section>
 
       <section className="container">

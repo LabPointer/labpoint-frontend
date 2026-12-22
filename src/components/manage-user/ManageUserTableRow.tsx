@@ -1,6 +1,14 @@
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ApiError } from "#/lib/types/error-types";
 import { useApi } from "#/lib/utils/restapi";
@@ -16,11 +24,16 @@ const roleRecord: Record<number, string> = {
   0: "Usuário",
   1: "Administrador",
   2: "Root",
-}
+};
 
 const api = useApi();
 
-function userQuery({ searchQuery, role, subjectId, status }: UserSearchFilters) {
+function userQuery({
+  searchQuery,
+  role,
+  subjectId,
+  status,
+}: UserSearchFilters) {
   const query = useSuspenseQuery({
     queryKey: ["user-data", searchQuery, role, subjectId, status],
     queryFn: async () => {
@@ -59,7 +72,9 @@ export function ManageUserTableRow({ props, onEdit }: ManageUserTableRowProps) {
     <>
       <div className="flex flex-wrap justify-between items-center mb-6">
         <h2 className="text-xl font-bold">Usuarios</h2>
-        <span className="text-sm font-bold">Encontrados: {data.length || 0}</span>
+        <span className="text-sm font-bold">
+          Encontrados: {data.length || 0}
+        </span>
       </div>
       <Table className="w-full bg-white dark:bg-white/5 border dark:border-violet-500/10 shadow-md hover:shadow-lg p-4 dark:shadow-violet-300/15">
         <TableCaption>Lista de usuarios</TableCaption>

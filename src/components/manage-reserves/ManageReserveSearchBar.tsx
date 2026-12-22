@@ -6,7 +6,11 @@ import { toApiDate } from "#/lib/queries/reserves";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
 import { reserveStatusFilterOptions } from "#/lib/utils/reservation-utils";
 import { DateRangeField } from "@/components/reserve/DateRangeField";
-import { AccountMultiSelect, ScheduleMultiSelect, SpaceMultiSelect } from "@/components/shared/entity-selects";
+import {
+  AccountMultiSelect,
+  ScheduleMultiSelect,
+  SpaceMultiSelect,
+} from "@/components/shared/entity-selects";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { PageLimitSelect } from "@/components/shared/PageLimitSelect";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
@@ -50,7 +54,9 @@ type ManageReserveSearchBarProps = {
   onSearch: (filters: ReserveFilters) => void;
 };
 
-export function ManageReserveSearchBar({ onSearch }: ManageReserveSearchBarProps) {
+export function ManageReserveSearchBar({
+  onSearch,
+}: ManageReserveSearchBarProps) {
   const maxDate = useMemo(() => endOfYear(addYears(new Date(), 1)), []);
   const [spaces, setSpaces] = useState<RemoteOption[]>([]);
   const [range, setRange] = useState<DateRange>(defaultRange);
@@ -88,10 +94,21 @@ export function ManageReserveSearchBar({ onSearch }: ManageReserveSearchBarProps
           onValueChange={setSpaces}
           className="min-w-50 flex-1"
         />
-        <PageLimitSelect id="reserve-limit" value={limit} onValueChange={setLimit} className="w-full sm:w-40" />
+        <PageLimitSelect
+          id="reserve-limit"
+          value={limit}
+          onValueChange={setLimit}
+          className="w-full sm:w-40"
+        />
       </div>
 
-      <SearchFilters activeCount={[schedules.length, accounts.length, status !== undefined].filter(Boolean).length}>
+      <SearchFilters
+        activeCount={
+          [schedules.length, accounts.length, status !== undefined].filter(
+            Boolean,
+          ).length
+        }
+      >
         <DateRangeField
           id="reserve-period"
           label="Período"

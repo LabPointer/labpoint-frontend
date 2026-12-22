@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import type { components } from "#/lib/utils/api";
 import { assertOk, unwrap, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
@@ -7,10 +12,16 @@ import { invalidateReservations, toApiDate } from "./reserves";
 
 export type CalendarDay = components["schemas"]["CalendarDayResponseDTO"];
 export type Holiday = components["schemas"]["HolidayResponseDTO"];
-export type AffectedReserves = components["schemas"]["AffectedReservesResponseDTO"];
+export type AffectedReserves =
+  components["schemas"]["AffectedReservesResponseDTO"];
 
 /** Valores de `EHolidaySource` no backend (Models/Types.cs). */
-export const HOLIDAY_SOURCE = { NATIONAL: 0, STATE: 1, MUNICIPAL: 2, CUSTOM: 3 } as const;
+export const HOLIDAY_SOURCE = {
+  NATIONAL: 0,
+  STATE: 1,
+  MUNICIPAL: 2,
+  CUSTOM: 3,
+} as const;
 
 const HOLIDAY_SOURCE_LABELS: Record<number, string> = {
   [HOLIDAY_SOURCE.NATIONAL]: "Nacional",
@@ -19,11 +30,13 @@ const HOLIDAY_SOURCE_LABELS: Record<number, string> = {
   [HOLIDAY_SOURCE.CUSTOM]: "Extra",
 };
 
-export const holidaySourceLabel = (source: number | string) => HOLIDAY_SOURCE_LABELS[Number(source)] ?? "—";
+export const holidaySourceLabel = (source: number | string) =>
+  HOLIDAY_SOURCE_LABELS[Number(source)] ?? "—";
 
 export const calendarKeys = {
   all: ["calendar"] as const,
-  days: (startAt: string, endAt: string) => [...calendarKeys.all, "days", startAt, endAt] as const,
+  days: (startAt: string, endAt: string) =>
+    [...calendarKeys.all, "days", startAt, endAt] as const,
   affected: (date: string) => [...calendarKeys.all, "affected", date] as const,
 };
 
@@ -34,14 +47,20 @@ export const parseApiDate = (value: string) => {
 };
 
 /** Fins de semana, feriados e liberações de cada dia do período (no máximo 400 dias). */
-export function useCalendarDays(range: { startAt: Date; endAt: Date }, options: { enabled?: boolean } = {}) {
+export function useCalendarDays(
+  range: { startAt: Date; endAt: Date },
+  options: { enabled?: boolean } = {},
+) {
   const startAt = toApiDate(range.startAt);
   const endAt = toApiDate(range.endAt);
   return useQuery({
     queryKey: calendarKeys.days(startAt, endAt),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/calendar/days", { params: { query: { StartAt: startAt, EndAt: endAt } }, signal }),
+        await api.GET("/calendar/days", {
+          params: { query: { StartAt: startAt, EndAt: endAt } },
+          signal,
+        }),
         "Erro ao carregar o calendário.",
       ),
     enabled: options.enabled ?? true,
@@ -56,7 +75,10 @@ export function useAffectedReserves(date: string | null) {
     queryKey: calendarKeys.affected(date ?? ""),
     queryFn: async ({ signal }) =>
       unwrap(
-        await api.GET("/calendar/admin/affected", { params: { query: { date: date ?? "" } }, signal }),
+        await api.GET("/calendar/admin/affected", {
+          params: { query: { date: date ?? "" } },
+          signal,
+        }),
         "Erro ao buscar as reservas do dia.",
       ),
     enabled: date !== null,
@@ -67,16 +89,22 @@ export function useAffectedReserves(date: string | null) {
 function useInvalidateCalendar() {
   const queryClient = useQueryClient();
   return () =>
-    Promise.all([queryClient.invalidateQueries({ queryKey: calendarKeys.all }), invalidateReservations(queryClient)]);
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: calendarKeys.all }),
+      invalidateReservations(queryClient),
+    ]);
 }
 
 export function useReleaseDates() {
   const invalidate = useInvalidateCalendar();
   return useMutation({
-    mutationFn: async (dates: string[]) => assertOk(await api.POST("/calendar/admin/release", { body: { dates } })),
+    mutationFn: async (dates: string[]) =>
+      assertOk(await api.POST("/calendar/admin/release", { body: { dates } })),
     onSuccess: (_, dates) => {
       notifySuccess(
-        dates.length === 1 ? "Data liberada para reservas." : `${dates.length} datas liberadas para reservas.`,
+        dates.length === 1
+          ? "Data liberada para reservas."
+          : `${dates.length} datas liberadas para reservas.`,
       );
       return invalidate();
     },
@@ -90,7 +118,11 @@ export function useRevokeDate() {
     mutationFn: async (body: components["schemas"]["RevokeDateRequestDTO"]) =>
       assertOk(await api.POST("/calendar/admin/revoke", { body })),
     onSuccess: (_, body) => {
-      notifySuccess(body.keepReserves ? "Data bloqueada; as reservas existentes foram mantidas." : "Data bloqueada.");
+      notifySuccess(
+        body.keepReserves
+          ? "Data bloqueada; as reservas existentes foram mantidas."
+          : "Data bloqueada.",
+      );
       return invalidate();
     },
     onError: notifyError,
@@ -100,8 +132,9 @@ export function useRevokeDate() {
 export function useAddHoliday() {
   const invalidate = useInvalidateCalendar();
   return useMutation({
-    mutationFn: async (body: components["schemas"]["HolidayCreateRequestDTO"]) =>
-      assertOk(await api.POST("/calendar/admin/holiday", { body })),
+    mutationFn: async (
+      body: components["schemas"]["HolidayCreateRequestDTO"],
+    ) => assertOk(await api.POST("/calendar/admin/holiday", { body })),
     onSuccess: () => {
       notifySuccess("Feriado cadastrado.");
       return invalidate();
@@ -114,7 +147,11 @@ export function useRemoveHoliday() {
   const invalidate = useInvalidateCalendar();
   return useMutation({
     mutationFn: async (holidayId: number) =>
-      assertOk(await api.DELETE("/calendar/admin/holiday/{holidayId}", { params: { path: { holidayId } } })),
+      assertOk(
+        await api.DELETE("/calendar/admin/holiday/{holidayId}", {
+          params: { path: { holidayId } },
+        }),
+      ),
     onSuccess: () => {
       notifySuccess("Feriado removido.");
       return invalidate();

@@ -10,7 +10,11 @@ import {
 } from "#/lib/utils/month-year";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { MonthYearGrid } from "./MonthYearGrid";
 
@@ -53,16 +57,24 @@ export function MonthYearRangePicker({
   const resolvedMinYear = minYear ?? today.year - 10;
   const resolvedMaxYear = maxYear ?? maxMonth?.year ?? today.year + 2;
   const years = useMemo(
-    () => Array.from({ length: resolvedMaxYear - resolvedMinYear + 1 }, (_, index) => resolvedMinYear + index),
+    () =>
+      Array.from(
+        { length: resolvedMaxYear - resolvedMinYear + 1 },
+        (_, index) => resolvedMinYear + index,
+      ),
     [resolvedMinYear, resolvedMaxYear],
   );
 
-  const [uncontrolled, setUncontrolled] = useState<MonthYearRange>(defaultValue ?? {});
+  const [uncontrolled, setUncontrolled] = useState<MonthYearRange>(
+    defaultValue ?? {},
+  );
   const selected = value ?? uncontrolled;
   const [open, setOpen] = useState(false);
   /** Primeiro clique de uma seleção em andamento (ainda sem o mês final). */
   const [anchor, setAnchor] = useState<MonthYear | undefined>();
-  const [viewYear, setViewYear] = useState(selected.from?.year ?? maxMonth?.year ?? today.year);
+  const [viewYear, setViewYear] = useState(
+    selected.from?.year ?? maxMonth?.year ?? today.year,
+  );
   const [hoverMonth, setHoverMonth] = useState<MonthYear | undefined>();
 
   function commit(next: MonthYearRange) {
@@ -98,12 +110,20 @@ export function MonthYearRangePicker({
   }
 
   const { from, to } = selected;
-  const triggerLabel = from && to ? formatMonthYearPeriod({ from, to }) : from ? formatMonthYear(from) : placeholder;
+  const triggerLabel =
+    from && to
+      ? formatMonthYearPeriod({ from, to })
+      : from
+        ? formatMonthYear(from)
+        : placeholder;
 
   return (
     <Field className={cn("w-fit", className)}>
       {label && (
-        <FieldLabel htmlFor={id} className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+        <FieldLabel
+          htmlFor={id}
+          className="text-sm font-semibold text-neutral-800 dark:text-neutral-200"
+        >
           {label}
         </FieldLabel>
       )}
@@ -120,7 +140,9 @@ export function MonthYearRangePicker({
         >
           <span className="flex items-center gap-2">
             <CalendarIcon className="size-4 text-violet-500 dark:text-violet-400" />
-            <span className={cn(!from && "text-muted-foreground")}>{triggerLabel}</span>
+            <span className={cn(!from && "text-muted-foreground")}>
+              {triggerLabel}
+            </span>
           </span>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-72 p-3">

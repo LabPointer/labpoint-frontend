@@ -9,7 +9,11 @@ import {
   singleMonthPeriod,
 } from "#/lib/utils/month-year";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { emptyReportData, type ReportData, type ReportKind } from "#/lib/utils/report";
+import {
+  emptyReportData,
+  type ReportData,
+  type ReportKind,
+} from "#/lib/utils/report";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ReportRankingCard } from "./ReportRankingCard";
@@ -28,16 +32,26 @@ type ReportPageProps = {
 };
 
 /** Tela de relatório (salas ou recursos): período, indicadores, rankings, usuários, reservas e PDF. */
-export function ReportPage({ kind, useReportQuery, useRefresh }: ReportPageProps) {
+export function ReportPage({
+  kind,
+  useReportQuery,
+  useRefresh,
+}: ReportPageProps) {
   // Só meses encerrados: o atual e os futuros ainda mudam (confirmações, cancelamentos, novas reservas).
   const maxMonth = useMemo(previousMonthYear, []);
-  const [period, setPeriod] = useState<MonthYearPeriod>(() => singleMonthPeriod(maxMonth));
+  const [period, setPeriod] = useState<MonthYearPeriod>(() =>
+    singleMonthPeriod(maxMonth),
+  );
   const [isExporting, setIsExporting] = useState(false);
   const report = useReportQuery(period);
   const refresh = useRefresh();
 
   const data = report.data ?? emptyReportData(period, kind);
-  const mode: ReportMode = report.isPending ? "loading" : data.isPreview ? "preview" : "data";
+  const mode: ReportMode = report.isPending
+    ? "loading"
+    : data.isPreview
+      ? "preview"
+      : "data";
   const failed = report.isError && !report.data;
 
   async function handleExport() {
@@ -56,7 +70,10 @@ export function ReportPage({ kind, useReportQuery, useRefresh }: ReportPageProps
   }
 
   return (
-    <section className="container flex flex-col gap-6" aria-busy={report.isFetching}>
+    <section
+      className="container flex flex-col gap-6"
+      aria-busy={report.isFetching}
+    >
       <ReportToolbar
         title={data.copy.title}
         subtitle={data.copy.subtitle}
@@ -76,9 +93,16 @@ export function ReportPage({ kind, useReportQuery, useRefresh }: ReportPageProps
         <Card className={reportCardClass("data")}>
           <div className="flex flex-col items-center gap-3 py-6 text-center">
             <p className="font-bold text-destructive">
-              Erro: {report.error instanceof Error ? report.error.message : "Erro desconhecido."}
+              Erro:{" "}
+              {report.error instanceof Error
+                ? report.error.message
+                : "Erro desconhecido."}
             </p>
-            <Button type="button" variant="outline" onClick={() => report.refetch()}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => report.refetch()}
+            >
               Tentar novamente
             </Button>
           </div>
@@ -92,9 +116,10 @@ export function ReportPage({ kind, useReportQuery, useRefresh }: ReportPageProps
             >
               <EyeIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <p>
-                <strong>Prévia do relatório.</strong> Não há reservas contabilizadas em {formatMonthYearPeriod(period)},
-                então os indicadores aparecem como esqueleto. O PDF exportado mantém essa estrutura e leva a marca
-                “PRÉVIA”.
+                <strong>Prévia do relatório.</strong> Não há reservas
+                contabilizadas em {formatMonthYearPeriod(period)}, então os
+                indicadores aparecem como esqueleto. O PDF exportado mantém essa
+                estrutura e leva a marca “PRÉVIA”.
               </p>
             </div>
           )}

@@ -2,14 +2,11 @@ import createClient, { type Middleware } from "openapi-fetch";
 import type { components, paths } from "./api";
 
 type ApiPaths = {
-  [Path in keyof paths as Path extends `/api${infer Route}` ? Route : never]: paths[Path];
+  [
+    Path in keyof paths as Path extends `/api${infer Route}` ? Route : never
+  ]: paths[Path];
 };
 
-/**
- * Endereço da API.
- * - Navegador: usa /api no próprio domínio do front; o Vite ou a Vercel repassa para o backend.
- * - Servidor (SSR): VITE_API_URL (URL do backend, com ou sem /api) ou localhost:8080.
- */
 const getBaseUrl = () => {
   if (typeof window !== "undefined") {
     return window.location.origin;
@@ -17,9 +14,7 @@ const getBaseUrl = () => {
 
   const runtimeEnv = typeof process !== "undefined" ? process.env : undefined;
   const configuredApiUrl = (
-    runtimeEnv?.VITE_API_URL?.trim() ||
     runtimeEnv?.API_URL?.trim() ||
-    import.meta.env.VITE_API_URL?.trim() ||
     ""
   ).replace(/\/+$/, "");
 
@@ -33,7 +28,7 @@ const getApiBaseUrl = () => {
 
 const client = createClient<ApiPaths>({
   baseUrl: getApiBaseUrl(),
-  credentials: "include"
+  credentials: "include",
 });
 
 const authMiddleware: Middleware = {
@@ -41,7 +36,8 @@ const authMiddleware: Middleware = {
     const isAuthRequest =
       request.url.includes("/auth/sign-in") ||
       request.url.includes("/auth/sign-out");
-    let shouldLogout = (response.status === 401 || response.status === 403) && !isAuthRequest;
+    let shouldLogout =
+      (response.status === 401 || response.status === 403) && !isAuthRequest;
 
     if (!shouldLogout && response.status >= 400) {
       try {

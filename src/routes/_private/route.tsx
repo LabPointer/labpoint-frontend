@@ -1,4 +1,10 @@
-import { createFileRoute, type LinkProps, Outlet, redirect, useLocation } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  type LinkProps,
+  Outlet,
+  redirect,
+  useLocation,
+} from "@tanstack/react-router";
 import { type CSSProperties, useState } from "react";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { AppSidebar } from "@/components/AppSideBar";
@@ -8,7 +14,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { useCheckOutAlerts } from "@/components/usage/use-check-out-alerts";
 
 export const Route = createFileRoute("/_private")({
-  beforeLoad: async ({ context }) => {
+  beforeLoad: ({ context }) => {
     const { sessionInfo } = context;
     if (!sessionInfo) {
       throw redirect({ to: "/" });
@@ -42,7 +48,9 @@ function RouteComponent() {
   const { pathname } = useLocation();
   const routeTitle = routeTitles.get(pathname as LinkProps["to"]) ?? "Labpoint";
   const { sessionInfo } = Route.useRouteContext();
-  const isAdmin = !!sessionInfo && (sessionInfo.roles.includes("Admin") || sessionInfo.roles.includes("Root"));
+  const isAdmin =
+    !!sessionInfo &&
+    (sessionInfo.roles.includes("Admin") || sessionInfo.roles.includes("Root"));
   // Mesmas queries da sidebar (o React Query compartilha o cache): avisa no botão do menu no mobile.
   const checkOutAlerts = useCheckOutAlerts({ isAdmin });
   const hasAlert = checkOutAlerts.mine || checkOutAlerts.admin;
@@ -77,7 +85,9 @@ function RouteComponent() {
           </div>
 
           <div>
-            <h1 className="mt-0.5 text-center text-base font-bold sm:text-lg">{routeTitle}</h1>
+            <h1 className="mt-0.5 text-center text-base font-bold sm:text-lg">
+              {routeTitle}
+            </h1>
           </div>
 
           <div className="flex items-center">

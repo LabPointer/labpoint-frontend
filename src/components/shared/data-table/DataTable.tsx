@@ -1,6 +1,14 @@
 import type { ReactNode } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import type { DataColumn } from "./columns";
 import type { RowSelection } from "./use-row-selection";
 
@@ -25,8 +33,16 @@ type DataTableProps<T, C> = {
  * As classes precisam ser literais para o Tailwind gerá-las.
  */
 const layoutTiers = [
-  { maxColumns: 4, cards: "@lg/data-table:hidden", table: "@lg/data-table:block" },
-  { maxColumns: 6, cards: "@2xl/data-table:hidden", table: "@2xl/data-table:block" },
+  {
+    maxColumns: 4,
+    cards: "@lg/data-table:hidden",
+    table: "@lg/data-table:block",
+  },
+  {
+    maxColumns: 6,
+    cards: "@2xl/data-table:hidden",
+    table: "@2xl/data-table:block",
+  },
   {
     maxColumns: Number.POSITIVE_INFINITY,
     cards: "@min-[54rem]/data-table:hidden",
@@ -53,13 +69,17 @@ export function DataTable<T, C = undefined>({
   rowLabel,
 }: DataTableProps<T, C>) {
   const [titleColumn, ...detailColumns] = columns;
-  const selectedOnPage = selection ? rows.filter((row) => selection.isSelected(row)).length : 0;
+  const selectedOnPage = selection
+    ? rows.filter((row) => selection.isSelected(row)).length
+    : 0;
   const allOnPage = rows.length > 0 && selectedOnPage === rows.length;
   const label = (row: T) => `Selecionar ${rowLabel ? rowLabel(row) : "linha"}`;
   // Cartão compacto quando há poucos detalhes: as ações sobem para a linha do título, sem rodapé.
   const compact = detailColumns.length <= 2;
   const columnCount = columns.length + (actions ? 1 : 0) + (selection ? 1 : 0);
-  const tier = layoutTiers.find((t) => columnCount <= t.maxColumns) ?? layoutTiers[layoutTiers.length - 1];
+  const tier =
+    layoutTiers.find((t) => columnCount <= t.maxColumns) ??
+    layoutTiers[layoutTiers.length - 1];
 
   return (
     <div className="@container/data-table">
@@ -73,40 +93,62 @@ export function DataTable<T, C = undefined>({
               id="select-page-mobile"
               checked={allOnPage}
               indeterminate={selectedOnPage > 0 && !allOnPage}
-              onCheckedChange={(checked) => selection.togglePage(rows, checked === true)}
+              onCheckedChange={(checked) =>
+                selection.togglePage(rows, checked === true)
+              }
             />
-            <label htmlFor="select-page-mobile">Selecionar todos da página</label>
+            <label htmlFor="select-page-mobile">
+              Selecionar todos da página
+            </label>
           </li>
         )}
         {rows.map((row) => (
-          <li key={getRowKey(row)} className={`flex flex-col gap-3 rounded-md p-3 ${surfaceClass}`}>
+          <li
+            key={getRowKey(row)}
+            className={`flex flex-col gap-3 rounded-md p-3 ${surfaceClass}`}
+          >
             {titleColumn && (
               <div className="flex min-w-0 items-center gap-2 font-bold wrap-break-word">
                 {selection && (
                   <Checkbox
                     aria-label={label(row)}
                     checked={selection.isSelected(row)}
-                    onCheckedChange={(checked) => selection.toggle(row, checked === true)}
+                    onCheckedChange={(checked) =>
+                      selection.toggle(row, checked === true)
+                    }
                   />
                 )}
-                <div className="min-w-0 flex-1">{titleColumn.cell(row, context)}</div>
+                <div className="min-w-0 flex-1">
+                  {titleColumn.cell(row, context)}
+                </div>
                 {compact && actions && (
-                  <div className="flex shrink-0 items-center gap-2 font-normal">{actions(row)}</div>
+                  <div className="flex shrink-0 items-center gap-2 font-normal">
+                    {actions(row)}
+                  </div>
                 )}
               </div>
             )}
             {detailColumns.length > 0 && (
               <dl className="flex flex-col gap-2 text-sm">
                 {detailColumns.map((column) => (
-                  <div key={column.id} className="flex min-w-0 items-center justify-between gap-3">
-                    <dt className="shrink-0 text-muted-foreground">{column.label}</dt>
-                    <dd className="min-w-0 text-right wrap-break-word">{column.cell(row, context)}</dd>
+                  <div
+                    key={column.id}
+                    className="flex min-w-0 items-center justify-between gap-3"
+                  >
+                    <dt className="shrink-0 text-muted-foreground">
+                      {column.label}
+                    </dt>
+                    <dd className="min-w-0 text-right wrap-break-word">
+                      {column.cell(row, context)}
+                    </dd>
                   </div>
                 ))}
               </dl>
             )}
             {actions && !compact && (
-              <div className="flex flex-wrap items-center justify-end gap-2 border-t pt-3">{actions(row)}</div>
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t pt-3">
+                {actions(row)}
+              </div>
             )}
           </li>
         ))}
@@ -125,7 +167,9 @@ export function DataTable<T, C = undefined>({
                     checked={allOnPage}
                     indeterminate={selectedOnPage > 0 && !allOnPage}
                     disabled={rows.length === 0}
-                    onCheckedChange={(checked) => selection.togglePage(rows, checked === true)}
+                    onCheckedChange={(checked) =>
+                      selection.togglePage(rows, checked === true)
+                    }
                   />
                 </TableHead>
               )}
@@ -139,14 +183,19 @@ export function DataTable<T, C = undefined>({
           </TableHeader>
           <TableBody>
             {rows.map((row) => (
-              <TableRow key={getRowKey(row)} data-state={selection?.isSelected(row) ? "selected" : undefined}>
+              <TableRow
+                key={getRowKey(row)}
+                data-state={selection?.isSelected(row) ? "selected" : undefined}
+              >
                 {selection && (
                   <TableCell className="w-10 text-center">
                     <Checkbox
                       className="mx-auto"
                       aria-label={label(row)}
                       checked={selection.isSelected(row)}
-                      onCheckedChange={(checked) => selection.toggle(row, checked === true)}
+                      onCheckedChange={(checked) =>
+                        selection.toggle(row, checked === true)
+                      }
                     />
                   </TableCell>
                 )}
@@ -157,7 +206,9 @@ export function DataTable<T, C = undefined>({
                 ))}
                 {actions && (
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-2">{actions(row)}</div>
+                    <div className="flex items-center justify-end gap-2">
+                      {actions(row)}
+                    </div>
                   </TableCell>
                 )}
               </TableRow>

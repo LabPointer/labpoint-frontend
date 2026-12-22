@@ -13,7 +13,13 @@ import { Button } from "@/components/ui/button";
 type UserTableContext = { onEmail: (account: Account) => void };
 
 export const userColumns: DataColumn<Account, UserTableContext>[] = [
-  { id: "name", label: "Nome", hideable: false, cellClassName: "font-bold", cell: (account) => account.username },
+  {
+    id: "name",
+    label: "Nome",
+    hideable: false,
+    cellClassName: "font-bold",
+    cell: (account) => account.username,
+  },
   {
     id: "registration",
     label: "Matrícula",
@@ -26,10 +32,18 @@ export const userColumns: DataColumn<Account, UserTableContext>[] = [
     headClassName: "text-center",
     cellClassName: "text-center",
     cell: (account, { onEmail }) => (
-      <IconCountButton icon={Mail} label={`Ver e-mail de ${account.username}`} onClick={() => onEmail(account)} />
+      <IconCountButton
+        icon={Mail}
+        label={`Ver e-mail de ${account.username}`}
+        onClick={() => onEmail(account)}
+      />
     ),
   },
-  { id: "subject", label: "Matéria", cell: (account) => account.subject?.name ?? "—" },
+  {
+    id: "subject",
+    label: "Matéria",
+    cell: (account) => account.subject?.name ?? "—",
+  },
   {
     id: "role",
     label: "Cargo",
@@ -56,10 +70,19 @@ type ManageUserTableProps = {
   onDelete: (account: Account) => void;
 };
 
-export function ManageUserTable({ accounts, columns, canDelete, onEdit, onDelete }: ManageUserTableProps) {
+export function ManageUserTable({
+  accounts,
+  columns,
+  canDelete,
+  onEdit,
+  onDelete,
+}: ManageUserTableProps) {
   const email = useFormDialog<Account>();
   const openEmail = email.open;
-  const context = useMemo<UserTableContext>(() => ({ onEmail: openEmail }), [openEmail]);
+  const context = useMemo<UserTableContext>(
+    () => ({ onEmail: openEmail }),
+    [openEmail],
+  );
   const target = email.target;
 
   return (
@@ -96,7 +119,10 @@ export function ManageUserTable({ accounts, columns, canDelete, onEdit, onDelete
               <Pencil className="size-4" />
             </Button>
             {canDelete(account) && (
-              <DeleteButton label={`Excluir ${account.username}`} onClick={() => onDelete(account)} />
+              <DeleteButton
+                label={`Excluir ${account.username}`}
+                onClick={() => onDelete(account)}
+              />
             )}
           </>
         )}

@@ -15,9 +15,17 @@ type MonthRestrictedDaysListProps = {
 
 /** Fins de semana e feriados do mês, um por linha, com um switch para liberar (o jeito mais simples no celular). */
 const statusClass = (released: boolean) =>
-  released ? "text-xs text-emerald-600 dark:text-emerald-400" : "text-xs text-muted-foreground";
+  released
+    ? "text-xs text-emerald-600 dark:text-emerald-400"
+    : "text-xs text-muted-foreground";
 
-export function MonthRestrictedDaysList({ month, days, pending, onRelease, onRevoke }: MonthRestrictedDaysListProps) {
+export function MonthRestrictedDaysList({
+  month,
+  days,
+  pending,
+  onRelease,
+  onRevoke,
+}: MonthRestrictedDaysListProps) {
   const restricted = daysOfMonth(days, month).filter(isRestricted);
   const releasedCount = restricted.filter((day) => day.released).length;
 
@@ -36,7 +44,10 @@ export function MonthRestrictedDaysList({ month, days, pending, onRelease, onRev
           const id = `release-${day.date}`;
           return (
             <li key={day.date} className="flex items-center gap-3 px-3 py-2">
-              <label htmlFor={id} className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <label
+                htmlFor={id}
+                className="flex min-w-0 flex-1 flex-col gap-0.5"
+              >
                 <span className="text-sm font-medium first-letter:uppercase">
                   {format(date, "EEEE, dd/MM", { locale: ptBR })}
                 </span>
@@ -58,7 +69,10 @@ export function MonthRestrictedDaysList({ month, days, pending, onRelease, onRev
                   </span>
                 )}
               </label>
-              <span aria-hidden="true" className={`${statusClass(day.released)} hidden sm:inline`}>
+              <span
+                aria-hidden="true"
+                className={`${statusClass(day.released)} hidden sm:inline`}
+              >
                 {day.released ? "Liberado" : "Bloqueado"}
               </span>
               <Switch
@@ -66,7 +80,9 @@ export function MonthRestrictedDaysList({ month, days, pending, onRelease, onRev
                 checked={day.released}
                 disabled={past || pending}
                 aria-label={`Liberar ${format(date, "dd/MM")} para reservas`}
-                onCheckedChange={(checked) => (checked ? onRelease([day.date]) : onRevoke(date))}
+                onCheckedChange={(checked) =>
+                  checked ? onRelease([day.date]) : onRevoke(date)
+                }
               />
             </li>
           );

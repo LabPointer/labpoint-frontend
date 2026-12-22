@@ -13,7 +13,12 @@ function RouteComponent() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
 
-  async function handleFormSubmit(name: string, registration: string, email: string, password: string) {
+  async function handleFormSubmit(
+    name: string,
+    registration: string,
+    email: string,
+    password: string,
+  ) {
     setIsSubmitting(true);
     const { response, error } = await api.POST("/auth/sign-up", {
       body: { username: name, registration, email, password },
@@ -26,7 +31,9 @@ function RouteComponent() {
     }
 
     setIsRedirecting(true);
-    notifySuccess("Usuário criado com sucesso! Aguarde um administrador ativar sua conta.");
+    notifySuccess(
+      "Usuário criado com sucesso! Aguarde um administrador ativar sua conta.",
+    );
     setTimeout(() => navigate({ to: "/" }), 5000);
   }
 

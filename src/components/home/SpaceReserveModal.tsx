@@ -4,13 +4,21 @@ import { addDays, startOfDay } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import z from "zod";
 import { DateRangeField } from "@/components/reserve/DateRangeField";
-import { type ReservedResource, ReserveResourcesField } from "@/components/reserve/ReserveResourcesField";
+import {
+  type ReservedResource,
+  ReserveResourcesField,
+} from "@/components/reserve/ReserveResourcesField";
 import { ReserveScheduleField } from "@/components/reserve/ReserveScheduleField";
 import { FormDialog } from "@/components/shared/FormDialog";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group";
 import { BooleanField } from "../shared/BooleanField";
 
 type ListData = {
@@ -49,23 +57,38 @@ const formSchema = z.object({
     .custom<DateRange | undefined>()
     .refine((range) => Boolean(range?.from), "Selecione a data da reserva.")
     .refine(
-      (range) => !range?.from || range.from >= startOfDay(addDays(new Date(), 1)),
+      (range) =>
+        !range?.from || range.from >= startOfDay(addDays(new Date(), 1)),
       "A data da reserva deve começar a partir de amanhã.",
     ),
-  schedules: z.array(z.object({ id: z.number(), name: z.string() })).min(1, "Selecione pelo menos um horário."),
+  schedules: z
+    .array(z.object({ id: z.number(), name: z.string() }))
+    .min(1, "Selecione pelo menos um horário."),
   resources: z.array(
-    z.object({ id: z.number(), name: z.string(), quantity: z.number().int().min(1, "Quantidade mínima: 1.") }),
+    z.object({
+      id: z.number(),
+      name: z.string(),
+      quantity: z.number().int().min(1, "Quantidade mínima: 1."),
+    }),
   ),
   lock: z.boolean(),
   purpose: z
     .string()
     .trim()
     .min(1, "Campo 'propósito' é obrigatório.")
-    .max(PURPOSE_MAX, `Propósito deve ter no máximo ${PURPOSE_MAX} caracteres.`),
+    .max(
+      PURPOSE_MAX,
+      `Propósito deve ter no máximo ${PURPOSE_MAX} caracteres.`,
+    ),
 });
 
 /** Dialog de nova reserva. O pai deve remontá-lo (`key`) a cada abertura. */
-export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReserveModalProps) {
+export function SpaceReserveModal({
+  space,
+  open,
+  onClose,
+  onSubmit,
+}: SpaceReserveModalProps) {
   const { sessionInfo } = useRouteContext({ from: "__root__" });
 
   const form = useForm({
@@ -104,12 +127,18 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
           <div className="flex flex-col items-start">
             <span className="text-base font-bold">{space.name}</span>
             <span className="text-xs text-muted-foreground">
-              {space.subjects?.length ? space.subjects.map((subject) => subject.name).join(", ") : "---"} ·{" "}
-              {space.capacity} lugares
+              {space.subjects?.length
+                ? space.subjects.map((subject) => subject.name).join(", ")
+                : "---"}{" "}
+              · {space.capacity} lugares
             </span>
           </div>
           <div className="ml-auto">
-            <StatusBadge active={!space.locked} activeLabel="Disponível" inactiveLabel="Bloqueado" />
+            <StatusBadge
+              active={!space.locked}
+              activeLabel="Disponível"
+              inactiveLabel="Bloqueado"
+            />
           </div>
         </div>
       }
@@ -126,7 +155,9 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
             calendarRules="block"
             label="Data da reserva"
             value={field.state.value}
-            errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+            errors={
+              field.state.meta.isTouched ? field.state.meta.errors : undefined
+            }
             onChange={(range) => {
               field.handleChange(range);
               // os horários disponíveis dependem do período: limpa a seleção ao trocar
@@ -153,7 +184,11 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
                   scheduleIds={schedules.map((schedule) => schedule.id)}
                   value={field.state.value}
                   onChange={field.handleChange}
-                  errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                  errors={
+                    field.state.meta.isTouched
+                      ? field.state.meta.errors
+                      : undefined
+                  }
                 />
               )}
             </form.Field>
@@ -166,7 +201,11 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
                   resources={resources}
                   value={field.state.value}
                   onChange={field.handleChange}
-                  errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                  errors={
+                    field.state.meta.isTouched
+                      ? field.state.meta.errors
+                      : undefined
+                  }
                 />
               )}
             </form.Field>
@@ -174,7 +213,8 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
         )}
       </form.Subscribe>
 
-      {(sessionInfo?.roles.includes("Root") || sessionInfo?.roles.includes("Admin")) && (
+      {(sessionInfo?.roles.includes("Root") ||
+        sessionInfo?.roles.includes("Admin")) && (
         <form.Field name="lock">
           {(field) => (
             <BooleanField
@@ -184,7 +224,12 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
               onCheckedChange={field.handleChange}
               trueLabel="Bloqueado"
               falseLabel="Disponível"
-              disabled={!(sessionInfo?.roles.includes("Root") || sessionInfo?.roles.includes("Admin"))}
+              disabled={
+                !(
+                  sessionInfo?.roles.includes("Root") ||
+                  sessionInfo?.roles.includes("Admin")
+                )
+              }
               disabledReason="Você não pode bloquear a reserva de um espaço com cargo igual ou superior ao seu."
             />
           )}
@@ -193,7 +238,8 @@ export function SpaceReserveModal({ space, open, onClose, onSubmit }: SpaceReser
 
       <form.Field name="purpose">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor="reserve-purpose">Propósito</FieldLabel>

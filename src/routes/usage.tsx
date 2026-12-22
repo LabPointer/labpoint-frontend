@@ -3,15 +3,29 @@ import { CheckCircle, XCircle } from "lucide-react";
 import { useState } from "react";
 import z from "zod";
 import { useNow } from "#/hooks/use-now";
-import { USAGE_STEP, useTokenCheckIn, useTokenCheckOut, useUsageByToken } from "#/lib/queries/usage";
+import {
+  USAGE_STEP,
+  useTokenCheckIn,
+  useTokenCheckOut,
+  useUsageByToken,
+} from "#/lib/queries/usage";
 import { succeeded } from "#/lib/utils/api-result";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { UsageReportForm } from "@/components/usage/UsageReportForm";
 import { UsageSessionSummary } from "@/components/usage/UsageSessionSummary";
-import { checkInWindow, checkOutWindow } from "@/components/usage/usage-windows";
+import {
+  checkInWindow,
+  checkOutWindow,
+} from "@/components/usage/usage-windows";
 
 const LinkButton = createLink(Button);
 
@@ -47,7 +61,11 @@ function RouteComponent() {
     content = (
       <Alert className="border-green-500/40 bg-green-500/10 text-green-700 dark:text-green-400">
         <CheckCircle className="size-4 text-green-600 dark:text-green-400" />
-        <AlertTitle>{done === "check-in" ? "Check-in confirmado!" : "Check-out confirmado!"}</AlertTitle>
+        <AlertTitle>
+          {done === "check-in"
+            ? "Check-in confirmado!"
+            : "Check-out confirmado!"}
+        </AlertTitle>
         <AlertDescription>
           {done === "check-in"
             ? "Bom uso! No início do último horário do turno você recebe o link de check-out (ou use a página Check-out)."
@@ -68,14 +86,18 @@ function RouteComponent() {
         <XCircle className="size-4" />
         <AlertTitle>Não foi possível abrir o link</AlertTitle>
         <AlertDescription>
-          {usage.error instanceof Error ? usage.error.message : "Link inválido ou expirado."}
+          {usage.error instanceof Error
+            ? usage.error.message
+            : "Link inválido ou expirado."}
         </AlertDescription>
       </Alert>
     );
   } else {
     const { session } = usage.data;
     const isCheckIn = Number(usage.data.step) === USAGE_STEP.CHECK_IN;
-    const stepWindow = isCheckIn ? checkInWindow(session, now) : checkOutWindow(session, now);
+    const stepWindow = isCheckIn
+      ? checkInWindow(session, now)
+      : checkOutWindow(session, now);
     const mutation = isCheckIn ? checkIn : checkOut;
 
     content = (
@@ -88,7 +110,8 @@ function RouteComponent() {
           disabled={!stepWindow.open}
           disabledReason={stepWindow.reason}
           onSubmit={async (body) => {
-            if (await succeeded(mutation.mutateAsync(body))) setDone(isCheckIn ? "check-in" : "check-out");
+            if (await succeeded(mutation.mutateAsync(body)))
+              setDone(isCheckIn ? "check-in" : "check-out");
           }}
         />
       </div>
@@ -102,16 +125,23 @@ function RouteComponent() {
       <Card className="w-full bg-white shadow-md sm:max-w-2xl dark:border-violet-500/10 dark:bg-white/5 dark:shadow-violet-300/15">
         <CardHeader className="border-b pb-5">
           <CardTitle className="font-bold">
-            {step === USAGE_STEP.CHECK_OUT ? "Check-out da reserva" : "Check-in da reserva"}
+            {step === USAGE_STEP.CHECK_OUT
+              ? "Check-out da reserva"
+              : "Check-in da reserva"}
           </CardTitle>
           <CardDescription>
-            Controle de uso diário: turma, modalidade e quantidade de notebooks e fontes.
+            Controle de uso diário: turma, modalidade e quantidade de notebooks
+            e fontes.
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-5">{content}</CardContent>
       </Card>
 
-      <LinkButton to={sessionInfo ? "/check-out" : "/"} variant="link" className="mt-4">
+      <LinkButton
+        to={sessionInfo ? "/check-out" : "/"}
+        variant="link"
+        className="mt-4"
+      >
         {sessionInfo ? "Ir para a página de check-out" : "Ir para o login"}
       </LinkButton>
     </main>

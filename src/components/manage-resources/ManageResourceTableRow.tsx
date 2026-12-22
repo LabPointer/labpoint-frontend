@@ -1,7 +1,15 @@
 import { Pencil } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ApiError } from "#/lib/types/error-types";
 import { useApi } from "#/lib/utils/restapi";
@@ -9,7 +17,12 @@ import type { ResourceFilters } from "./ManageResourceSearchBar";
 
 export type ManageResourceTableRowProps = {
   props: ResourceFilters;
-  onEdit: (data: { id: number; name: string; canReserve: boolean; enabled: boolean }) => void;
+  onEdit: (data: {
+    id: number;
+    name: string;
+    canReserve: boolean;
+    enabled: boolean;
+  }) => void;
 };
 
 const api = useApi();
@@ -43,7 +56,10 @@ function resourceQuery({ search, canReserve, enabled }: ResourceFilters) {
   return query;
 }
 
-export function ManageResourceTableRow({ props, onEdit }: ManageResourceTableRowProps) {
+export function ManageResourceTableRow({
+  props,
+  onEdit,
+}: ManageResourceTableRowProps) {
   const { search, canReserve, enabled } = props;
 
   const { data } = resourceQuery({ search, canReserve, enabled });
@@ -52,7 +68,9 @@ export function ManageResourceTableRow({ props, onEdit }: ManageResourceTableRow
     <>
       <div className="flex flex-wrap justify-between items-center mb-6">
         <h2 className="text-xl font-bold">Recursos</h2>
-        <span className="text-sm font-bold">Encontrados: {data.length || 0}</span>
+        <span className="text-sm font-bold">
+          Encontrados: {data.length || 0}
+        </span>
       </div>
       <Table className="w-full bg-white dark:bg-white/5 border dark:border-violet-500/10 shadow-md hover:shadow-lg p-4 dark:shadow-violet-300/15">
         <TableCaption>Lista de recursos</TableCaption>

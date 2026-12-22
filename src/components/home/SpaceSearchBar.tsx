@@ -1,15 +1,34 @@
-import { addDays, addYears, endOfYear, format, startOfToday, startOfTomorrow } from "date-fns";
+import {
+  addDays,
+  addYears,
+  endOfYear,
+  format,
+  startOfToday,
+  startOfTomorrow,
+} from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { CalendarIcon, Filter, SearchIcon, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { DateRange } from "react-day-picker";
 import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
-import { ResourceMultiSelect, ScheduleMultiSelect, SubjectMultiSelect } from "@/components/shared/entity-selects";
+import {
+  ResourceMultiSelect,
+  ScheduleMultiSelect,
+  SubjectMultiSelect,
+} from "@/components/shared/entity-selects";
 import { PageLimitSelect } from "@/components/shared/PageLimitSelect";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Button } from "../ui/button";
 import { Calendar } from "../ui/calendar";
 import { Field, FieldLabel } from "../ui/field";
@@ -37,7 +56,8 @@ type SpaceSearchBarProps = {
   onSearch: (filters: SpaceSearchFilters) => void;
 };
 
-const labelClass = "text-sm font-semibold text-neutral-800 dark:text-neutral-200";
+const labelClass =
+  "text-sm font-semibold text-neutral-800 dark:text-neutral-200";
 
 export function SpaceSearchBar({ onSearch }: SpaceSearchBarProps) {
   const tomorrow = useMemo(() => startOfTomorrow(), []);
@@ -49,7 +69,10 @@ export function SpaceSearchBar({ onSearch }: SpaceSearchBarProps) {
   const [subjects, setSubjects] = useState<RemoteOption[]>([]);
   const [schedules, setSchedules] = useState<RemoteOption[]>([]);
   const [limit, setLimit] = useState(DEFAULT_PAGE_LIMIT);
-  const [dateRange, setDateRange] = useState<DateRange | undefined>({ from: tomorrow, to: addDays(tomorrow, 30) });
+  const [dateRange, setDateRange] = useState<DateRange | undefined>({
+    from: tomorrow,
+    to: addDays(tomorrow, 30),
+  });
 
   const filters = useMemo<SpaceSearchFilters>(
     () => ({
@@ -62,7 +85,16 @@ export function SpaceSearchBar({ onSearch }: SpaceSearchBarProps) {
       endDate: dateRange?.to ?? addDays(tomorrow, 30),
       limit,
     }),
-    [searchQuery, minimumCapacity, resources, subjects, schedules, dateRange, tomorrow, limit],
+    [
+      searchQuery,
+      minimumCapacity,
+      resources,
+      subjects,
+      schedules,
+      dateRange,
+      tomorrow,
+      limit,
+    ],
   );
   const debouncedFilters = useDebouncedValue(filters, 1000);
 
@@ -100,7 +132,9 @@ export function SpaceSearchBar({ onSearch }: SpaceSearchBarProps) {
             <InputGroup className="h-10">
               <InputGroupInput
                 value={minimumCapacity}
-                onChange={(event) => setMinimumCapacity(Number(event.target.value) || 0)}
+                onChange={(event) =>
+                  setMinimumCapacity(Number(event.target.value) || 0)
+                }
                 id="capacity-select"
                 className="text-sm"
                 type="number"
@@ -157,16 +191,27 @@ export function SpaceSearchBar({ onSearch }: SpaceSearchBarProps) {
               <Popover>
                 <PopoverTrigger
                   render={
-                    <Button variant="outline" id="date-picker-range" className="justify-start px-2.5 font-normal">
+                    <Button
+                      variant="outline"
+                      id="date-picker-range"
+                      className="justify-start px-2.5 font-normal"
+                    >
                       <CalendarIcon data-icon="inline-start" />
                       {dateRange?.from ? (
                         dateRange.to ? (
                           <>
-                            {format(dateRange.from, "dd 'de' MMM, yyyy", { locale: ptBR })} -{" "}
-                            {format(dateRange.to, "dd 'de' MMM, yyyy", { locale: ptBR })}
+                            {format(dateRange.from, "dd 'de' MMM, yyyy", {
+                              locale: ptBR,
+                            })}{" "}
+                            -{" "}
+                            {format(dateRange.to, "dd 'de' MMM, yyyy", {
+                              locale: ptBR,
+                            })}
                           </>
                         ) : (
-                          format(dateRange.from, "dd 'de' MMM, yyyy", { locale: ptBR })
+                          format(dateRange.from, "dd 'de' MMM, yyyy", {
+                            locale: ptBR,
+                          })
                         )
                       ) : (
                         <span>Selecione uma data</span>

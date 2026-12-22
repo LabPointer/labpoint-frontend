@@ -7,15 +7,12 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env .output/server/index.mjs",
-    "dev": "vite dev --port 80",
-    "dev:host": "vite dev --host --port 80",
+    "dev": "vite dev",
+    "dev:host": "vite dev --host",
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "biome format",
-    "lint": "biome lint",
-    "check": "biome check",
-    "generate:types": "npx openapi-typescript http://localhost:8080/openapi/v1.json -o src/lib/utils/api.ts"
+    "generate:types": "bunx openapi-typescript http://localhost:8080/openapi/v1.json -o src/lib/utils/api.ts"
   },
   "dependencies": {
     "@base-ui/react": "latest",
@@ -54,6 +51,7 @@
     "react-resizable-panels": "latest",
     "recharts": "latest",
     "shadcn": "latest",
+    "shiki": "latest",
     "sonner": "latest",
     "tailwind-merge": "latest",
     "tailwindcss": "latest",
@@ -63,7 +61,6 @@
     "zustand": "latest"
   },
   "devDependencies": {
-    "@biomejs/biome": "latest",
     "@tailwindcss/typography": "latest",
     "@tanstack/devtools-vite": "latest",
     "@tanstack/router-cli": "latest",

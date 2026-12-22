@@ -14,12 +14,23 @@ export function ReservedResourcesList({
     <ul className="flex flex-col gap-1">
       {resources.map((resource) => (
         <li key={resource.name} className="flex items-center gap-2">
-          <span className={cn("min-w-0 flex-1 truncate", size === "xs" ? "text-xs" : "text-sm")}>
+          <span
+            className={cn(
+              "min-w-0 flex-1 truncate",
+              size === "xs" ? "text-xs" : "text-sm",
+            )}
+          >
             {resource.name}
-            <span className="text-muted-foreground"> × {resource.quantity}</span>
+            <span className="text-muted-foreground">
+              {" "}
+              × {resource.quantity}
+            </span>
           </span>
           <span
-            className={cn("shrink-0 rounded border px-1 text-xs font-semibold", statusVariantClass(resource.status))}
+            className={cn(
+              "shrink-0 rounded border px-1 text-xs font-semibold",
+              statusVariantClass(resource.status),
+            )}
           >
             {statusLabel(resource.status)}
           </span>

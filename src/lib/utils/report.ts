@@ -47,7 +47,8 @@ export const REPORT_COPY: Record<ReportKind, ReportCopy> = {
     noneWithReserves: "Nenhum espaço com reservas no período",
     rankingTitle: "Ranking de utilização por sala",
     rankingEmptyHighest: "Nenhum espaço teve reservas no período",
-    rankingEmptyLowest: "É preciso ao menos dois espaços com demandas diferentes para comparar",
+    rankingEmptyLowest:
+      "É preciso ao menos dois espaços com demandas diferentes para comparar",
     entityColumn: "Sala",
     pdfSubject: "Ocupação e ociosidade dos espaços",
     fileNamePrefix: "relatorio-ocupacao",
@@ -65,7 +66,8 @@ export const REPORT_COPY: Record<ReportKind, ReportCopy> = {
     noneWithReserves: "Nenhum recurso com reservas no período",
     rankingTitle: "Ranking de utilização por recurso",
     rankingEmptyHighest: "Nenhum recurso teve reservas no período",
-    rankingEmptyLowest: "É preciso ao menos dois recursos com demandas diferentes para comparar",
+    rankingEmptyLowest:
+      "É preciso ao menos dois recursos com demandas diferentes para comparar",
     entityColumn: "Recurso",
     pdfSubject: "Utilização e ociosidade dos recursos reserváveis",
     fileNamePrefix: "relatorio-recursos",
@@ -157,7 +159,10 @@ export type ReportData = {
 };
 
 /** Esqueleto: usado enquanto carrega e quando o período não tem nenhuma reserva contabilizada. */
-export function emptyReportData(period: MonthYearPeriod, kind: ReportKind = "spaces"): ReportData {
+export function emptyReportData(
+  period: MonthYearPeriod,
+  kind: ReportKind = "spaces",
+): ReportData {
   return {
     kind,
     copy: REPORT_COPY[kind],
@@ -212,7 +217,8 @@ export function toReportData(api: ApiReport): ReportData {
     status: Number(reserve.status) === 0 ? "CONFIRMED" : "ABSENT",
   }));
 
-  if (reserves.length === 0) return { ...emptyReportData(period), generatedAt: api.generatedAt };
+  if (reserves.length === 0)
+    return { ...emptyReportData(period), generatedAt: api.generatedAt };
 
   return {
     kind: "spaces",
@@ -269,7 +275,11 @@ export function toResourceReportData(api: ApiResourceReport): ReportData {
     status: Number(reserve.status) === 0 ? "CONFIRMED" : "ABSENT",
   }));
 
-  if (reserves.length === 0) return { ...emptyReportData(period, "resources"), generatedAt: api.generatedAt };
+  if (reserves.length === 0)
+    return {
+      ...emptyReportData(period, "resources"),
+      generatedAt: api.generatedAt,
+    };
 
   return {
     kind: "resources",
@@ -298,14 +308,19 @@ export function toResourceReportData(api: ApiResourceReport): ReportData {
   };
 }
 
-const percentFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+const percentFormat = new Intl.NumberFormat("pt-BR", {
+  maximumFractionDigits: 1,
+});
 
 /** 74.2 -> "74,2%" · 92 -> "92%" */
-export const formatPercent = (value: number) => `${percentFormat.format(value)}%`;
+export const formatPercent = (value: number) =>
+  `${percentFormat.format(value)}%`;
 
-export const formatReportDate = (date: string) => format(parseISO(date), "dd/MM/yyyy");
+export const formatReportDate = (date: string) =>
+  format(parseISO(date), "dd/MM/yyyy");
 
-export const formatReportDateTime = (dateTime: string) => format(new Date(dateTime), "dd/MM/yyyy HH:mm");
+export const formatReportDateTime = (dateTime: string) =>
+  format(new Date(dateTime), "dd/MM/yyyy HH:mm");
 
 export const pluralize = (count: number, singular: string, plural: string) =>
   `${count} ${count === 1 ? singular : plural}`;
@@ -321,13 +336,22 @@ export function initials(name: string) {
 
 /** Separa os primeiros `max` itens do resto (para listas de empate que podem ser longas). */
 export function limitList<T>(items: readonly T[], max: number) {
-  return { visible: items.slice(0, max), hidden: Math.max(0, items.length - max) };
+  return {
+    visible: items.slice(0, max),
+    hidden: Math.max(0, items.length - max),
+  };
 }
 
 /** relatorio-ocupacao-2026-09.pdf · relatorio-recursos-2026-07-a-2026-09.pdf */
-export function reportFileName(period: MonthYearPeriod, kind: ReportKind = "spaces") {
-  const label = ({ month, year }: MonthYearPeriod["from"]) => `${year}-${String(month + 1).padStart(2, "0")}`;
-  const range = isSinglePeriod(period) ? label(period.from) : `${label(period.from)}-a-${label(period.to)}`;
+export function reportFileName(
+  period: MonthYearPeriod,
+  kind: ReportKind = "spaces",
+) {
+  const label = ({ month, year }: MonthYearPeriod["from"]) =>
+    `${year}-${String(month + 1).padStart(2, "0")}`;
+  const range = isSinglePeriod(period)
+    ? label(period.from)
+    : `${label(period.from)}-a-${label(period.to)}`;
 
   return `${REPORT_COPY[kind].fileNamePrefix}-${range}.pdf`;
 }

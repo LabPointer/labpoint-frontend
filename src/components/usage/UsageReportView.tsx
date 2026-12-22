@@ -1,6 +1,13 @@
 import { hhmm, sortSchedules } from "#/lib/queries/schedules";
 import { modalityLabel, type UsageSession } from "#/lib/queries/usage";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const count = (value: number | string | null | undefined) =>
   value === null || value === undefined ? "—" : String(value);
@@ -11,22 +18,33 @@ const count = (value: number | string | null | undefined) =>
  * vira uma lista de cartões, evitando a rolagem horizontal da tabela de 7 colunas.
  */
 export function UsageReportView({ session }: { session: UsageSession }) {
-  const entries = new Map(session.entries.map((entry) => [Number(entry.scheduleId), entry]));
+  const entries = new Map(
+    session.entries.map((entry) => [Number(entry.scheduleId), entry]),
+  );
   const schedules = sortSchedules(session.schedules);
 
   if (session.entries.length === 0) {
-    return <p className="text-sm text-muted-foreground">Nenhum horário preenchido.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">
+        Nenhum horário preenchido.
+      </p>
+    );
   }
 
   const rows = schedules.map((schedule) => {
     const entry = entries.get(Number(schedule.id));
     const mismatch = Boolean(
       entry &&
-        entry.notebooksOut !== null &&
-        (Number(entry.notebooksOut) !== Number(entry.notebooksIn) ||
-          Number(entry.chargersOut) !== Number(entry.chargersIn)),
+      entry.notebooksOut !== null &&
+      (Number(entry.notebooksOut) !== Number(entry.notebooksIn) ||
+        Number(entry.chargersOut) !== Number(entry.chargersIn)),
     );
-    return { schedule, entry, mismatch, label: `${hhmm(schedule.startAt)} às ${hhmm(schedule.endAt)}` };
+    return {
+      schedule,
+      entry,
+      mismatch,
+      label: `${hhmm(schedule.startAt)} às ${hhmm(schedule.endAt)}`,
+    };
   });
 
   return (
@@ -36,13 +54,23 @@ export function UsageReportView({ session }: { session: UsageSession }) {
           <li key={schedule.id} className="rounded-md border p-2.5 text-xs">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2">
               <span className="font-semibold">{label}</span>
-              {entry && <span className="text-muted-foreground">{modalityLabel(entry.modality)}</span>}
+              {entry && (
+                <span className="text-muted-foreground">
+                  {modalityLabel(entry.modality)}
+                </span>
+              )}
             </div>
             {entry ? (
               <>
-                <p className="mt-0.5 wrap-break-word">Turma: {entry.className}</p>
+                <p className="mt-0.5 wrap-break-word">
+                  Turma: {entry.className}
+                </p>
                 <dl className="mt-2 grid grid-cols-2 gap-2">
-                  <CountBlock title="Entrada" notebooks={entry.notebooksIn} chargers={entry.chargersIn} />
+                  <CountBlock
+                    title="Entrada"
+                    notebooks={entry.notebooksIn}
+                    chargers={entry.chargersIn}
+                  />
                   <CountBlock
                     title="Saída"
                     notebooks={entry.notebooksOut}
@@ -78,8 +106,16 @@ function CountBlock({
 }) {
   return (
     <div className="rounded bg-muted/50 px-2 py-1.5">
-      <dt className="font-semibold uppercase tracking-wide text-muted-foreground">{title}</dt>
-      <dd className={highlight ? "font-bold text-rose-600 tabular-nums dark:text-rose-400" : "tabular-nums"}>
+      <dt className="font-semibold uppercase tracking-wide text-muted-foreground">
+        {title}
+      </dt>
+      <dd
+        className={
+          highlight
+            ? "font-bold text-rose-600 tabular-nums dark:text-rose-400"
+            : "tabular-nums"
+        }
+      >
         <span className="block">{count(notebooks)} notebooks</span>
         <span className="block">{count(chargers)} fontes</span>
       </dd>
@@ -119,13 +155,19 @@ function UsageReportTable({ rows }: { rows: ReportRow[] }) {
       <TableBody>
         {rows.map(({ schedule, entry, mismatch, label }) => (
           <TableRow key={schedule.id}>
-            <TableCell className="whitespace-nowrap font-medium">{label}</TableCell>
+            <TableCell className="whitespace-nowrap font-medium">
+              {label}
+            </TableCell>
             {entry ? (
               <>
                 <TableCell>{entry.className}</TableCell>
                 <TableCell>{modalityLabel(entry.modality)}</TableCell>
-                <TableCell className="text-center tabular-nums">{count(entry.notebooksIn)}</TableCell>
-                <TableCell className="text-center tabular-nums">{count(entry.chargersIn)}</TableCell>
+                <TableCell className="text-center tabular-nums">
+                  {count(entry.notebooksIn)}
+                </TableCell>
+                <TableCell className="text-center tabular-nums">
+                  {count(entry.chargersIn)}
+                </TableCell>
                 <TableCell
                   className={`text-center tabular-nums ${mismatch ? "font-bold text-rose-600 dark:text-rose-400" : ""}`}
                 >

@@ -8,8 +8,14 @@ import { type Resource, useResources } from "#/lib/queries/resources";
 import { succeeded } from "#/lib/utils/api-result";
 import { toPaged } from "#/lib/utils/pagination";
 import { ResourceCard } from "@/components/resources/ResourceCard";
-import { type ResourceReserveFormData, ResourceReserveModal } from "@/components/resources/ResourceReserveModal";
-import { ResourceSearchBar, type ResourceSearchFilters } from "@/components/resources/ResourceSearchBar";
+import {
+  type ResourceReserveFormData,
+  ResourceReserveModal,
+} from "@/components/resources/ResourceReserveModal";
+import {
+  ResourceSearchBar,
+  type ResourceSearchFilters,
+} from "@/components/resources/ResourceSearchBar";
 import { PaginationControls } from "@/components/shared/PaginationControls";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { ResultsHeader } from "@/components/shared/ResultsHeader";
@@ -90,7 +96,11 @@ function RouteComponent() {
           error={resources.error}
           isEmpty={items.length === 0}
           loadingText="Carregando..."
-          emptyText={from ? "Nenhum recurso com unidades livres neste período." : "Nenhum recurso encontrado."}
+          emptyText={
+            from
+              ? "Nenhum recurso com unidades livres neste período."
+              : "Nenhum recurso encontrado."
+          }
         >
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] sm:gap-6">
             {items.map((resource) => (
