@@ -34,7 +34,8 @@ export function FilterSelect<T>({
   className,
   disabled,
 }: FilterSelectProps<T>) {
-  const selected = options.find((option) => Object.is(option.value, value)) ?? options[0];
+  const selected =
+    options.find((option) => Object.is(option.value, value)) ?? options[0];
 
   return (
     <Field className={className}>
@@ -49,7 +50,13 @@ export function FilterSelect<T>({
         itemToStringLabel={(option) => option.label}
         isItemEqualToValue={(a, b) => Object.is(a.value, b.value)}
       >
-        <ComboboxInput id={id} aria-label={label} placeholder={options[0].label} className="w-full" showClear={false} />
+        <ComboboxInput
+          id={id}
+          aria-label={label}
+          placeholder={options[0].label}
+          className="w-full"
+          showClear={false}
+        />
         <ComboboxContent>
           <ComboboxEmpty>Nenhuma opção encontrada.</ComboboxEmpty>
           <ComboboxList>

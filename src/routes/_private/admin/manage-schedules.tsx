@@ -11,8 +11,14 @@ import {
 } from "#/lib/queries/schedules";
 import { succeeded } from "#/lib/utils/api-result";
 import { DEFAULT_PAGE_LIMIT, toPaged } from "#/lib/utils/pagination";
-import { ManageScheduleDialog, type ScheduleFormData } from "@/components/manage-schedules/ManageScheduleDialog";
-import { ManageScheduleSearchBar, type ScheduleFilters } from "@/components/manage-schedules/ManageScheduleSearchBar";
+import {
+  ManageScheduleDialog,
+  type ScheduleFormData,
+} from "@/components/manage-schedules/ManageScheduleDialog";
+import {
+  ManageScheduleSearchBar,
+  type ScheduleFilters,
+} from "@/components/manage-schedules/ManageScheduleSearchBar";
 import {
   ManageScheduleTable,
   scheduleColumns,
@@ -60,7 +66,10 @@ function RouteComponent() {
     const schedule = deleteDialog.target;
     if (!schedule) return;
     const ok = await succeeded(
-      deleteSchedule.mutateAsync({ id: schedule.id, confirmName: scheduleTimeLabel(schedule) }),
+      deleteSchedule.mutateAsync({
+        id: schedule.id,
+        confirmName: scheduleTimeLabel(schedule),
+      }),
     );
     if (ok) deleteDialog.close();
   }
@@ -73,7 +82,8 @@ function RouteComponent() {
     const schedule = editDialog.target;
     if (!schedule) return;
 
-    if (await succeeded(editSchedule.mutateAsync({ id: schedule.id, ...data }))) editDialog.close();
+    if (await succeeded(editSchedule.mutateAsync({ id: schedule.id, ...data })))
+      editDialog.close();
   }
 
   return (
@@ -112,7 +122,10 @@ function RouteComponent() {
       )}
 
       <section className="container mb-8">
-        <ManageScheduleSearchBar onSearch={setFilters} onAddNewSchedule={() => createDialog.open()} />
+        <ManageScheduleSearchBar
+          onSearch={setFilters}
+          onAddNewSchedule={() => createDialog.open()}
+        />
       </section>
 
       <section className="container">

@@ -1,22 +1,22 @@
-import { useMemo, useRef, useState } from "react"
+import { useMemo, useRef, useState } from "react";
 import {
   EventCalendar,
   type EventCalendarApi,
   type EventCalendarRenderEventProps,
-} from "#/components/reui/event-calendar/event-calendar.tsx"
-import { EventCalendarContent } from "#/components/reui/event-calendar/event-calendar-content.tsx"
-import type { EventCalendarI18nOverrides } from "#/components/reui/event-calendar/event-calendar-i18n.tsx"
+} from "#/components/reui/event-calendar/event-calendar.tsx";
+import { EventCalendarContent } from "#/components/reui/event-calendar/event-calendar-content.tsx";
+import type { EventCalendarI18nOverrides } from "#/components/reui/event-calendar/event-calendar-i18n.tsx";
 import {
   EventCalendarNav,
   EventCalendarToolbar,
-} from "#/components/reui/event-calendar/event-calendar-nav.tsx"
+} from "#/components/reui/event-calendar/event-calendar-nav.tsx";
 import type {
   CalendarEvent,
   CalendarView,
   EventCalendarInteractions,
   EventCalendarResource,
   EventCalendarViewSettings,
-} from "#/components/reui/event-calendar/event-calendar-types.tsx"
+} from "#/components/reui/event-calendar/event-calendar-types.tsx";
 import {
   addDays,
   addMinutes,
@@ -24,33 +24,33 @@ import {
   startOfDay,
   startOfWeek,
   type Locale,
-} from "date-fns"
-import { ar, de, es, fr, ja } from "date-fns/locale"
+} from "date-fns";
+import { ar, de, es, fr, ja } from "date-fns/locale";
 
-import { Avatar, AvatarFallback } from "#/components/ui/avatar.tsx"
-import { Button } from "#/components/ui/button.tsx"
-import { Card, CardContent } from "#/components/ui/card.tsx"
-import { Label } from "#/components/ui/label.tsx"
+import { Avatar, AvatarFallback } from "#/components/ui/avatar.tsx";
+import { Button } from "#/components/ui/button.tsx";
+import { Card, CardContent } from "#/components/ui/card.tsx";
+import { Label } from "#/components/ui/label.tsx";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "#/components/ui/popover.tsx"
+} from "#/components/ui/popover.tsx";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "#/components/ui/select.tsx"
-import { Switch } from "#/components/ui/switch.tsx"
+} from "#/components/ui/select.tsx";
+import { Switch } from "#/components/ui/switch.tsx";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "#/components/ui/tabs.tsx"
-import { Settings2Icon, PlusIcon } from "lucide-react"
+} from "#/components/ui/tabs.tsx";
+import { Settings2Icon, PlusIcon } from "lucide-react";
 
 /** Team members - passing resources unlocks the resource day view, so the
  *  view switcher offers every view the calendar ships. */
@@ -58,16 +58,16 @@ const TEAM: EventCalendarResource[] = [
   { id: "alex", title: "Alex", color: "var(--color-blue-500)" },
   { id: "mia", title: "Mia", color: "var(--color-violet-500)" },
   { id: "sam", title: "Sam", color: "var(--color-emerald-500)" },
-]
+];
 
 /** Demo events: a balanced current week (timed, multi-day, all-day, two
  *  custom-rendered chips) plus a light scatter in the nearby weeks so the
  *  month view reads naturally without crowding any cell. */
 function buildEvents(anchor: Date): CalendarEvent[] {
-  const week = startOfWeek(startOfDay(anchor), { weekStartsOn: 0 })
+  const week = startOfWeek(startOfDay(anchor), { weekStartsOn: 0 });
   const at = (dayOffset: number, hour: number, minute = 0) =>
-    addMinutes(setHours(addDays(week, dayOffset), hour), minute)
-  const day = (dayOffset: number) => addDays(week, dayOffset)
+    addMinutes(setHours(addDays(week, dayOffset), hour), minute);
+  const day = (dayOffset: number) => addDays(week, dayOffset);
 
   return [
     {
@@ -133,7 +133,7 @@ function buildEvents(anchor: Date): CalendarEvent[] {
       resourceId: "alex",
       color: "var(--color-cyan-500)",
     },
-  ]
+  ];
 }
 
 /**
@@ -142,7 +142,7 @@ function buildEvents(anchor: Date): CalendarEvent[] {
  * falls back to the built-in dot + title + time.
  */
 function renderEventContent({ occurrence }: EventCalendarRenderEventProps) {
-  const { event } = occurrence
+  const { event } = occurrence;
 
   // Attendee avatars (real shadcn Avatar + AvatarFallback) in place of the
   // leading color dot; a thin ring-1 keeps the overlap crisp at this size.
@@ -163,7 +163,7 @@ function renderEventContent({ occurrence }: EventCalendarRenderEventProps) {
         </span>
         <span className="truncate font-medium">{event.title}</span>
       </>
-    )
+    );
   }
 
   // Title with a trailing status pill. The dot, title and pill share one
@@ -181,10 +181,10 @@ function renderEventContent({ occurrence }: EventCalendarRenderEventProps) {
           30m
         </span>
       </span>
-    )
+    );
   }
 
-  return undefined
+  return undefined;
 }
 
 /**
@@ -195,12 +195,12 @@ function renderEventContent({ occurrence }: EventCalendarRenderEventProps) {
  * English is the built-in default, so it leaves both undefined.
  */
 interface DemoLocale {
-  id: string
+  id: string;
   /** Native language name, shown in the picker. */
-  label: string
-  locale: Locale | undefined
-  dir: "ltr" | "rtl"
-  i18n: EventCalendarI18nOverrides | undefined
+  label: string;
+  locale: Locale | undefined;
+  dir: "ltr" | "rtl";
+  i18n: EventCalendarI18nOverrides | undefined;
 }
 
 const LOCALES: DemoLocale[] = [
@@ -321,7 +321,7 @@ const LOCALES: DemoLocale[] = [
       },
     },
   },
-]
+];
 
 /** Display time zones - all event math and rendering happen in the chosen
  *  zone, so switching it visibly shifts every event's clock time. */
@@ -331,21 +331,21 @@ const TIME_ZONES: Array<{ id: string; label: string; value?: string }> = [
   { id: "london", label: "London", value: "Europe/London" },
   { id: "tokyo", label: "Tokyo", value: "Asia/Tokyo" },
   { id: "kolkata", label: "Kolkata", value: "Asia/Kolkata" },
-]
+];
 
 /** Everything the settings panel drives, as one resettable object. */
 interface DemoSettings {
-  viewSettings: EventCalendarViewSettings
-  interactions: EventCalendarInteractions
-  weekStartsOn: 0 | 1
-  dayStartHour: number
-  dayEndHour: number
-  interval: number
-  snapDuration: number
-  eventTooltip: boolean
-  showDayAddButton: boolean
-  localeId: string
-  timeZoneId: string
+  viewSettings: EventCalendarViewSettings;
+  interactions: EventCalendarInteractions;
+  weekStartsOn: 0 | 1;
+  dayStartHour: number;
+  dayEndHour: number;
+  interval: number;
+  snapDuration: number;
+  eventTooltip: boolean;
+  showDayAddButton: boolean;
+  localeId: string;
+  timeZoneId: string;
 }
 
 const DEFAULT_SETTINGS: DemoSettings = {
@@ -365,7 +365,7 @@ const DEFAULT_SETTINGS: DemoSettings = {
   showDayAddButton: false,
   localeId: "en",
   timeZoneId: "local",
-}
+};
 
 function SettingsSwitch({
   id,
@@ -373,10 +373,10 @@ function SettingsSwitch({
   checked,
   onCheckedChange,
 }: {
-  id: string
-  label: string
-  checked: boolean
-  onCheckedChange: (checked: boolean) => void
+  id: string;
+  label: string;
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
@@ -385,7 +385,7 @@ function SettingsSwitch({
       </Label>
       <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
     </div>
-  )
+  );
 }
 
 function SettingsSelect({
@@ -395,11 +395,11 @@ function SettingsSelect({
   options,
   onValueChange,
 }: {
-  id: string
-  label: string
-  value: number
-  options: Array<{ value: number; label: string }>
-  onValueChange: (value: number) => void
+  id: string;
+  label: string;
+  value: number;
+  options: Array<{ value: number; label: string }>;
+  onValueChange: (value: number) => void;
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
@@ -426,7 +426,7 @@ function SettingsSelect({
         </SelectContent>
       </Select>
     </div>
-  )
+  );
 }
 
 /** String-keyed sibling of SettingsSelect, for the language/time-zone pickers. */
@@ -437,11 +437,11 @@ function SettingsTextSelect({
   options,
   onValueChange,
 }: {
-  id: string
-  label: string
-  value: string
-  options: Array<{ value: string; label: string }>
-  onValueChange: (value: string) => void
+  id: string;
+  label: string;
+  value: string;
+  options: Array<{ value: string; label: string }>;
+  onValueChange: (value: string) => void;
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
@@ -465,36 +465,36 @@ function SettingsTextSelect({
         </SelectContent>
       </Select>
     </div>
-  )
+  );
 }
 
 export function Pattern() {
-  const events = useMemo(() => buildEvents(new Date()), [])
-  const apiRef = useRef<EventCalendarApi | null>(null)
-  const newEventCount = useRef(0)
-  const [settings, setSettings] = useState<DemoSettings>(DEFAULT_SETTINGS)
+  const events = useMemo(() => buildEvents(new Date()), []);
+  const apiRef = useRef<EventCalendarApi | null>(null);
+  const newEventCount = useRef(0);
+  const [settings, setSettings] = useState<DemoSettings>(DEFAULT_SETTINGS);
   // Mirror the active view so the settings panel can show the time-grid
   // internals tab only where those options are visible (week/day/N-days and
   // the resource time grid - month and agenda render no hour track).
-  const [view, setView] = useState<CalendarView>("month")
-  const isTimeGridView = view !== "month" && view !== "agenda"
+  const [view, setView] = useState<CalendarView>("month");
+  const isTimeGridView = view !== "month" && view !== "agenda";
 
   const activeLocale =
-    LOCALES.find((entry) => entry.id === settings.localeId) ?? LOCALES[0]
+    LOCALES.find((entry) => entry.id === settings.localeId) ?? LOCALES[0];
   const activeTimeZone =
     TIME_ZONES.find((entry) => entry.id === settings.timeZoneId) ??
-    TIME_ZONES[0]
+    TIME_ZONES[0];
 
   const patch = (partial: Partial<DemoSettings>) =>
-    setSettings((current) => ({ ...current, ...partial }))
+    setSettings((current) => ({ ...current, ...partial }));
 
   // Add a one-hour event at noon today and jump to it - a minimal stand-in for
   // a real "create event" dialog.
   const addEvent = () => {
-    const api = apiRef.current
-    if (!api) return
-    const start = setHours(startOfDay(new Date()), 12)
-    const end = addMinutes(start, 60)
+    const api = apiRef.current;
+    if (!api) return;
+    const start = setHours(startOfDay(new Date()), 12);
+    const end = addMinutes(start, 60);
     api.addEvent({
       id: `new-event-${newEventCount.current++}`,
       title: "New event",
@@ -502,9 +502,9 @@ export function Pattern() {
       end,
       resourceId: "alex",
       color: "var(--color-blue-500)",
-    })
-    api.goTo(start)
-  }
+    });
+    api.goTo(start);
+  };
 
   return (
     <div className="w-full p-4" dir={activeLocale.dir}>
@@ -790,5 +790,5 @@ export function Pattern() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

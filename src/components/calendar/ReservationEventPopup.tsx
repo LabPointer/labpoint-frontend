@@ -4,7 +4,11 @@ import { BookOpen, CalendarDays, Clock, Package } from "lucide-react";
 import type { ReactNode } from "react";
 import { ReservedResourcesList } from "#/components/calendar/ReservedResourcesList";
 import { Badge } from "#/components/ui/badge.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "#/components/ui/popover.tsx";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "#/components/ui/popover.tsx";
 import { Separator } from "#/components/ui/separator.tsx";
 import { scheduleLabel } from "#/lib/queries/schedules";
 import type { ReservationEventData } from "#/lib/types/reservation-types";
@@ -21,7 +25,10 @@ interface ReservationEventPopupProps {
  * Popup de detalhes de reserva para a visualização de mês.
  * Abre ao clicar no chip do evento no grid mensal.
  */
-export function ReservationEventPopup({ data, trigger }: ReservationEventPopupProps) {
+export function ReservationEventPopup({
+  data,
+  trigger,
+}: ReservationEventPopupProps) {
   const dateFrom = parseISO(data.reservedDateFrom);
   const dateTo = parseISO(data.reservedDateTo);
   const isSameDay = data.reservedDateFrom === data.reservedDateTo;
@@ -40,13 +47,25 @@ export function ReservationEventPopup({ data, trigger }: ReservationEventPopupPr
         {/* Cabeçalho colorido com nome da sala e status */}
         <div
           className="rounded-t-md px-4 py-3"
-          style={{ backgroundColor: `color-mix(in srgb, ${getStatusBgColor(data.status)} 15%, transparent)` }}
+          style={{
+            backgroundColor: `color-mix(in srgb, ${getStatusBgColor(data.status)} 15%, transparent)`,
+          }}
         >
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {data.kind === "resource" ? "Reserva de recurso" : "Reserva de sala"}
+            {data.kind === "resource"
+              ? "Reserva de recurso"
+              : "Reserva de sala"}
           </p>
-          <p className="text-sm font-semibold leading-tight">{data.spaceName}</p>
-          <Badge variant="outline" className={cn("mt-1 text-xs font-medium", statusVariantClass(data.status))}>
+          <p className="text-sm font-semibold leading-tight">
+            {data.spaceName}
+          </p>
+          <Badge
+            variant="outline"
+            className={cn(
+              "mt-1 text-xs font-medium",
+              statusVariantClass(data.status),
+            )}
+          >
             {statusLabel(data.status)}
           </Badge>
         </div>
@@ -57,7 +76,9 @@ export function ReservationEventPopup({ data, trigger }: ReservationEventPopupPr
             <CalendarDays className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
             <div className="text-xs text-foreground">
               {isSameDay ? (
-                <span>{format(dateFrom, "d 'de' MMMM 'de' yyyy", { locale: ptBR })}</span>
+                <span>
+                  {format(dateFrom, "d 'de' MMMM 'de' yyyy", { locale: ptBR })}
+                </span>
               ) : (
                 <span>
                   {format(dateFrom, "d 'de' MMM", { locale: ptBR })}
@@ -100,7 +121,9 @@ export function ReservationEventPopup({ data, trigger }: ReservationEventPopupPr
           {/* Propósito */}
           <div className="flex items-start gap-2">
             <BookOpen className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-            <p className="text-xs text-foreground leading-relaxed">{data.purpose}</p>
+            <p className="text-xs text-foreground leading-relaxed">
+              {data.purpose}
+            </p>
           </div>
         </div>
       </PopoverContent>

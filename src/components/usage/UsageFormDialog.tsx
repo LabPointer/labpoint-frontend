@@ -1,5 +1,11 @@
 import type { UsageEntriesBody, UsageSession } from "#/lib/queries/usage";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { type UsageFormMode, UsageReportForm } from "./UsageReportForm";
 import { UsageSessionSummary } from "./UsageSessionSummary";
 
@@ -43,7 +49,11 @@ export function UsageFormDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <UsageSessionSummary session={session} showAccount={showAccount} showWindows />
+        <UsageSessionSummary
+          session={session}
+          showAccount={showAccount}
+          showWindows
+        />
         <UsageReportForm
           session={session}
           mode={mode}

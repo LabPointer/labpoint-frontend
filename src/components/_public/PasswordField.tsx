@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { InputGroup, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+import {
+  InputGroup,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import type { AnyFieldApi } from "@tanstack/react-form";
 
 interface PasswordFieldProps {
@@ -29,7 +33,8 @@ export function PasswordField({
 }: PasswordFieldProps) {
   const [internalVisible, setInternalVisible] = useState(false);
 
-  const isControlled = isVisibleProp !== undefined && onToggleVisibility !== undefined;
+  const isControlled =
+    isVisibleProp !== undefined && onToggleVisibility !== undefined;
   const isPasswordVisible = isControlled ? isVisibleProp : internalVisible;
   const toggleVisibility = isControlled
     ? onToggleVisibility

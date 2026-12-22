@@ -12,7 +12,12 @@ interface SubmitButtonProps {
  * Botão de submit que exibe um spinner enquanto a requisição está em andamento.
  * Fica desabilitado automaticamente durante o carregamento.
  */
-export function SubmitButton({ isLoading, disabled, form, children }: SubmitButtonProps) {
+export function SubmitButton({
+  isLoading,
+  disabled,
+  form,
+  children,
+}: SubmitButtonProps) {
   return (
     <Button type="submit" form={form} disabled={isLoading || disabled}>
       {isLoading ? (

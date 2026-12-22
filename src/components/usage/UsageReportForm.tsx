@@ -2,12 +2,23 @@ import { useForm, useStore } from "@tanstack/react-form";
 import { useId, useMemo } from "react";
 import z from "zod";
 import { hhmm, sortSchedules } from "#/lib/queries/schedules";
-import { MODALITY_OPTIONS, USAGE_STATUS, type UsageEntriesBody, type UsageSession } from "#/lib/queries/usage";
+import {
+  MODALITY_OPTIONS,
+  USAGE_STATUS,
+  type UsageEntriesBody,
+  type UsageSession,
+} from "#/lib/queries/usage";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 /**
  * - `check-in`: entrada (ao menos o 1º horário), sem saída.
@@ -15,7 +26,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
  * - `check-out` / `admin-check-out`: todos os horários com entrada e saída.
  * - `admin-edit`: corrige o relatório (sessão encerrada continua exigindo a saída).
  */
-export type UsageFormMode = "check-in" | "entries" | "check-out" | "admin-edit" | "admin-check-out";
+export type UsageFormMode =
+  "check-in" | "entries" | "check-out" | "admin-edit" | "admin-check-out";
 
 type UsageReportFormProps = {
   session: UsageSession;
@@ -48,7 +60,8 @@ const COUNT_LABELS: Record<CountField, string> = {
   notebooksOut: "Notebooks",
   chargersOut: "Fontes",
 };
-const isCount = (value: string) => /^\d+$/.test(value.trim()) && Number(value) <= MAX_COUNT;
+const isCount = (value: string) =>
+  /^\d+$/.test(value.trim()) && Number(value) <= MAX_COUNT;
 const toText = (value: number | string | null | undefined) =>
   value === null || value === undefined ? "" : String(value);
 
@@ -75,26 +88,44 @@ function buildSchema(mode: UsageFormMode, requireExit: boolean) {
       value.rows.forEach((row, index) => {
         if (value.repeat && index > 0) return;
 
-        const filled = [row.className, row.notebooksIn, row.chargersIn, row.notebooksOut, row.chargersOut].some(
-          (field) => field.trim() !== "",
-        );
-        const required = value.repeat || requireExit || (mode === "check-in" && index === 0) || filled;
+        const filled = [
+          row.className,
+          row.notebooksIn,
+          row.chargersIn,
+          row.notebooksOut,
+          row.chargersOut,
+        ].some((field) => field.trim() !== "");
+        const required =
+          value.repeat ||
+          requireExit ||
+          (mode === "check-in" && index === 0) ||
+          filled;
         if (!required) return;
 
         const issue = (field: keyof Row, message: string) =>
-          ctx.addIssue({ code: "custom", path: ["rows", index, field], message });
+          ctx.addIssue({
+            code: "custom",
+            path: ["rows", index, field],
+            message,
+          });
 
         const name = row.className.trim();
         if (!name) issue("className", "Informe a turma.");
-        else if (name.length > 60) issue("className", "Máximo de 60 caracteres.");
-        if (!isCount(row.notebooksIn)) issue("notebooksIn", `De 0 a ${MAX_COUNT}.`);
-        if (!isCount(row.chargersIn)) issue("chargersIn", `De 0 a ${MAX_COUNT}.`);
+        else if (name.length > 60)
+          issue("className", "Máximo de 60 caracteres.");
+        if (!isCount(row.notebooksIn))
+          issue("notebooksIn", `De 0 a ${MAX_COUNT}.`);
+        if (!isCount(row.chargersIn))
+          issue("chargersIn", `De 0 a ${MAX_COUNT}.`);
 
         if (!showExit) return;
-        const exitFilled = row.notebooksOut.trim() !== "" || row.chargersOut.trim() !== "";
+        const exitFilled =
+          row.notebooksOut.trim() !== "" || row.chargersOut.trim() !== "";
         if (requireExit || exitFilled) {
-          if (!isCount(row.notebooksOut)) issue("notebooksOut", `De 0 a ${MAX_COUNT}.`);
-          if (!isCount(row.chargersOut)) issue("chargersOut", `De 0 a ${MAX_COUNT}.`);
+          if (!isCount(row.notebooksOut))
+            issue("notebooksOut", `De 0 a ${MAX_COUNT}.`);
+          if (!isCount(row.chargersOut))
+            issue("chargersOut", `De 0 a ${MAX_COUNT}.`);
         }
       });
     });
@@ -118,12 +149,18 @@ export function UsageReportForm({
   const requireExit =
     mode === "check-out" ||
     mode === "admin-check-out" ||
-    (mode === "admin-edit" && Number(session.status) === USAGE_STATUS.COMPLETED);
+    (mode === "admin-edit" &&
+      Number(session.status) === USAGE_STATUS.COMPLETED);
 
-  const schema = useMemo(() => buildSchema(mode, requireExit), [mode, requireExit]);
+  const schema = useMemo(
+    () => buildSchema(mode, requireExit),
+    [mode, requireExit],
+  );
 
   const defaultRows = useMemo<Row[]>(() => {
-    const entries = new Map(session.entries.map((entry) => [Number(entry.scheduleId), entry]));
+    const entries = new Map(
+      session.entries.map((entry) => [Number(entry.scheduleId), entry]),
+    );
     return sortSchedules(session.schedules).map((schedule) => {
       const entry = entries.get(Number(schedule.id));
       return {
@@ -150,9 +187,13 @@ export function UsageReportForm({
       const rows = value.repeat
         ? value.rows.slice(0, 1)
         : value.rows.filter((row) =>
-            [row.className, row.notebooksIn, row.chargersIn, row.notebooksOut, row.chargersOut].some(
-              (field) => field.trim() !== "",
-            ),
+            [
+              row.className,
+              row.notebooksIn,
+              row.chargersIn,
+              row.notebooksOut,
+              row.chargersOut,
+            ].some((field) => field.trim() !== ""),
           );
 
       await onSubmit({
@@ -163,8 +204,14 @@ export function UsageReportForm({
           modality: row.modality,
           notebooksIn: Number(row.notebooksIn),
           chargersIn: Number(row.chargersIn),
-          notebooksOut: showExit && row.notebooksOut.trim() !== "" ? Number(row.notebooksOut) : null,
-          chargersOut: showExit && row.chargersOut.trim() !== "" ? Number(row.chargersOut) : null,
+          notebooksOut:
+            showExit && row.notebooksOut.trim() !== ""
+              ? Number(row.notebooksOut)
+              : null,
+          chargersOut:
+            showExit && row.chargersOut.trim() !== ""
+              ? Number(row.chargersOut)
+              : null,
         })),
       });
     },
@@ -175,15 +222,23 @@ export function UsageReportForm({
   const rowCount = defaultRows.length;
 
   /** Par "Quantidade de notebooks / fontes" de uma etapa (entrada ou saída). */
-  const countPair = (title: string, index: number, fields: [CountField, CountField]) => (
+  const countPair = (
+    title: string,
+    index: number,
+    fields: [CountField, CountField],
+  ) => (
     <div className="flex flex-col gap-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        {title}
+      </p>
       <div className="grid grid-cols-2 gap-3">
         {fields.map((name) => (
           <form.Field key={name} name={`rows[${index}].${name}`}>
             {(field) => (
               <Field>
-                <FieldLabel htmlFor={`${formId}-${index}-${name}`}>{COUNT_LABELS[name]}</FieldLabel>
+                <FieldLabel htmlFor={`${formId}-${index}-${name}`}>
+                  {COUNT_LABELS[name]}
+                </FieldLabel>
                 <Input
                   id={`${formId}-${index}-${name}`}
                   type="number"
@@ -233,7 +288,9 @@ export function UsageReportForm({
 
       {defaultRows.map((row, index) => {
         if (repeat && index > 0) return null;
-        const title = repeat ? `Todos os horários (${defaultRows.map((r) => r.label).join(" · ")})` : row.label;
+        const title = repeat
+          ? `Todos os horários (${defaultRows.map((r) => r.label).join(" · ")})`
+          : row.label;
 
         return (
           // `min-w-0`: o fieldset tem largura mínima = conteúdo por padrão e vazaria do dialog no celular.
@@ -248,14 +305,18 @@ export function UsageReportForm({
               <form.Field name={`rows[${index}].className`}>
                 {(field) => (
                   <Field>
-                    <FieldLabel htmlFor={`${formId}-${index}-class`}>Turma</FieldLabel>
+                    <FieldLabel htmlFor={`${formId}-${index}-class`}>
+                      Turma
+                    </FieldLabel>
                     <Input
                       id={`${formId}-${index}-class`}
                       value={field.state.value}
                       maxLength={60}
                       placeholder="Ex.: TDS-2026-A"
                       onBlur={field.handleBlur}
-                      onChange={(event) => field.handleChange(event.target.value)}
+                      onChange={(event) =>
+                        field.handleChange(event.target.value)
+                      }
                       aria-invalid={field.state.meta.errors.length > 0}
                     />
                     <FieldError errors={field.state.meta.errors} />
@@ -266,13 +327,20 @@ export function UsageReportForm({
               <form.Field name={`rows[${index}].modality`}>
                 {(field) => (
                   <Field>
-                    <FieldLabel htmlFor={`${formId}-${index}-modality`}>Modalidade</FieldLabel>
+                    <FieldLabel htmlFor={`${formId}-${index}-modality`}>
+                      Modalidade
+                    </FieldLabel>
                     <Select
                       items={MODALITY_OPTIONS}
                       value={Number(field.state.value)}
-                      onValueChange={(next) => next !== null && field.handleChange(Number(next))}
+                      onValueChange={(next) =>
+                        next !== null && field.handleChange(Number(next))
+                      }
                     >
-                      <SelectTrigger id={`${formId}-${index}-modality`} className="w-full">
+                      <SelectTrigger
+                        id={`${formId}-${index}-modality`}
+                        className="w-full"
+                      >
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -290,16 +358,27 @@ export function UsageReportForm({
 
             {countPair("Entrada", index, ["notebooksIn", "chargersIn"])}
             {showExit &&
-              countPair(requireExit ? "Saída" : "Saída (preencha ao devolver)", index, ["notebooksOut", "chargersOut"])}
+              countPair(
+                requireExit ? "Saída" : "Saída (preencha ao devolver)",
+                index,
+                ["notebooksOut", "chargersOut"],
+              )}
           </fieldset>
         );
       })}
 
-      {disabled && disabledReason && <p className="text-sm text-muted-foreground">{disabledReason}</p>}
+      {disabled && disabledReason && (
+        <p className="text-sm text-muted-foreground">{disabledReason}</p>
+      )}
 
       <div className="flex justify-end gap-2">
         {onCancel && (
-          <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onCancel}
+            disabled={isSubmitting}
+          >
             Cancelar
           </Button>
         )}

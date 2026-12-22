@@ -2,11 +2,21 @@ import { PlusIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
-import { ResourceMultiSelect, SubjectMultiSelect } from "@/components/shared/entity-selects";
-import { type FilterOption, FilterSelect } from "@/components/shared/FilterSelect";
+import {
+  ResourceMultiSelect,
+  SubjectMultiSelect,
+} from "@/components/shared/entity-selects";
+import {
+  type FilterOption,
+  FilterSelect,
+} from "@/components/shared/FilterSelect";
 import { PageLimitSelect } from "@/components/shared/PageLimitSelect";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
-import { SearchFilters, SearchPanel, SearchTextField } from "@/components/shared/SearchPanel";
+import {
+  SearchFilters,
+  SearchPanel,
+  SearchTextField,
+} from "@/components/shared/SearchPanel";
 import { Button } from "@/components/ui/button";
 
 export type SpaceFilters = {
@@ -30,7 +40,10 @@ type ManageSpaceSearchBarProps = {
   onAddNewSpace: () => void;
 };
 
-export function ManageSpaceSearchBar({ onSearch, onAddNewSpace }: ManageSpaceSearchBarProps) {
+export function ManageSpaceSearchBar({
+  onSearch,
+  onAddNewSpace,
+}: ManageSpaceSearchBarProps) {
   const [search, setSearch] = useState("");
   const [subjects, setSubjects] = useState<RemoteOption[]>([]);
   const [resources, setResources] = useState<RemoteOption[]>([]);
@@ -62,12 +75,33 @@ export function ManageSpaceSearchBar({ onSearch, onAddNewSpace }: ManageSpaceSea
           value={search}
           onValueChange={setSearch}
         />
-        <PageLimitSelect id="space-limit" value={limit} onValueChange={setLimit} className="w-full sm:w-40" />
+        <PageLimitSelect
+          id="space-limit"
+          value={limit}
+          onValueChange={setLimit}
+          className="w-full sm:w-40"
+        />
       </div>
 
-      <SearchFilters activeCount={[subjects.length, resources.length, locked !== undefined].filter(Boolean).length}>
-        <SubjectMultiSelect id="space-subjects" label="Matérias" value={subjects} onValueChange={setSubjects} />
-        <ResourceMultiSelect id="space-resources" label="Recursos" value={resources} onValueChange={setResources} />
+      <SearchFilters
+        activeCount={
+          [subjects.length, resources.length, locked !== undefined].filter(
+            Boolean,
+          ).length
+        }
+      >
+        <SubjectMultiSelect
+          id="space-subjects"
+          label="Matérias"
+          value={subjects}
+          onValueChange={setSubjects}
+        />
+        <ResourceMultiSelect
+          id="space-resources"
+          label="Recursos"
+          value={resources}
+          onValueChange={setResources}
+        />
         <FilterSelect
           id="space-status"
           label="Status"
@@ -77,7 +111,11 @@ export function ManageSpaceSearchBar({ onSearch, onAddNewSpace }: ManageSpaceSea
         />
       </SearchFilters>
 
-      <Button className="w-full shrink-0 lg:w-auto" type="button" onClick={onAddNewSpace}>
+      <Button
+        className="w-full shrink-0 lg:w-auto"
+        type="button"
+        onClick={onAddNewSpace}
+      >
         <PlusIcon />
         Adicionar espaço
       </Button>

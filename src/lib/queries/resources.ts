@@ -1,4 +1,10 @@
-import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import type { components } from "#/lib/utils/api";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
@@ -7,7 +13,10 @@ import { api } from "#/lib/utils/restapi";
 export type Resource = components["schemas"]["ResourceResponseDTO"];
 
 /** Na edição de uma reserva, as unidades dela não contam como ocupadas. */
-export type ReserveExclusion = { spaceReserveId?: number; resourceReserveId?: number };
+export type ReserveExclusion = {
+  spaceReserveId?: number;
+  resourceReserveId?: number;
+};
 
 export type ResourceParams = {
   /** busca só no nome (comboboxes antigos) */
@@ -29,13 +38,29 @@ export type ResourceParams = {
 
 export const resourceKeys = {
   all: ["resources"] as const,
-  list: (params: ResourceParams) => [...resourceKeys.all, "list", params] as const,
+  list: (params: ResourceParams) =>
+    [...resourceKeys.all, "list", params] as const,
   /** Fica sob a chave de reservas: criar/editar/cancelar qualquer reserva invalida a disponibilidade. */
-  availability: (resourceId: number, startAt: string, endAt: string, exclude: ReserveExclusion | undefined) =>
-    ["reserves", "resource-availability", resourceId, startAt, endAt, exclude ?? null] as const,
+  availability: (
+    resourceId: number,
+    startAt: string,
+    endAt: string,
+    exclude: ReserveExclusion | undefined,
+  ) =>
+    [
+      "reserves",
+      "resource-availability",
+      resourceId,
+      startAt,
+      endAt,
+      exclude ?? null,
+    ] as const,
 };
 
-export function useResources(params: ResourceParams = {}, options: { enabled?: boolean } = {}) {
+export function useResources(
+  params: ResourceParams = {},
+  options: { enabled?: boolean } = {},
+) {
   const {
     name,
     search,
@@ -78,10 +103,15 @@ export function useResources(params: ResourceParams = {}, options: { enabled?: b
               Offset: offset,
               StartAt: hasPeriod ? startAt : undefined,
               EndAt: hasPeriod ? endAt : undefined,
-              ScheduleIds: hasPeriod && scheduleIds?.length ? scheduleIds : undefined,
+              ScheduleIds:
+                hasPeriod && scheduleIds?.length ? scheduleIds : undefined,
               MinQuantity: hasPeriod ? minQuantity : undefined,
-              ExcludeSpaceReserveId: hasPeriod ? exclude?.spaceReserveId : undefined,
-              ExcludeResourceReserveId: hasPeriod ? exclude?.resourceReserveId : undefined,
+              ExcludeSpaceReserveId: hasPeriod
+                ? exclude?.spaceReserveId
+                : undefined,
+              ExcludeResourceReserveId: hasPeriod
+                ? exclude?.resourceReserveId
+                : undefined,
             },
           },
           signal,
@@ -118,7 +148,9 @@ async function fetchAvailability(
     }),
     "Erro ao buscar a disponibilidade do recurso.",
   );
-  return new Map(rows.map((row) => [Number(row.scheduleId), Number(row.available)]));
+  return new Map(
+    rows.map((row) => [Number(row.scheduleId), Number(row.available)]),
+  );
 }
 
 /**
@@ -137,7 +169,8 @@ export function useResourcesAvailability(
   return useQueries({
     queries: resourceIds.map((resourceId) => ({
       queryKey: resourceKeys.availability(resourceId, startAt, endAt, exclude),
-      queryFn: ({ signal }: { signal: AbortSignal }) => fetchAvailability(resourceId, startAt, endAt, exclude, signal),
+      queryFn: ({ signal }: { signal: AbortSignal }) =>
+        fetchAvailability(resourceId, startAt, endAt, exclude, signal),
       enabled: Boolean(from),
     })),
     // `combine` só roda de novo quando algum resultado muda, então o Map é estável entre renders.
@@ -166,8 +199,9 @@ export function useCreateResource() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["ResourceCreateRequestDTO"]) =>
-      assertOk(await api.POST("/resource/admin/create", { body })),
+    mutationFn: async (
+      body: components["schemas"]["ResourceCreateRequestDTO"],
+    ) => assertOk(await api.POST("/resource/admin/create", { body })),
     onSuccess: () => {
       notifySuccess("Recurso criado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: resourceKeys.all });

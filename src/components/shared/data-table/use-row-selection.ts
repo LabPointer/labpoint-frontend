@@ -5,7 +5,9 @@ import { useCallback, useMemo, useState } from "react";
  * (ex.: exportar os relatórios selecionados). Chame `clear()` quando os filtros mudarem.
  */
 export function useRowSelection<T>(getKey: (row: T) => string | number) {
-  const [selected, setSelected] = useState<Map<string | number, T>>(() => new Map());
+  const [selected, setSelected] = useState<Map<string | number, T>>(
+    () => new Map(),
+  );
 
   const toggle = useCallback(
     (row: T, checked: boolean) =>
@@ -33,7 +35,10 @@ export function useRowSelection<T>(getKey: (row: T) => string | number) {
   );
 
   const clear = useCallback(() => setSelected(new Map()), []);
-  const isSelected = useCallback((row: T) => selected.has(getKey(row)), [selected, getKey]);
+  const isSelected = useCallback(
+    (row: T) => selected.has(getKey(row)),
+    [selected, getKey],
+  );
   const rows = useMemo(() => [...selected.values()], [selected]);
 
   return { rows, count: selected.size, isSelected, toggle, togglePage, clear };

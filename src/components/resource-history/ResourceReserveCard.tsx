@@ -1,9 +1,15 @@
 import { parseISO, startOfToday } from "date-fns";
 import { Building2, Package, Unlink } from "lucide-react";
 import { memo } from "react";
-import { isActiveReserveStatus, type ResourceReserve } from "#/lib/queries/resource-reserves";
+import {
+  isActiveReserveStatus,
+  type ResourceReserve,
+} from "#/lib/queries/resource-reserves";
 import { reportCount } from "#/lib/queries/usage";
-import { RESERVE_CARD_CLASS, ReserveCardIcon } from "@/components/shared/ReserveCardParts";
+import {
+  RESERVE_CARD_CLASS,
+  ReserveCardIcon,
+} from "@/components/shared/ReserveCardParts";
 import {
   HistoryCardActions,
   ReservePeriodStat,
@@ -22,8 +28,13 @@ type ResourceReserveCardProps = {
 };
 
 /** Ações só para reservas ativas que ainda não terminaram. */
-export function canChangeResourceReserve(reserve: ResourceReserve, today = startOfToday()) {
-  return isActiveReserveStatus(reserve.status) && parseISO(reserve.dateTo) >= today;
+export function canChangeResourceReserve(
+  reserve: ResourceReserve,
+  today = startOfToday(),
+) {
+  return (
+    isActiveReserveStatus(reserve.status) && parseISO(reserve.dateTo) >= today
+  );
 }
 
 export const ResourceReserveCard = memo(function ResourceReserveCard({
@@ -35,7 +46,10 @@ export const ResourceReserveCard = memo(function ResourceReserveCard({
   const linkedSpace = reserve.spaceReserve?.spaceName;
 
   return (
-    <Card aria-label={`Reserva de ${reserve.resource.name}`} className={RESERVE_CARD_CLASS}>
+    <Card
+      aria-label={`Reserva de ${reserve.resource.name}`}
+      className={RESERVE_CARD_CLASS}
+    >
       {/* Identificação: recurso, unidades reservadas e situação */}
       <CardHeader className="flex flex-row items-start gap-3 p-0">
         <ReserveCardIcon>
@@ -58,20 +72,30 @@ export const ResourceReserveCard = memo(function ResourceReserveCard({
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-4 p-0">
-        <ReservePeriodStat dateFrom={reserve.dateFrom} dateTo={reserve.dateTo} />
+        <ReservePeriodStat
+          dateFrom={reserve.dateFrom}
+          dateTo={reserve.dateTo}
+        />
 
         {/* Reserva feita junto com uma sala ou sozinha */}
         <p className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
           {linkedSpace ? (
             <>
-              <Building2 className="size-4 shrink-0 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+              <Building2
+                className="size-4 shrink-0 text-violet-600 dark:text-violet-400"
+                aria-hidden="true"
+              />
               <span className="min-w-0 truncate">
-                Junto com a sala <strong className="font-semibold">{linkedSpace}</strong>
+                Junto com a sala{" "}
+                <strong className="font-semibold">{linkedSpace}</strong>
               </span>
             </>
           ) : (
             <>
-              <Unlink className="size-4 shrink-0 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+              <Unlink
+                className="size-4 shrink-0 text-violet-600 dark:text-violet-400"
+                aria-hidden="true"
+              />
               Reserva avulsa (sem sala)
             </>
           )}

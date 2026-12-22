@@ -40,7 +40,9 @@ export function BooleanField({
         <FieldLabel htmlFor={id}>{checked ? trueLabel : falseLabel}</FieldLabel>
       </Field>
       {(disabled && disabledReason) || description ? (
-        <FieldDescription>{disabled && disabledReason ? disabledReason : description}</FieldDescription>
+        <FieldDescription>
+          {disabled && disabledReason ? disabledReason : description}
+        </FieldDescription>
       ) : null}
     </Field>
   );

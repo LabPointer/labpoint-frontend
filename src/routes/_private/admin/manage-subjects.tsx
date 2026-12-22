@@ -2,12 +2,27 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useFormDialog } from "#/hooks/use-form-dialog";
 import { usePagination } from "#/hooks/use-pagination";
-import { type Subject, useCreateSubject, useDeleteSubject, useEditSubject, useSubjects } from "#/lib/queries/subjects";
+import {
+  type Subject,
+  useCreateSubject,
+  useDeleteSubject,
+  useEditSubject,
+  useSubjects,
+} from "#/lib/queries/subjects";
 import { succeeded } from "#/lib/utils/api-result";
 import { DEFAULT_PAGE_LIMIT, toPaged } from "#/lib/utils/pagination";
-import { ManageSubjectDialog, type SubjectFormData } from "@/components/manage-subjects/ManageSubjectDialog";
-import { ManageSubjectSearchBar, type SubjectFilters } from "@/components/manage-subjects/ManageSubjectSearchBar";
-import { ManageSubjectTable, subjectColumns } from "@/components/manage-subjects/ManageSubjectTable";
+import {
+  ManageSubjectDialog,
+  type SubjectFormData,
+} from "@/components/manage-subjects/ManageSubjectDialog";
+import {
+  ManageSubjectSearchBar,
+  type SubjectFilters,
+} from "@/components/manage-subjects/ManageSubjectSearchBar";
+import {
+  ManageSubjectTable,
+  subjectColumns,
+} from "@/components/manage-subjects/ManageSubjectTable";
 import { DeleteConfirmDialog } from "@/components/shared/DeleteConfirmDialog";
 import { ColumnChooser } from "@/components/shared/data-table/ColumnChooser";
 import { useColumnPreferences } from "@/components/shared/data-table/use-column-preferences";
@@ -19,12 +34,20 @@ export const Route = createFileRoute("/_private/admin/manage-subjects")({
   component: RouteComponent,
 });
 
-const initialFilters: SubjectFilters = { search: "", status: undefined, limit: DEFAULT_PAGE_LIMIT };
+const initialFilters: SubjectFilters = {
+  search: "",
+  status: undefined,
+  limit: DEFAULT_PAGE_LIMIT,
+};
 
 function RouteComponent() {
   const [filters, setFilters] = useState<SubjectFilters>(initialFilters);
   const pagination = usePagination(filters);
-  const subjects = useSubjects({ name: filters.search, enabled: filters.status, ...pagination.request });
+  const subjects = useSubjects({
+    name: filters.search,
+    enabled: filters.status,
+    ...pagination.request,
+  });
   const { items, hasNext } = toPaged(subjects.data, pagination.limit);
   const createSubject = useCreateSubject();
   const editSubject = useEditSubject();
@@ -37,7 +60,9 @@ function RouteComponent() {
   async function handleDelete() {
     const subject = deleteDialog.target;
     if (!subject) return;
-    const ok = await succeeded(deleteSubject.mutateAsync({ id: subject.id, confirmName: subject.name }));
+    const ok = await succeeded(
+      deleteSubject.mutateAsync({ id: subject.id, confirmName: subject.name }),
+    );
     if (ok) deleteDialog.close();
   }
 
@@ -95,7 +120,10 @@ function RouteComponent() {
       )}
 
       <section className="container mb-8">
-        <ManageSubjectSearchBar onSearch={setFilters} onAddNewSubject={() => createDialog.open()} />
+        <ManageSubjectSearchBar
+          onSearch={setFilters}
+          onAddNewSubject={() => createDialog.open()}
+        />
       </section>
 
       <section className="container">

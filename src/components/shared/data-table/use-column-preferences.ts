@@ -36,7 +36,9 @@ function writeRaw(key: string, value: string | null) {
 function defaults<T, C>(columns: DataColumn<T, C>[]): ColumnPreferences {
   return {
     order: columns.map((column) => column.id),
-    visible: columns.filter((column) => column.defaultVisible || column.hideable === false).map((column) => column.id),
+    visible: columns
+      .filter((column) => column.defaultVisible || column.hideable === false)
+      .map((column) => column.id),
   };
 }
 
@@ -44,7 +46,10 @@ function defaults<T, C>(columns: DataColumn<T, C>[]): ColumnPreferences {
  * Junta o que foi salvo com as colunas atuais: ids que não existem mais são descartados e colunas novas entram
  * na posição padrão, com a visibilidade padrão. Colunas não ocultáveis ficam sempre visíveis.
  */
-function resolve<T, C>(columns: DataColumn<T, C>[], raw: string | null): ColumnPreferences {
+function resolve<T, C>(
+  columns: DataColumn<T, C>[],
+  raw: string | null,
+): ColumnPreferences {
   const fallback = defaults(columns);
   if (!raw) return fallback;
 
@@ -56,7 +61,9 @@ function resolve<T, C>(columns: DataColumn<T, C>[], raw: string | null): ColumnP
   }
 
   const ids = new Set(columns.map((column) => column.id));
-  const savedOrder = Array.isArray(saved.order) ? saved.order.filter((id) => ids.has(id)) : [];
+  const savedOrder = Array.isArray(saved.order)
+    ? saved.order.filter((id) => ids.has(id))
+    : [];
   const known = new Set(Array.isArray(saved.known) ? saved.known : savedOrder);
   const order = [...savedOrder];
   columns.forEach((column, index) => {
@@ -67,7 +74,9 @@ function resolve<T, C>(columns: DataColumn<T, C>[], raw: string | null): ColumnP
     order.splice(at, 0, column.id);
   });
 
-  const savedVisible = new Set(Array.isArray(saved.visible) ? saved.visible : []);
+  const savedVisible = new Set(
+    Array.isArray(saved.visible) ? saved.visible : [],
+  );
   const visible = columns
     .filter(
       (column) =>
@@ -84,7 +93,10 @@ function resolve<T, C>(columns: DataColumn<T, C>[], raw: string | null): ColumnP
  * Colunas escolhidas pelo usuário para uma tabela, salvas no navegador (`localStorage`) por `tableId`.
  * No servidor e na hidratação usa o padrão; depois aplica o que estiver salvo.
  */
-export function useColumnPreferences<T, C>(tableId: string, columns: DataColumn<T, C>[]) {
+export function useColumnPreferences<T, C>(
+  tableId: string,
+  columns: DataColumn<T, C>[],
+) {
   const key = STORAGE_PREFIX + tableId;
   const raw = useSyncExternalStore(
     subscribe,
@@ -95,7 +107,11 @@ export function useColumnPreferences<T, C>(tableId: string, columns: DataColumn<
   const preferences = useMemo(() => resolve(columns, raw), [columns, raw]);
 
   const save = useCallback(
-    (next: ColumnPreferences) => writeRaw(key, JSON.stringify({ ...next, known: columns.map((column) => column.id) })),
+    (next: ColumnPreferences) =>
+      writeRaw(
+        key,
+        JSON.stringify({ ...next, known: columns.map((column) => column.id) }),
+      ),
     [key, columns],
   );
 
@@ -138,11 +154,14 @@ export function useColumnPreferences<T, C>(tableId: string, columns: DataColumn<
     const fallback = defaults(columns);
     return (
       fallback.order.join() === preferences.order.join() &&
-      [...fallback.visible].sort().join() === [...preferences.visible].sort().join()
+      [...fallback.visible].sort().join() ===
+        [...preferences.visible].sort().join()
     );
   }, [columns, preferences]);
 
   return { preferences, visibleColumns, toggle, move, reset, isDefault };
 }
 
-export type ColumnPreferencesState<T, C> = ReturnType<typeof useColumnPreferences<T, C>>;
+export type ColumnPreferencesState<T, C> = ReturnType<
+  typeof useColumnPreferences<T, C>
+>;

@@ -1,9 +1,20 @@
 import { CrownIcon, MoonIcon } from "lucide-react";
-import { formatPercent, initials, pluralize, type ReportData, type ReportUserStat } from "#/lib/utils/report";
+import {
+  formatPercent,
+  initials,
+  pluralize,
+  type ReportData,
+  type ReportUserStat,
+} from "#/lib/utils/report";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { CollapsibleList, type ReportMode, ReportSkeleton, reportCardClass } from "./report-ui";
+import {
+  CollapsibleList,
+  type ReportMode,
+  ReportSkeleton,
+  reportCardClass,
+} from "./report-ui";
 
 type ReportUserCardsProps = { report: ReportData; mode: ReportMode };
 
@@ -14,20 +25,29 @@ export function ReportUserCards({ report, mode }: ReportUserCardsProps) {
     <div className="grid items-start gap-4 md:grid-cols-2">
       <UserCard
         mode={mode}
-        title={(count) => (count > 1 ? "Usuários com mais reservas" : "Usuário com mais reservas")}
-        icon={<CrownIcon className="size-4 text-violet-500 dark:text-violet-400" />}
+        title={(count) =>
+          count > 1 ? "Usuários com mais reservas" : "Usuário com mais reservas"
+        }
+        icon={
+          <CrownIcon className="size-4 text-violet-500 dark:text-violet-400" />
+        }
         users={users.mostReserves}
         avatarClass="bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300"
         emptyText="Nenhuma reserva no período"
         stat={(user) => ({
           value: String(user.totalReserves),
           label: user.totalReserves === 1 ? "reserva" : "reservas",
-          detail: user.absentReserves > 0 ? pluralize(user.absentReserves, "ausência", "ausências") : "sem ausências",
+          detail:
+            user.absentReserves > 0
+              ? pluralize(user.absentReserves, "ausência", "ausências")
+              : "sem ausências",
         })}
       />
       <UserCard
         mode={mode}
-        title={(count) => (count > 1 ? "Usuários mais ociosos" : "Usuário mais ocioso")}
+        title={(count) =>
+          count > 1 ? "Usuários mais ociosos" : "Usuário mais ocioso"
+        }
         icon={<MoonIcon className="size-4 text-rose-500 dark:text-rose-400" />}
         users={users.mostIdle}
         avatarClass="bg-rose-100 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300"
@@ -56,10 +76,23 @@ type UserCardProps = {
   avatarClass: string;
   valueClass?: string;
   emptyText: string;
-  stat: (user: ReportUserStat) => { value: string; label: string; detail: string };
+  stat: (user: ReportUserStat) => {
+    value: string;
+    label: string;
+    detail: string;
+  };
 };
 
-function UserCard({ mode, title, icon, users, avatarClass, valueClass, emptyText, stat }: UserCardProps) {
+function UserCard({
+  mode,
+  title,
+  icon,
+  users,
+  avatarClass,
+  valueClass,
+  emptyText,
+  stat,
+}: UserCardProps) {
   return (
     <Card className={cn(reportCardClass(mode), "gap-3")}>
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -82,13 +115,19 @@ function UserCard({ mode, title, icon, users, avatarClass, valueClass, emptyText
           <ReportSkeleton mode={mode} className="h-8 w-12" />
         </div>
       ) : users.length === 0 ? (
-        <p className="py-2 text-sm font-medium text-muted-foreground">{emptyText}</p>
+        <p className="py-2 text-sm font-medium text-muted-foreground">
+          {emptyText}
+        </p>
       ) : (
         <div className="flex flex-col gap-3">
           <CollapsibleList
             items={users}
             limit={VISIBLE_TIES}
-            noun={users.length - VISIBLE_TIES === 1 ? "usuário empatado" : "usuários empatados"}
+            noun={
+              users.length - VISIBLE_TIES === 1
+                ? "usuário empatado"
+                : "usuários empatados"
+            }
             renderItem={(user, index) => (
               <UserRow
                 key={user.accountId}
@@ -115,20 +154,39 @@ type UserRowProps = {
   separated: boolean;
 };
 
-function UserRow({ user, numbers, avatarClass, valueClass, separated }: UserRowProps) {
+function UserRow({
+  user,
+  numbers,
+  avatarClass,
+  valueClass,
+  separated,
+}: UserRowProps) {
   return (
-    <div className={cn("flex items-center gap-3", separated && "border-t pt-3")}>
+    <div
+      className={cn("flex items-center gap-3", separated && "border-t pt-3")}
+    >
       <Avatar size="lg">
-        <AvatarFallback className={cn("font-semibold", avatarClass)}>{initials(user.name)}</AvatarFallback>
+        <AvatarFallback className={cn("font-semibold", avatarClass)}>
+          {initials(user.name)}
+        </AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-foreground" title={user.name}>
           {user.name}
         </p>
-        <p className="text-xs text-muted-foreground">Matrícula {user.registration}</p>
+        <p className="text-xs text-muted-foreground">
+          Matrícula {user.registration}
+        </p>
       </div>
       <div className="text-right">
-        <p className={cn("text-2xl font-bold leading-none text-foreground", valueClass)}>{numbers.value}</p>
+        <p
+          className={cn(
+            "text-2xl font-bold leading-none text-foreground",
+            valueClass,
+          )}
+        >
+          {numbers.value}
+        </p>
         <p className="text-xs text-muted-foreground">{numbers.label}</p>
         <p className="text-xs text-muted-foreground">{numbers.detail}</p>
       </div>

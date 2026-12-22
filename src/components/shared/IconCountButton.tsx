@@ -13,7 +13,14 @@ type IconCountButtonProps = {
 };
 
 /** Botão compacto das tabelas da coordenação: ícone + "(n)", com o nome completo no aria-label/title. */
-export function IconCountButton({ icon: Icon, label, count, disabled, title, onClick }: IconCountButtonProps) {
+export function IconCountButton({
+  icon: Icon,
+  label,
+  count,
+  disabled,
+  title,
+  onClick,
+}: IconCountButtonProps) {
   const fullLabel = count === undefined ? label : `${label} (${count})`;
   return (
     <Button

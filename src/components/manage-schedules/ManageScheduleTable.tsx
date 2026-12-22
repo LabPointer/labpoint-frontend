@@ -7,11 +7,18 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
 
 /** Rótulo do horário; também é o texto digitado para confirmar a exclusão. */
-export const scheduleTimeLabel = (schedule: Pick<Schedule, "startAt" | "endAt">) =>
-  `${schedule.startAt.slice(0, 5)} - ${schedule.endAt.slice(0, 5)}`;
+export const scheduleTimeLabel = (
+  schedule: Pick<Schedule, "startAt" | "endAt">,
+) => `${schedule.startAt.slice(0, 5)} - ${schedule.endAt.slice(0, 5)}`;
 
 export const scheduleColumns: DataColumn<Schedule>[] = [
-  { id: "time", label: "Horário", hideable: false, cellClassName: "font-bold", cell: scheduleTimeLabel },
+  {
+    id: "time",
+    label: "Horário",
+    hideable: false,
+    cellClassName: "font-bold",
+    cell: scheduleTimeLabel,
+  },
   {
     id: "shift",
     label: "Turno",
@@ -37,7 +44,12 @@ type ManageScheduleTableProps = {
   onDelete: (schedule: Schedule) => void;
 };
 
-export function ManageScheduleTable({ schedules, columns, onEdit, onDelete }: ManageScheduleTableProps) {
+export function ManageScheduleTable({
+  schedules,
+  columns,
+  onEdit,
+  onDelete,
+}: ManageScheduleTableProps) {
   return (
     <DataTable
       rows={schedules}
@@ -47,10 +59,18 @@ export function ManageScheduleTable({ schedules, columns, onEdit, onDelete }: Ma
       caption="Lista de horários."
       actions={(schedule) => (
         <>
-          <Button variant="outline" size="icon" aria-label="Editar horário" onClick={() => onEdit(schedule)}>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Editar horário"
+            onClick={() => onEdit(schedule)}
+          >
             <Pencil className="size-4" />
           </Button>
-          <DeleteButton label={`Excluir horário ${scheduleTimeLabel(schedule)}`} onClick={() => onDelete(schedule)} />
+          <DeleteButton
+            label={`Excluir horário ${scheduleTimeLabel(schedule)}`}
+            onClick={() => onDelete(schedule)}
+          />
         </>
       )}
     />

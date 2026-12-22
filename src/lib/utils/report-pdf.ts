@@ -58,7 +58,10 @@ const BOTTOM = PAGE_H - 18;
 /** Quantos itens (laboratórios ou recursos) empatados têm o nome listado no cartão de resumo (o resto vira "e mais N"). */
 const MAX_DISPUTED_NAMES = 3;
 
-const STATUS_LABEL: Record<ReportReserveStatus, string> = { CONFIRMED: "Confirmada", ABSENT: "Ausente" };
+const STATUS_LABEL: Record<ReportReserveStatus, string> = {
+  CONFIRMED: "Confirmada",
+  ABSENT: "Ausente",
+};
 
 // ---------------------------------------------------------------------------
 // Helpers de desenho
@@ -77,18 +80,33 @@ function font(doc: jsPDF, size: number, style: "normal" | "bold" = "normal") {
 function fit(doc: jsPDF, text: string, maxWidth: number) {
   if (doc.getTextWidth(text) <= maxWidth) return text;
   let out = text;
-  while (out.length > 1 && doc.getTextWidth(`${out}...`) > maxWidth) out = out.slice(0, -1);
+  while (out.length > 1 && doc.getTextWidth(`${out}...`) > maxWidth)
+    out = out.slice(0, -1);
   return `${out.trimEnd()}...`;
 }
 
 /** Bloco cinza no lugar de um valor (esqueleto). */
-function skeletonBar(doc: jsPDF, x: number, y: number, w: number, h: number, color: RGB = COLOR.skeleton) {
+function skeletonBar(
+  doc: jsPDF,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  color: RGB = COLOR.skeleton,
+) {
   fill(doc, color);
   doc.roundedRect(x, y, w, h, Math.min(h / 2, 1.5), Math.min(h / 2, 1.5), "F");
 }
 
 /** Cartão com borda fina; tracejada na prévia. */
-function card(doc: jsPDF, x: number, y: number, w: number, h: number, preview: boolean) {
+function card(
+  doc: jsPDF,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  preview: boolean,
+) {
   stroke(doc, preview ? COLOR.violet200 : COLOR.line);
   doc.setLineWidth(0.3);
   if (preview) doc.setLineDashPattern([1.5, 1.2], 0);
@@ -139,15 +157,31 @@ function drawHeader(doc: jsPDF, report: ReportData) {
     doc.text("PRÉVIA", right, 14, { align: "right" });
     font(doc, 7.5);
     ink(doc, COLOR.violet200);
-    doc.text("Nenhuma reserva contabilizada no período", right, 19.5, { align: "right" });
+    doc.text("Nenhuma reserva contabilizada no período", right, 19.5, {
+      align: "right",
+    });
   } else {
     font(doc, 8);
     ink(doc, COLOR.violet200);
     if (report.generatedAt)
-      doc.text(`Dados de ${formatReportDateTime(report.generatedAt)}`, right, 14, { align: "right" });
-    doc.text(pluralize(report.reserves.length, "reserva contabilizada", "reservas contabilizadas"), right, 19.5, {
-      align: "right",
-    });
+      doc.text(
+        `Dados de ${formatReportDateTime(report.generatedAt)}`,
+        right,
+        14,
+        { align: "right" },
+      );
+    doc.text(
+      pluralize(
+        report.reserves.length,
+        "reserva contabilizada",
+        "reservas contabilizadas",
+      ),
+      right,
+      19.5,
+      {
+        align: "right",
+      },
+    );
   }
 
   return height;
@@ -166,7 +200,12 @@ function drawKpis(doc: jsPDF, report: ReportData, y: number) {
   const tiedLines = [
     ...visible.map((space) => ({ text: space.name, muted: false })),
     ...(hidden > 0
-      ? [{ text: `e mais ${hidden} ${hidden === 1 ? copy.tiedOne : copy.tiedMany}`, muted: true }]
+      ? [
+          {
+            text: `e mais ${hidden} ${hidden === 1 ? copy.tiedOne : copy.tiedMany}`,
+            muted: true,
+          },
+        ]
       : []),
   ];
   const lineHeight = 5;
@@ -175,7 +214,10 @@ function drawKpis(doc: jsPDF, report: ReportData, y: number) {
   const kpis = [
     {
       label: copy.averageLabel,
-      value: summary.averageOccupancyRate === null ? null : formatPercent(summary.averageOccupancyRate),
+      value:
+        summary.averageOccupancyRate === null
+          ? null
+          : formatPercent(summary.averageOccupancyRate),
       caption: copy.averageCaption,
       color: COLOR.ink,
       size: 18,
@@ -219,12 +261,20 @@ function drawKpis(doc: jsPDF, report: ReportData, y: number) {
       kpi.lines.forEach((line, lineIndex) => {
         font(doc, line.muted ? 7.5 : 10.5, line.muted ? "normal" : "bold");
         ink(doc, line.muted ? COLOR.muted : kpi.color);
-        doc.text(fit(doc, line.text, w - 8), x + 4, y + 14 + lineIndex * lineHeight);
+        doc.text(
+          fit(doc, line.text, w - 8),
+          x + 4,
+          y + 14 + lineIndex * lineHeight,
+        );
       });
 
       font(doc, 7);
       ink(doc, COLOR.muted);
-      doc.text(fit(doc, kpi.caption, w - 8), x + 4, y + 14 + kpi.lines.length * lineHeight);
+      doc.text(
+        fit(doc, kpi.caption, w - 8),
+        x + 4,
+        y + 14 + kpi.lines.length * lineHeight,
+      );
       return;
     }
 
@@ -288,7 +338,8 @@ function drawRanking(doc: jsPDF, report: ReportData, y: number) {
       color: COLOR.violet600,
       stats: ranking.highestDemand,
       percent: (stat) => stat.occupancyRate,
-      text: (stat) => `${formatPercent(stat.occupancyRate)} de ${report.copy.rate}`,
+      text: (stat) =>
+        `${formatPercent(stat.occupancyRate)} de ${report.copy.rate}`,
       empty: report.copy.rankingEmptyHighest,
       previewWidth: 0.78,
     },
@@ -297,7 +348,8 @@ function drawRanking(doc: jsPDF, report: ReportData, y: number) {
       color: COLOR.amber500,
       stats: ranking.lowestDemand,
       percent: (stat) => stat.occupancyRate,
-      text: (stat) => `${formatPercent(stat.occupancyRate)} de ${report.copy.rate}`,
+      text: (stat) =>
+        `${formatPercent(stat.occupancyRate)} de ${report.copy.rate}`,
       empty: report.copy.rankingEmptyLowest,
       previewWidth: 0.42,
     },
@@ -315,8 +367,14 @@ function drawRanking(doc: jsPDF, report: ReportData, y: number) {
 
   // Cada espaço empatado vira uma linha com a própria barra; ranking sem ninguém vira uma linha de aviso.
   const entries = groups.flatMap<RankingEntry>((group) => {
-    const base = { tag: group.tag, color: group.color, empty: group.empty, previewWidth: group.previewWidth };
-    if (preview || group.stats.length === 0) return [{ ...base, percent: 0, text: "", groupStart: true }];
+    const base = {
+      tag: group.tag,
+      color: group.color,
+      empty: group.empty,
+      previewWidth: group.previewWidth,
+    };
+    if (preview || group.stats.length === 0)
+      return [{ ...base, percent: 0, text: "", groupStart: true }];
 
     return group.stats.map((stat, index) => ({
       ...base,
@@ -357,7 +415,11 @@ function drawRanking(doc: jsPDF, report: ReportData, y: number) {
       const tagWidth = doc.getTextWidth(tagText);
       font(doc, 9, "bold");
       ink(doc, COLOR.ink);
-      const name = fit(doc, row.name ?? "—", CONTENT_W - rightWidth - tagWidth - 10);
+      const name = fit(
+        doc,
+        row.name ?? "—",
+        CONTENT_W - rightWidth - tagWidth - 10,
+      );
       doc.text(name, MARGIN, rowY);
       const nameWidth = doc.getTextWidth(name);
 
@@ -370,7 +432,14 @@ function drawRanking(doc: jsPDF, report: ReportData, y: number) {
     doc.roundedRect(MARGIN, barY, CONTENT_W, 3, 1.5, 1.5, "F");
 
     if (preview) {
-      skeletonBar(doc, MARGIN, barY, CONTENT_W * row.previewWidth, 3, COLOR.skeletonDark);
+      skeletonBar(
+        doc,
+        MARGIN,
+        barY,
+        CONTENT_W * row.previewWidth,
+        3,
+        COLOR.skeletonDark,
+      );
     } else if (row.name && row.percent > 0) {
       fill(doc, row.color);
       const width = Math.max(3, (Math.min(row.percent, 100) / 100) * CONTENT_W);
@@ -414,7 +483,10 @@ function drawUsers(doc: jsPDF, report: ReportData, startY: number) {
       numbers: (u) => ({
         value: String(u.totalReserves),
         label: u.totalReserves === 1 ? "reserva" : "reservas",
-        detail: u.absentReserves > 0 ? pluralize(u.absentReserves, "ausência", "ausências") : "sem ausências",
+        detail:
+          u.absentReserves > 0
+            ? pluralize(u.absentReserves, "ausência", "ausências")
+            : "sem ausências",
       }),
       empty: "Nenhuma reserva no período",
     },
@@ -434,7 +506,12 @@ function drawUsers(doc: jsPDF, report: ReportData, startY: number) {
   ];
 
   /** Um usuário dentro do cartão: avatar, nome/matrícula à esquerda e os números à direita. */
-  function drawUserRow(entry: UserCardConfig, user: ReportUserStat, x: number, top: number) {
+  function drawUserRow(
+    entry: UserCardConfig,
+    user: ReportUserStat,
+    x: number,
+    top: number,
+  ) {
     const { value, label, detail } = entry.numbers(user);
     const right = x + w - 4;
     const cx = x + 10;
@@ -501,7 +578,9 @@ function drawUsers(doc: jsPDF, report: ReportData, startY: number) {
       if (multiple && !continuation) {
         font(doc, 7, "bold");
         ink(doc, entry.color);
-        doc.text(`${entry.users.length} empatados`, x + w - 4, y + 7, { align: "right" });
+        doc.text(`${entry.users.length} empatados`, x + w - 4, y + 7, {
+          align: "right",
+        });
       }
 
       if (preview) {
@@ -558,50 +637,77 @@ function drawTable(doc: jsPDF, report: ReportData, startY: number) {
     y = MARGIN;
   }
 
-  sectionTitle(doc, "Reservas do período", "Confirmadas e ausentes, sem canceladas nem bloqueios.", y);
+  sectionTitle(
+    doc,
+    "Reservas do período",
+    "Confirmadas e ausentes, sem canceladas nem bloqueios.",
+    y,
+  );
   if (!preview) {
     font(doc, 8, "bold");
     ink(doc, COLOR.ink);
-    doc.text(pluralize(report.reserves.length, "reserva", "reservas"), PAGE_W - MARGIN, y + 4, { align: "right" });
+    doc.text(
+      pluralize(report.reserves.length, "reserva", "reservas"),
+      PAGE_W - MARGIN,
+      y + 4,
+      { align: "right" },
+    );
   }
 
   const isResources = report.kind === "resources";
   const head = isResources
-    ? [report.copy.entityColumn, "Qtd.", "Sala", "Usuário", "Início", "Fim", "Status"]
+    ? [
+        report.copy.entityColumn,
+        "Qtd.",
+        "Sala",
+        "Usuário",
+        "Início",
+        "Fim",
+        "Status",
+      ]
     : [report.copy.entityColumn, "Usuário", "Início", "Fim", "Status"];
   const statusColumn = head.length - 1;
   // colunas centralizadas: datas e status (e a quantidade, no relatório de recursos)
-  const centered = (index: number) => index >= statusColumn - 2 || (isResources && index === 1);
+  const centered = (index: number) =>
+    index >= statusColumn - 2 || (isResources && index === 1);
 
   const body = preview
     ? Array.from({ length: 5 }, () => head.map(() => ""))
     : report.reserves.map((reserve) => [
         reserve.spaceName,
-        ...(isResources ? [String(reserve.quantity ?? ""), reserve.linkedSpaceName ?? "Avulsa"] : []),
+        ...(isResources
+          ? [
+              String(reserve.quantity ?? ""),
+              reserve.linkedSpaceName ?? "Avulsa",
+            ]
+          : []),
         reserve.userName,
         formatReportDate(reserve.dateFrom),
         formatReportDate(reserve.dateTo),
         STATUS_LABEL[reserve.status],
       ]);
 
-  const skeletonWidths = isResources ? [0.55, 0.5, 0.6, 0.65, 0.6, 0.6, 0.5] : [0.55, 0.65, 0.6, 0.6, 0.5];
-  const columnStyles: Record<string, { cellWidth: number; halign?: "center" }> = isResources
-    ? {
-        0: { cellWidth: 36 },
-        1: { cellWidth: 12, halign: "center" as const },
-        2: { cellWidth: 32 },
-        3: { cellWidth: 38 },
-        4: { cellWidth: 21, halign: "center" as const },
-        5: { cellWidth: 21, halign: "center" as const },
-        6: { cellWidth: 22, halign: "center" as const },
-      }
-    : {
-        0: { cellWidth: 46 },
-        1: { cellWidth: 52 },
-        2: { cellWidth: 24, halign: "center" as const },
-        3: { cellWidth: 24, halign: "center" as const },
-        4: { cellWidth: 36, halign: "center" as const },
-      };
+  const skeletonWidths = isResources
+    ? [0.55, 0.5, 0.6, 0.65, 0.6, 0.6, 0.5]
+    : [0.55, 0.65, 0.6, 0.6, 0.5];
+  const columnStyles: Record<string, { cellWidth: number; halign?: "center" }> =
+    isResources
+      ? {
+          0: { cellWidth: 36 },
+          1: { cellWidth: 12, halign: "center" as const },
+          2: { cellWidth: 32 },
+          3: { cellWidth: 38 },
+          4: { cellWidth: 21, halign: "center" as const },
+          5: { cellWidth: 21, halign: "center" as const },
+          6: { cellWidth: 22, halign: "center" as const },
+        }
+      : {
+          0: { cellWidth: 46 },
+          1: { cellWidth: 52 },
+          2: { cellWidth: 24, halign: "center" as const },
+          3: { cellWidth: 24, halign: "center" as const },
+          4: { cellWidth: 36, halign: "center" as const },
+        };
 
   autoTable(doc, {
     startY: y + 13,
@@ -618,18 +724,32 @@ function drawTable(doc: jsPDF, report: ReportData, startY: number) {
       textColor: COLOR.ink,
       overflow: "linebreak",
     },
-    headStyles: { fillColor: COLOR.violet700, textColor: COLOR.white, fontStyle: "bold" },
+    headStyles: {
+      fillColor: COLOR.violet700,
+      textColor: COLOR.white,
+      fontStyle: "bold",
+    },
     alternateRowStyles: { fillColor: COLOR.zebra },
     columnStyles,
     didParseCell: (data) => {
-      if (preview || data.section !== "body" || data.column.index !== statusColumn) return;
+      if (
+        preview ||
+        data.section !== "body" ||
+        data.column.index !== statusColumn
+      )
+        return;
       data.cell.styles.fontStyle = "bold";
-      data.cell.styles.textColor = data.cell.raw === STATUS_LABEL.ABSENT ? COLOR.rose600 : COLOR.emerald600;
+      data.cell.styles.textColor =
+        data.cell.raw === STATUS_LABEL.ABSENT
+          ? COLOR.rose600
+          : COLOR.emerald600;
     },
     didDrawCell: (data) => {
       if (!preview || data.section !== "body") return;
       const width = (data.cell.width - 5) * skeletonWidths[data.column.index];
-      const x = centered(data.column.index) ? data.cell.x + (data.cell.width - width) / 2 : data.cell.x + 2.5;
+      const x = centered(data.column.index)
+        ? data.cell.x + (data.cell.width - width) / 2
+        : data.cell.x + 2.5;
       skeletonBar(doc, x, data.cell.y + data.cell.height / 2 - 1.2, width, 2.4);
     },
   });
@@ -647,8 +767,14 @@ function drawFooters(doc: jsPDF, report: ReportData) {
 
     font(doc, 7.5);
     ink(doc, COLOR.muted);
-    doc.text(`Labpoint · ${report.copy.title} · ${formatMonthYearPeriod(report.period)}`, MARGIN, PAGE_H - 9);
-    doc.text(`Página ${page} de ${pages}`, PAGE_W - MARGIN, PAGE_H - 9, { align: "right" });
+    doc.text(
+      `Labpoint · ${report.copy.title} · ${formatMonthYearPeriod(report.period)}`,
+      MARGIN,
+      PAGE_H - 9,
+    );
+    doc.text(`Página ${page} de ${pages}`, PAGE_W - MARGIN, PAGE_H - 9, {
+      align: "right",
+    });
   }
 }
 
@@ -661,7 +787,9 @@ export function buildReportPdf(report: ReportData) {
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   doc.setProperties({
     title: `${report.copy.title} - ${formatMonthYearPeriod(report.period)}`,
-    subject: report.isPreview ? "Prévia (sem reservas no período)" : report.copy.pdfSubject,
+    subject: report.isPreview
+      ? "Prévia (sem reservas no período)"
+      : report.copy.pdfSubject,
     creator: "Labpoint",
   });
 

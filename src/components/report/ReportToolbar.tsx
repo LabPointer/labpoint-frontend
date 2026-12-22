@@ -42,13 +42,19 @@ export function ReportToolbar({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white shadow-sm dark:bg-violet-400 dark:text-violet-950">
-            <FileBarChartIcon aria-hidden="true" className="size-5" strokeWidth={2.2} />
+            <FileBarChartIcon
+              aria-hidden="true"
+              className="size-5"
+              strokeWidth={2.2}
+            />
           </div>
           <div className="min-w-0">
             <h2 className="text-xl font-bold leading-tight">{title}</h2>
             <p className="text-sm text-muted-foreground">
               {subtitle}
-              {generatedAt && <span> · dados de {formatReportDateTime(generatedAt)}</span>}
+              {generatedAt && (
+                <span> · dados de {formatReportDateTime(generatedAt)}</span>
+              )}
             </p>
           </div>
         </div>
@@ -58,7 +64,8 @@ export function ReportToolbar({
             className="min-w-0 flex-1 basis-full min-[400px]:basis-0 sm:flex-none"
             value={period}
             onChange={(range) => {
-              if (range.from && range.to) onPeriodChange({ from: range.from, to: range.to });
+              if (range.from && range.to)
+                onPeriodChange({ from: range.from, to: range.to });
             }}
             maxMonth={maxMonth}
             label={null}
@@ -75,7 +82,9 @@ export function ReportToolbar({
             aria-label="Recalcular relatório do período"
             title="Recalcular relatório do período"
           >
-            <RefreshCwIcon className={isRefreshing ? "animate-spin" : undefined} />
+            <RefreshCwIcon
+              className={isRefreshing ? "animate-spin" : undefined}
+            />
           </Button>
           <Button
             type="button"

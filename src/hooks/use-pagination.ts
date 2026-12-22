@@ -20,7 +20,15 @@ export function usePagination(filters: { limit: number } | null) {
     setState({ resetKey, page: 0 });
   }
 
-  const setPage = useCallback((next: number) => setState({ resetKey, page: Math.max(0, next) }), [resetKey]);
+  const setPage = useCallback(
+    (next: number) => setState({ resetKey, page: Math.max(0, next) }),
+    [resetKey],
+  );
 
-  return { page, limit, setPage, request: { limit: limit + 1, offset: page * limit } };
+  return {
+    page,
+    limit,
+    setPage,
+    request: { limit: limit + 1, offset: page * limit },
+  };
 }

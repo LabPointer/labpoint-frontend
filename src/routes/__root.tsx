@@ -1,32 +1,37 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Scripts,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { Toaster } from "sonner";
-import { getSessionServerFn } from "#/lib/server/sign-in";
-import { getThemeServerFn } from "#/lib/server/theme";
+import { useEffect } from "react";
+import { Toaster } from "#/components/ui/sonner";
+import { getClientSession } from "#/lib/client/session";
+import {
+  getAppTheme,
+  persistAppThemeCookie,
+  useAppTheme,
+} from "#/lib/client/theme";
+import { getServerRootContext } from "#/lib/server/root-context";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
 
-// `theme` e `sessionInfo` são adicionados ao contexto pelo `beforeLoad` abaixo (com tipos inferidos);
-// o contexto inicial do router só precisa do queryClient.
+// `sessionInfo` e `theme` são adicionados pelo `beforeLoad`; o contexto inicial só precisa do queryClient.
 interface MyRouterContext {
   queryClient: QueryClient;
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   beforeLoad: async () => {
-    const theme = await getThemeServerFn();
-
-    const sessionInfo = await getSessionServerFn();
-    if (sessionInfo) {
-      sessionInfo.username = sessionInfo.username.replaceAll("+", " ");
+    if (import.meta.env.SSR) {
+      return getServerRootContext();
     }
 
-
     return {
-      theme,
-      sessionInfo
+      sessionInfo: getClientSession(),
+      theme: getAppTheme(),
     };
   },
   head: () => ({
@@ -58,10 +63,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { theme } = Route.useRouteContext();
+  const { theme: serverTheme } = Route.useRouteContext();
+  const theme = useAppTheme(serverTheme);
+
+  useEffect(() => {
+    persistAppThemeCookie(getAppTheme());
+  }, []);
 
   return (
-    <html lang="pt-BR" className={theme === "light" ? "" : "dark"} suppressHydrationWarning>
+    <html lang="pt-BR" className={theme === "dark" ? "dark" : undefined}>
       <head>
         <HeadContent />
       </head>

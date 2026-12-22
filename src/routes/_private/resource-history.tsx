@@ -17,7 +17,10 @@ import {
   type ResourceReserveEditFormData,
   ResourceReserveEditModal,
 } from "@/components/resource-history/ResourceReserveEditModal";
-import { ResourceSearchBar, type ResourceSearchFilters } from "@/components/resources/ResourceSearchBar";
+import {
+  ResourceSearchBar,
+  type ResourceSearchFilters,
+} from "@/components/resources/ResourceSearchBar";
 import { PaginationControls } from "@/components/shared/PaginationControls";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { ResultsHeader } from "@/components/shared/ResultsHeader";
@@ -57,10 +60,16 @@ function RouteComponent() {
 
     const startAt = toApiDate(data.range.from);
     const endAt = toApiDate(data.range.to ?? data.range.from);
-    const scheduleIds = data.schedules.map((schedule) => schedule.id).sort((a, b) => a - b);
-    const currentScheduleIds = reserve.schedules.map((schedule) => Number(schedule.id)).sort((a, b) => a - b);
-    const datesChanged = startAt !== reserve.dateFrom || endAt !== reserve.dateTo;
-    const schedulesChanged = scheduleIds.join(",") !== currentScheduleIds.join(",");
+    const scheduleIds = data.schedules
+      .map((schedule) => schedule.id)
+      .sort((a, b) => a - b);
+    const currentScheduleIds = reserve.schedules
+      .map((schedule) => Number(schedule.id))
+      .sort((a, b) => a - b);
+    const datesChanged =
+      startAt !== reserve.dateFrom || endAt !== reserve.dateTo;
+    const schedulesChanged =
+      scheduleIds.join(",") !== currentScheduleIds.join(",");
     const quantityChanged = data.quantity !== Number(reserve.quantity);
 
     if (!datesChanged && !schedulesChanged && !quantityChanged) {
@@ -86,7 +95,8 @@ function RouteComponent() {
     const reserve = cancelDialog.target;
     if (!reserve) return;
 
-    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id)))) cancelDialog.close();
+    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id))))
+      cancelDialog.close();
   }
 
   return (

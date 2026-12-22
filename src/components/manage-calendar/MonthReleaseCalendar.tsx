@@ -36,7 +36,10 @@ export function MonthReleaseCalendar({
 }: MonthReleaseCalendarProps) {
   const [selected, setSelected] = useState<Date[]>([]);
 
-  const byDate = useMemo(() => new Map(days.map((day) => [day.date, day])), [days]);
+  const byDate = useMemo(
+    () => new Map(days.map((day) => [day.date, day])),
+    [days],
+  );
   const dayOf = (date: Date) => byDate.get(toApiDate(date));
   const monthDays = daysOfMonth(days, month).filter((day) => !isPast(day));
 
@@ -61,7 +64,9 @@ export function MonthReleaseCalendar({
 
   const blockedWhere = (match: (day: CalendarDay) => boolean) =>
     monthDays.filter((day) => day.blocked && match(day)).map((day) => day.date);
-  const saturdays = blockedWhere((day) => parseApiDate(day.date).getDay() === 6);
+  const saturdays = blockedWhere(
+    (day) => parseApiDate(day.date).getDay() === 6,
+  );
   const sundays = blockedWhere((day) => parseApiDate(day.date).getDay() === 0);
   const holidays = blockedWhere((day) => day.holidays.length > 0);
 
@@ -87,8 +92,10 @@ export function MonthReleaseCalendar({
           released: (date) => dayOf(date)?.released ?? false,
         }}
         modifiersClassNames={{
-          blockedDay: "[&>button]:bg-muted-foreground/15 [&>button]:line-through",
-          holiday: "[&>button]:text-amber-600 dark:[&>button]:text-amber-400 [&>button]:font-semibold",
+          blockedDay:
+            "[&>button]:bg-muted-foreground/15 [&>button]:line-through",
+          holiday:
+            "[&>button]:text-amber-600 dark:[&>button]:text-amber-400 [&>button]:font-semibold",
           released:
             "[&>button]:bg-emerald-500/20 [&>button]:text-emerald-700 dark:[&>button]:text-emerald-300 [&>button]:font-semibold",
         }}
@@ -138,8 +145,8 @@ export function MonthReleaseCalendar({
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Os atalhos liberam os dias bloqueados que ainda vão acontecer neste mês. Clique em um dia liberado para
-          bloqueá-lo de novo.
+          Os atalhos liberam os dias bloqueados que ainda vão acontecer neste
+          mês. Clique em um dia liberado para bloqueá-lo de novo.
         </p>
       </div>
     </div>

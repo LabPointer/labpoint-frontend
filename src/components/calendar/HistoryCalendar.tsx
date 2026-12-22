@@ -4,7 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AgendaEventRow } from "#/components/calendar/AgendaEventRow";
 import { MonthEventChip } from "#/components/calendar/MonthEventChip";
 import { StatusFilterButton } from "#/components/calendar/StatusFilterButton";
-import { EventCalendar, type EventCalendarApi } from "#/components/reui/event-calendar/event-calendar.tsx";
+import {
+  EventCalendar,
+  type EventCalendarApi,
+} from "#/components/reui/event-calendar/event-calendar.tsx";
 import { EventCalendarContent } from "#/components/reui/event-calendar/event-calendar-content.tsx";
 import type { EventCalendarI18nOverrides } from "#/components/reui/event-calendar/event-calendar-i18n.tsx";
 import {
@@ -26,8 +29,14 @@ import { Skeleton } from "#/components/ui/skeleton.tsx";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { useMonthReserves } from "#/lib/queries/reserves";
 import { useMonthResourceReserves } from "#/lib/queries/resource-reserves";
-import type { ReservationEventData, ReservationStatus } from "#/lib/types/reservation-types";
-import { RESERVE_STATUS_LIST, reservesToCalendarEvents } from "#/lib/utils/reservation-utils";
+import type {
+  ReservationEventData,
+  ReservationStatus,
+} from "#/lib/types/reservation-types";
+import {
+  RESERVE_STATUS_LIST,
+  reservesToCalendarEvents,
+} from "#/lib/utils/reservation-utils";
 
 // ---------------------------------------------------------------------------
 // i18n PT-BR
@@ -55,7 +64,8 @@ const PT_BR_I18N: EventCalendarI18nOverrides = {
     events: (count) => (count === 1 ? "1 reserva" : `${count} reservas`),
     addEvent: "Nova reserva",
     moreCompact: (count) => `+${count}`,
-    toggleDayEvents: (count, expanded) => (expanded ? `Recolher ${count} reservas` : `Expandir ${count} reservas`),
+    toggleDayEvents: (count, expanded) =>
+      expanded ? `Recolher ${count} reservas` : `Expandir ${count} reservas`,
     eventDetails: (title) => `Detalhes: ${title}`,
   },
   viewNames: {
@@ -103,16 +113,26 @@ export function HistoryCalendar() {
   const apiRef = useRef<EventCalendarApi<ReservationEventData> | null>(null);
 
   // Mês atualmente visível — define a query e o agendaDayCount
-  const [activeMonth, setActiveMonth] = useState<Date>(() => startOfMonth(new Date()));
-  const monthQuery = { year: activeMonth.getFullYear(), month: activeMonth.getMonth() };
+  const [activeMonth, setActiveMonth] = useState<Date>(() =>
+    startOfMonth(new Date()),
+  );
+  const monthQuery = {
+    year: activeMonth.getFullYear(),
+    month: activeMonth.getMonth(),
+  };
   const reserves = useMonthReserves(monthQuery);
   // reservas de recurso SEM sala (as vinculadas já vêm dentro da reserva de sala, no mesmo card)
   const resourceReserves = useMonthResourceReserves(monthQuery);
   // Filtro de status aplicado no cliente: os dados do mês continuam em cache ao alternar os status
-  const [visibleStatuses, setVisibleStatuses] = useState<ReservationStatus[]>(() => [...RESERVE_STATUS_LIST]);
+  const [visibleStatuses, setVisibleStatuses] = useState<ReservationStatus[]>(
+    () => [...RESERVE_STATUS_LIST],
+  );
   const events = useMemo<CalendarEvent<ReservationEventData>[]>(
     () =>
-      reservesToCalendarEvents(reserves.data ?? [], resourceReserves.data ?? []).filter(
+      reservesToCalendarEvents(
+        reserves.data ?? [],
+        resourceReserves.data ?? [],
+      ).filter(
         (event) => event.data && visibleStatuses.includes(event.data.status),
       ),
     [reserves.data, resourceReserves.data, visibleStatuses],
@@ -136,7 +156,9 @@ export function HistoryCalendar() {
   const handleViewChange = useCallback(
     (view: CalendarView) => {
       if (view === "agenda") {
-        requestAnimationFrame(() => apiRef.current?.goTo(startOfMonth(activeMonth)));
+        requestAnimationFrame(() =>
+          apiRef.current?.goTo(startOfMonth(activeMonth)),
+        );
       }
     },
     [activeMonth],
@@ -152,7 +174,8 @@ export function HistoryCalendar() {
   const calendarReady = !reserves.isPending;
   const openedAgenda = useRef(false);
   useEffect(() => {
-    if (!isNarrow || !calendarReady || openedAgenda.current || !apiRef.current) return;
+    if (!isNarrow || !calendarReady || openedAgenda.current || !apiRef.current)
+      return;
     openedAgenda.current = true;
     apiRef.current.setView("agenda");
   }, [isNarrow, calendarReady]);
@@ -161,7 +184,11 @@ export function HistoryCalendar() {
   // renderEvent — chip para a view de Mês (renderizado dentro do wrapper do chip)
   // ---------------------------------------------------------------------------
   const renderMonthEvent = useCallback(
-    ({ occurrence }: { occurrence: { event: CalendarEvent<ReservationEventData> } }) => {
+    ({
+      occurrence,
+    }: {
+      occurrence: { event: CalendarEvent<ReservationEventData> };
+    }) => {
       const data = occurrence.event.data;
       if (!data) return undefined;
       return <MonthEventChip data={data} />;
@@ -173,7 +200,11 @@ export function HistoryCalendar() {
   // renderAgendaEvent — linha para a view de Agenda
   // ---------------------------------------------------------------------------
   const renderAgendaEvent = useCallback(
-    ({ occurrence }: { occurrence: { event: CalendarEvent<ReservationEventData> } }) => {
+    ({
+      occurrence,
+    }: {
+      occurrence: { event: CalendarEvent<ReservationEventData> };
+    }) => {
       const data = occurrence.event.data;
       if (!data) return undefined;
       return <AgendaEventRow data={data} />;
@@ -230,17 +261,23 @@ export function HistoryCalendar() {
                 linha; Hoje e a troca de visão na segunda. */}
             <div className="flex flex-wrap items-center gap-2 pe-2">
               <EventCalendarNav className="w-full min-w-0 sm:w-auto sm:flex-1">
-                <EventCalendarNavToday className="order-2 sm:order-none" />
-                <EventCalendarViewSwitcher className="order-2 sm:order-none" />
-                <div className="order-1 flex items-center sm:order-none">
+                <EventCalendarNavToday className="order-2 sm:order-0" />
+                <EventCalendarViewSwitcher className="order-2 sm:order-0" />
+                <div className="order-1 flex items-center sm:order-0">
                   <EventCalendarNavPrev />
                   <EventCalendarNavNext />
                 </div>
-                <EventCalendarTitle className="order-1 ms-1 sm:order-none sm:ms-3" />
-                <span aria-hidden="true" className="order-1 h-0 basis-full sm:hidden" />
+                <EventCalendarTitle className="order-1 ms-1 sm:order-0 sm:ms-3" />
+                <span
+                  aria-hidden="true"
+                  className="order-1 h-0 basis-full sm:hidden"
+                />
               </EventCalendarNav>
               <EventCalendarToolbar>
-                <StatusFilterButton value={visibleStatuses} onChange={setVisibleStatuses} />
+                <StatusFilterButton
+                  value={visibleStatuses}
+                  onChange={setVisibleStatuses}
+                />
               </EventCalendarToolbar>
             </div>
             <EventCalendarContent />

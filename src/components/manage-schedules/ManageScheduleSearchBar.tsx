@@ -2,7 +2,10 @@ import { PlusIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
-import { type FilterOption, FilterSelect } from "@/components/shared/FilterSelect";
+import {
+  type FilterOption,
+  FilterSelect,
+} from "@/components/shared/FilterSelect";
 import { PageLimitSelect } from "@/components/shared/PageLimitSelect";
 import { SearchFilters, SearchPanel } from "@/components/shared/SearchPanel";
 import { Button } from "@/components/ui/button";
@@ -38,7 +41,10 @@ type ManageScheduleSearchBarProps = {
   onAddNewSchedule: () => void;
 };
 
-export function ManageScheduleSearchBar({ onSearch, onAddNewSchedule }: ManageScheduleSearchBarProps) {
+export function ManageScheduleSearchBar({
+  onSearch,
+  onAddNewSchedule,
+}: ManageScheduleSearchBarProps) {
   const [shift, setShift] = useState<number | undefined>(undefined);
   const [enabled, setEnabled] = useState<boolean | undefined>(undefined);
   const [startAt, setStartAt] = useState("");
@@ -46,7 +52,13 @@ export function ManageScheduleSearchBar({ onSearch, onAddNewSchedule }: ManageSc
   const [limit, setLimit] = useState(DEFAULT_PAGE_LIMIT);
 
   const filters = useMemo<ScheduleFilters>(
-    () => ({ shift, enabled, startAt: startAt || undefined, endAt: endAt || undefined, limit }),
+    () => ({
+      shift,
+      enabled,
+      startAt: startAt || undefined,
+      endAt: endAt || undefined,
+      limit,
+    }),
     [shift, enabled, startAt, endAt, limit],
   );
   const debouncedFilters = useDebouncedValue(filters, 500);
@@ -60,8 +72,20 @@ export function ManageScheduleSearchBar({ onSearch, onAddNewSchedule }: ManageSc
 
   return (
     <SearchPanel>
-      <SearchFilters activeCount={[shift !== undefined, enabled !== undefined, startAt, endAt].filter(Boolean).length}>
-        <FilterSelect id="schedule-shift" label="Turno" options={shiftOptions} value={shift} onValueChange={setShift} />
+      <SearchFilters
+        activeCount={
+          [shift !== undefined, enabled !== undefined, startAt, endAt].filter(
+            Boolean,
+          ).length
+        }
+      >
+        <FilterSelect
+          id="schedule-shift"
+          label="Turno"
+          options={shiftOptions}
+          value={shift}
+          onValueChange={setShift}
+        />
         <FilterSelect
           id="schedule-status"
           label="Status"
@@ -69,7 +93,11 @@ export function ManageScheduleSearchBar({ onSearch, onAddNewSchedule }: ManageSc
           value={enabled}
           onValueChange={setEnabled}
         />
-        <PageLimitSelect id="schedule-limit" value={limit} onValueChange={setLimit} />
+        <PageLimitSelect
+          id="schedule-limit"
+          value={limit}
+          onValueChange={setLimit}
+        />
         <Field data-invalid={invalidRange}>
           <FieldLabel htmlFor="schedule-start-at" className="font-bold">
             Hora de início (a partir de)
@@ -96,9 +124,15 @@ export function ManageScheduleSearchBar({ onSearch, onAddNewSchedule }: ManageSc
         </Field>
       </SearchFilters>
       {invalidRange && (
-        <p className="text-sm text-destructive">A hora de início precisa ser igual ou anterior à hora de fim.</p>
+        <p className="text-sm text-destructive">
+          A hora de início precisa ser igual ou anterior à hora de fim.
+        </p>
       )}
-      <Button className="w-full shrink-0 lg:w-auto" type="button" onClick={onAddNewSchedule}>
+      <Button
+        className="w-full shrink-0 lg:w-auto"
+        type="button"
+        onClick={onAddNewSchedule}
+      >
         <PlusIcon />
         Adicionar horário
       </Button>

@@ -2,7 +2,11 @@ import { ArrowDown, ArrowUp, Columns3, RotateCcw } from "lucide-react";
 import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import type { DataColumn } from "./columns";
 import type { ColumnPreferencesState } from "./use-column-preferences";
 
@@ -12,11 +16,16 @@ type ColumnChooserProps<T, C> = {
 };
 
 /** Botão "Colunas": mostra/oculta e reordena as colunas da tabela. A escolha fica salva no navegador. */
-export function ColumnChooser<T, C>({ columns, state }: ColumnChooserProps<T, C>) {
+export function ColumnChooser<T, C>({
+  columns,
+  state,
+}: ColumnChooserProps<T, C>) {
   const { preferences, toggle, move, reset, isDefault } = state;
   const byId = new Map(columns.map((column) => [column.id, column]));
   const visible = new Set(preferences.visible);
-  const ordered = preferences.order.map((id) => byId.get(id)).filter((c): c is DataColumn<T, C> => c !== undefined);
+  const ordered = preferences.order
+    .map((id) => byId.get(id))
+    .filter((c): c is DataColumn<T, C> => c !== undefined);
   const hiddenCount = columns.length - preferences.visible.length;
 
   return (
@@ -28,7 +37,9 @@ export function ColumnChooser<T, C>({ columns, state }: ColumnChooserProps<T, C>
             variant="outline"
             size="sm"
             aria-label={
-              hiddenCount > 0 ? `Colunas da tabela (${preferences.visible.length} visíveis)` : "Colunas da tabela"
+              hiddenCount > 0
+                ? `Colunas da tabela (${preferences.visible.length} visíveis)`
+                : "Colunas da tabela"
             }
             title="Colunas da tabela"
           />
@@ -37,7 +48,11 @@ export function ColumnChooser<T, C>({ columns, state }: ColumnChooserProps<T, C>
         <Columns3 className="size-4" />
         {/* No celular fica só o ícone e a contagem, para a barra caber sem rolar para os lados. */}
         <span className="hidden sm:inline">Colunas</span>
-        {hiddenCount > 0 && <span className="text-xs text-muted-foreground">({preferences.visible.length})</span>}
+        {hiddenCount > 0 && (
+          <span className="text-xs text-muted-foreground">
+            ({preferences.visible.length})
+          </span>
+        )}
       </PopoverTrigger>
       {/* Fundo translúcido com desfoque, como os dialogs de formulário. */}
       <PopoverContent
@@ -46,7 +61,9 @@ export function ColumnChooser<T, C>({ columns, state }: ColumnChooserProps<T, C>
       >
         <div className="flex flex-col gap-0.5">
           <p className="font-medium">Colunas da tabela</p>
-          <p className="text-xs text-muted-foreground">Marque para exibir e use as setas para mudar a ordem.</p>
+          <p className="text-xs text-muted-foreground">
+            Marque para exibir e use as setas para mudar a ordem.
+          </p>
         </div>
 
         <ul className="flex max-h-[50dvh] flex-col gap-1 overflow-y-auto">
@@ -63,7 +80,14 @@ export function ColumnChooser<T, C>({ columns, state }: ColumnChooserProps<T, C>
           ))}
         </ul>
 
-        <Button type="button" variant="ghost" size="sm" disabled={isDefault} onClick={reset} className="self-start">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          disabled={isDefault}
+          onClick={reset}
+          className="self-start"
+        >
           <RotateCcw className="size-4" />
           Restaurar padrão
         </Button>
@@ -92,10 +116,17 @@ function ColumnItem<T, C>({
 
   return (
     <li className="flex items-center gap-2 rounded-md px-1 py-0.5 hover:bg-muted/60">
-      <Checkbox id={id} checked={checked} disabled={locked} onCheckedChange={(value) => onToggle(value === true)} />
+      <Checkbox
+        id={id}
+        checked={checked}
+        disabled={locked}
+        onCheckedChange={(value) => onToggle(value === true)}
+      />
       <label htmlFor={id} className="min-w-0 flex-1 truncate py-1.5 text-sm">
         {column.label}
-        {locked && <span className="text-xs text-muted-foreground"> (fixa)</span>}
+        {locked && (
+          <span className="text-xs text-muted-foreground"> (fixa)</span>
+        )}
       </label>
       <Button
         type="button"

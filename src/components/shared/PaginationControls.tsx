@@ -11,11 +11,19 @@ type PaginationControlsProps = {
 };
 
 /** Anterior / próxima. Some quando só existe uma página. */
-export function PaginationControls({ page, hasNext, onPageChange, isFetching = false }: PaginationControlsProps) {
+export function PaginationControls({
+  page,
+  hasNext,
+  onPageChange,
+  isFetching = false,
+}: PaginationControlsProps) {
   if (page === 0 && !hasNext) return null;
 
   return (
-    <nav aria-label="Paginação" className="mt-6 flex items-center justify-center gap-4">
+    <nav
+      aria-label="Paginação"
+      className="mt-6 flex items-center justify-center gap-4"
+    >
       <Button
         type="button"
         variant="outline"
@@ -28,7 +36,12 @@ export function PaginationControls({ page, hasNext, onPageChange, isFetching = f
       <span className="text-sm font-bold" aria-current="page">
         Página {page + 1}
       </span>
-      <Button type="button" variant="outline" disabled={!hasNext || isFetching} onClick={() => onPageChange(page + 1)}>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={!hasNext || isFetching}
+        onClick={() => onPageChange(page + 1)}
+      >
         Próxima
         <ChevronRightIcon data-icon="inline-end" />
       </Button>

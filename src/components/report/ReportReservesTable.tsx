@@ -2,13 +2,30 @@ import { TableIcon } from "lucide-react";
 import { useMemo } from "react";
 import { usePagination } from "#/hooks/use-pagination";
 import { paginateLocal } from "#/lib/utils/pagination";
-import { formatReportDate, pluralize, type ReportData, type ReportReserveStatus } from "#/lib/utils/report";
+import {
+  formatReportDate,
+  pluralize,
+  type ReportData,
+  type ReportReserveStatus,
+} from "#/lib/utils/report";
 import { PaginationControls } from "@/components/shared/PaginationControls";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { type ReportMode, ReportSkeleton, reportCardClass, SectionIcon } from "./report-ui";
+import {
+  type ReportMode,
+  ReportSkeleton,
+  reportCardClass,
+  SectionIcon,
+} from "./report-ui";
 
 const PAGE_SIZE = 10;
 const PREVIEW_ROWS = 5;
@@ -16,21 +33,42 @@ const PREVIEW_ROWS = 5;
 /** Larguras diferentes por linha/coluna para o esqueleto parecer uma tabela de verdade. */
 const previewWidths = ["w-24", "w-32", "w-20", "w-20", "w-16"];
 /** Relatório de recursos: + Quantidade e Sala. */
-const resourcePreviewWidths = ["w-24", "w-10", "w-24", "w-32", "w-20", "w-20", "w-16"];
+const resourcePreviewWidths = [
+  "w-24",
+  "w-10",
+  "w-24",
+  "w-32",
+  "w-20",
+  "w-20",
+  "w-16",
+];
 
-const statusLabels: Record<ReportReserveStatus, string> = { CONFIRMED: "Confirmada", ABSENT: "Ausente" };
+const statusLabels: Record<ReportReserveStatus, string> = {
+  CONFIRMED: "Confirmada",
+  ABSENT: "Ausente",
+};
 const statusClasses: Record<ReportReserveStatus, string> = {
-  CONFIRMED: "border-emerald-500/30 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400",
+  CONFIRMED:
+    "border-emerald-500/30 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400",
   ABSENT: "border-rose-500/30 bg-rose-500/20 text-rose-600 dark:text-rose-400",
 };
 
 type ReportReservesTableProps = { report: ReportData; mode: ReportMode };
 
-export function ReportReservesTable({ report, mode }: ReportReservesTableProps) {
+export function ReportReservesTable({
+  report,
+  mode,
+}: ReportReservesTableProps) {
   // A paginação só existe na tela (o PDF leva todas as linhas). Volta à página 1 a cada período novo.
   const { from, to } = report.period;
   const filters = useMemo(
-    () => ({ limit: PAGE_SIZE, fromMonth: from.month, fromYear: from.year, toMonth: to.month, toYear: to.year }),
+    () => ({
+      limit: PAGE_SIZE,
+      fromMonth: from.month,
+      fromYear: from.year,
+      toMonth: to.month,
+      toYear: to.year,
+    }),
     [from.month, from.year, to.month, to.year],
   );
   const pagination = usePagination(filters);
@@ -40,7 +78,8 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
   const widths = isResources ? resourcePreviewWidths : previewWidths;
   const lastColumn = widths.length - 1;
   // colunas centralizadas: datas e status (e a quantidade, no relatório de recursos)
-  const centered = (column: number) => column >= lastColumn - 2 || (isResources && column === 1);
+  const centered = (column: number) =>
+    column >= lastColumn - 2 || (isResources && column === 1);
 
   return (
     <Card className={cn(reportCardClass(mode), "@container/report gap-4 px-0")}>
@@ -50,17 +89,26 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
             <TableIcon className="size-5" />
           </SectionIcon>
           <div>
-            <h2 className="text-lg font-bold leading-tight">Reservas do período</h2>
-            <p className="text-sm text-muted-foreground">Confirmadas e ausentes, sem canceladas nem bloqueios.</p>
+            <h2 className="text-lg font-bold leading-tight">
+              Reservas do período
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Confirmadas e ausentes, sem canceladas nem bloqueios.
+            </p>
           </div>
         </div>
         {hasData && (
-          <span className="text-sm font-bold">{pluralize(report.reserves.length, "reserva", "reservas")}</span>
+          <span className="text-sm font-bold">
+            {pluralize(report.reserves.length, "reserva", "reservas")}
+          </span>
         )}
       </div>
 
       {/* Espaço estreito (celular, tablet com a barra lateral aberta): uma reserva por cartão, sem rolar para os lados. */}
-      <ul aria-label="Reservas do período" className="flex flex-col gap-3 px-4 @2xl/report:hidden">
+      <ul
+        aria-label="Reservas do período"
+        className="flex flex-col gap-3 px-4 @2xl/report:hidden"
+      >
         {hasData
           ? items.map((reserve) => (
               <li
@@ -68,7 +116,9 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
                 className="flex flex-col gap-2 rounded-md border p-3 text-sm dark:border-violet-500/10"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="min-w-0 font-bold wrap-break-word">{reserve.spaceName}</span>
+                  <span className="min-w-0 font-bold wrap-break-word">
+                    {reserve.spaceName}
+                  </span>
                   <Badge
                     variant="outline"
                     className={cn(
@@ -87,13 +137,18 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
                   )}
                   <CardDetail label="Usuário">{reserve.userName}</CardDetail>
                   <CardDetail label="Período">
-                    {formatReportDate(reserve.dateFrom)} a {formatReportDate(reserve.dateTo)}
+                    {formatReportDate(reserve.dateFrom)} a{" "}
+                    {formatReportDate(reserve.dateTo)}
                   </CardDetail>
                 </dl>
               </li>
             ))
           : Array.from({ length: 3 }, (_, row) => (
-              <li key={row} aria-hidden="true" className="flex flex-col gap-2 rounded-md border p-3">
+              <li
+                key={row}
+                aria-hidden="true"
+                className="flex flex-col gap-2 rounded-md border p-3"
+              >
                 <ReportSkeleton mode={mode} className="h-4 w-32" />
                 <ReportSkeleton mode={mode} className="h-3 w-40" />
                 <ReportSkeleton mode={mode} className="h-3 w-24" />
@@ -106,7 +161,9 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
           <TableHeader>
             <TableRow>
               <TableHead className="pl-4">{report.copy.entityColumn}</TableHead>
-              {isResources && <TableHead className="text-center">Qtd.</TableHead>}
+              {isResources && (
+                <TableHead className="text-center">Qtd.</TableHead>
+              )}
               {isResources && <TableHead>Sala</TableHead>}
               <TableHead>Usuário</TableHead>
               <TableHead className="text-center">Início</TableHead>
@@ -118,20 +175,39 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
             {hasData
               ? items.map((reserve) => (
                   <TableRow key={reserve.id}>
-                    <TableCell className="pl-4 font-medium">{reserve.spaceName}</TableCell>
-                    {isResources && <TableCell className="text-center tabular-nums">{reserve.quantity}</TableCell>}
+                    <TableCell className="pl-4 font-medium">
+                      {reserve.spaceName}
+                    </TableCell>
                     {isResources && (
-                      <TableCell className={reserve.linkedSpaceName ? undefined : "text-muted-foreground"}>
+                      <TableCell className="text-center tabular-nums">
+                        {reserve.quantity}
+                      </TableCell>
+                    )}
+                    {isResources && (
+                      <TableCell
+                        className={
+                          reserve.linkedSpaceName
+                            ? undefined
+                            : "text-muted-foreground"
+                        }
+                      >
                         {reserve.linkedSpaceName ?? "Avulsa"}
                       </TableCell>
                     )}
                     <TableCell>{reserve.userName}</TableCell>
-                    <TableCell className="text-center">{formatReportDate(reserve.dateFrom)}</TableCell>
-                    <TableCell className="text-center">{formatReportDate(reserve.dateTo)}</TableCell>
+                    <TableCell className="text-center">
+                      {formatReportDate(reserve.dateFrom)}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      {formatReportDate(reserve.dateTo)}
+                    </TableCell>
                     <TableCell className="pr-4 text-center">
                       <Badge
                         variant="outline"
-                        className={cn("rounded-full px-3 py-0.5 text-xs font-medium", statusClasses[reserve.status])}
+                        className={cn(
+                          "rounded-full px-3 py-0.5 text-xs font-medium",
+                          statusClasses[reserve.status],
+                        )}
                       >
                         {statusLabels[reserve.status]}
                       </Badge>
@@ -168,14 +244,24 @@ export function ReportReservesTable({ report, mode }: ReportReservesTableProps) 
 
       {hasData && (
         <div className="px-4">
-          <PaginationControls page={pagination.page} hasNext={hasNext} onPageChange={pagination.setPage} />
+          <PaginationControls
+            page={pagination.page}
+            hasNext={hasNext}
+            onPageChange={pagination.setPage}
+          />
         </div>
       )}
     </Card>
   );
 }
 
-function CardDetail({ label, children }: { label: string; children: React.ReactNode }) {
+function CardDetail({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex min-w-0 justify-between gap-3">
       <dt className="shrink-0 text-muted-foreground">{label}</dt>

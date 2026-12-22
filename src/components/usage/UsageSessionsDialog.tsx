@@ -76,13 +76,19 @@ export function UsageSessionsDialog({
         </DialogHeader>
 
         {usage.isPending ? (
-          <p className="animate-pulse py-6 text-center font-bold text-muted-foreground">Carregando relatório...</p>
+          <p className="animate-pulse py-6 text-center font-bold text-muted-foreground">
+            Carregando relatório...
+          </p>
         ) : usage.isError ? (
           <p className="py-6 text-center font-bold text-destructive">
-            {usage.error instanceof Error ? usage.error.message : "Erro ao carregar o relatório."}
+            {usage.error instanceof Error
+              ? usage.error.message
+              : "Erro ao carregar o relatório."}
           </p>
         ) : sessions.length === 0 ? (
-          <p className="py-6 text-center text-muted-foreground">Ainda não há uso registrado para esta reserva.</p>
+          <p className="py-6 text-center text-muted-foreground">
+            Ainda não há uso registrado para esta reserva.
+          </p>
         ) : (
           <div className="flex flex-col gap-4">
             {sessions.map((session, index) => (
@@ -93,17 +99,35 @@ export function UsageSessionsDialog({
                   <UsageReportForm
                     session={session}
                     mode={editing.mode}
-                    submitLabel={editing.mode === "admin-check-out" ? "Encerrar check-out" : "Salvar relatório"}
+                    submitLabel={
+                      editing.mode === "admin-check-out"
+                        ? "Encerrar check-out"
+                        : "Salvar relatório"
+                    }
                     onCancel={() => setEditing(null)}
                     onSubmit={async (body) => {
-                      const mutation = editing.mode === "admin-check-out" ? checkOut : saveEntries;
-                      if (await succeeded(mutation.mutateAsync({ usageId: Number(session.id), body }))) {
+                      const mutation =
+                        editing.mode === "admin-check-out"
+                          ? checkOut
+                          : saveEntries;
+                      if (
+                        await succeeded(
+                          mutation.mutateAsync({
+                            usageId: Number(session.id),
+                            body,
+                          }),
+                        )
+                      ) {
                         setEditing(null);
                       }
                     }}
                   />
                 ) : (
-                  <SessionBody session={session} editable={editable} onEdit={setEditing} />
+                  <SessionBody
+                    session={session}
+                    editable={editable}
+                    onEdit={setEditing}
+                  />
                 )}
               </div>
             ))}
@@ -127,7 +151,9 @@ export function UsageSessionsDialog({
               Exportar PDF
             </Button>
           )}
-          <DialogClose render={<Button type="button" variant="outline" />}>Fechar</DialogClose>
+          <DialogClose render={<Button type="button" variant="outline" />}>
+            Fechar
+          </DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -155,7 +181,9 @@ function SessionBody({
     );
   }
 
-  const open = status === USAGE_STATUS.CHECKED_IN || status === USAGE_STATUS.CHECKOUT_PENDING;
+  const open =
+    status === USAGE_STATUS.CHECKED_IN ||
+    status === USAGE_STATUS.CHECKOUT_PENDING;
 
   return (
     <>
@@ -166,13 +194,21 @@ function SessionBody({
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => onEdit({ id: Number(session.id), mode: "admin-edit" })}
+            onClick={() =>
+              onEdit({ id: Number(session.id), mode: "admin-edit" })
+            }
           >
             <Pencil className="size-4" />
             Editar relatório
           </Button>
           {open && (
-            <Button type="button" size="sm" onClick={() => onEdit({ id: Number(session.id), mode: "admin-check-out" })}>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() =>
+                onEdit({ id: Number(session.id), mode: "admin-check-out" })
+              }
+            >
               <ClipboardCheck className="size-4" />
               Fechar check-out
             </Button>

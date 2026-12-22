@@ -28,27 +28,55 @@ const formSchema = z
   })
   .superRefine((value, ctx) => {
     if (value.password !== value.passwordConfirm) {
-      ctx.addIssue({ code: "custom", path: ["password"], message: "As senhas não coincidem." });
-      ctx.addIssue({ code: "custom", path: ["passwordConfirm"], message: "As senhas não coincidem." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["password"],
+        message: "As senhas não coincidem.",
+      });
+      ctx.addIssue({
+        code: "custom",
+        path: ["passwordConfirm"],
+        message: "As senhas não coincidem.",
+      });
     }
   });
 
 interface SignUpFormProps {
   isLoading: boolean;
   isRedirecting: boolean;
-  onFormSubmit: (name: string, registration: string, email: string, password: string) => Promise<void>;
+  onFormSubmit: (
+    name: string,
+    registration: string,
+    email: string,
+    password: string,
+  ) => Promise<void>;
 }
 
-export function SignUpForm({ onFormSubmit, isLoading, isRedirecting }: SignUpFormProps) {
+export function SignUpForm({
+  onFormSubmit,
+  isLoading,
+  isRedirecting,
+}: SignUpFormProps) {
   const LinkButton = createLink(Button);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isDisabled = isRedirecting || isLoading;
 
   const form = useForm({
-    defaultValues: { name: "", registration: "", email: "", password: "", passwordConfirm: "" },
+    defaultValues: {
+      name: "",
+      registration: "",
+      email: "",
+      password: "",
+      passwordConfirm: "",
+    },
     validators: { onSubmit: formSchema },
     onSubmit: async ({ value }) => {
-      await onFormSubmit(value.name, value.registration, value.email, value.password);
+      await onFormSubmit(
+        value.name,
+        value.registration,
+        value.email,
+        value.password,
+      );
     },
   });
 
@@ -58,7 +86,11 @@ export function SignUpForm({ onFormSubmit, isLoading, isRedirecting }: SignUpFor
       description="Preencha seus dados institucionais para começar a reservar."
       footer={
         <Field orientation="vertical">
-          <SubmitButton form="sign-up-form" isLoading={isLoading} disabled={isDisabled}>
+          <SubmitButton
+            form="sign-up-form"
+            isLoading={isLoading}
+            disabled={isDisabled}
+          >
             Cadastrar
           </SubmitButton>
           <div className="w-full justify-center flex items-center gap-0">
@@ -87,7 +119,12 @@ export function SignUpForm({ onFormSubmit, isLoading, isRedirecting }: SignUpFor
           <form.Field
             name="name"
             children={(field) => (
-              <FormTextField field={field} label="Nome" placeholder="Nome" disabled={isDisabled} />
+              <FormTextField
+                field={field}
+                label="Nome"
+                placeholder="Nome"
+                disabled={isDisabled}
+              />
             )}
           />
 

@@ -8,5 +8,11 @@ export const Route = createFileRoute("/_private/admin/space-report")({
 
 /** Relatório de salas: ocupação e ociosidade dos espaços. */
 function RouteComponent() {
-  return <ReportPage kind="spaces" useReportQuery={useReport} useRefresh={useRefreshReport} />;
+  return (
+    <ReportPage
+      kind="spaces"
+      useReportQuery={useReport}
+      useRefresh={useRefreshReport}
+    />
+  );
 }

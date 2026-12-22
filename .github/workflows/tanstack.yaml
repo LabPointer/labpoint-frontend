@@ -1,24 +1,22 @@
 name: NODEJS CI/CD Pipeline
 on:
   push:
-    branches: [ "main", "dev" ]
+    branches: ["main", "dev"]
   pull_request:
-    branches: [ "main", "dev" ]
+    branches: ["main", "dev"]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout do código
-      uses: actions/checkout@v7
-    
-    - name: Configurar nodejs
-      uses: actions/setup-node@v7
-      with:
-        node-version: '26.x'
+      - name: Checkout do código
+        uses: actions/checkout@v7
 
-    - name: Instalar dependências
-      run: npm install
+      - name: Configurar bun
+        uses: oven-sh/setup-bun@v2
 
-    - name: Compilar o projeto
-      run: npm run build
+      - name: Instalar dependências
+        run: bun install
+
+      - name: Compilar o projeto
+        run: bun run build

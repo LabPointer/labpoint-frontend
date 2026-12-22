@@ -4,9 +4,17 @@ import type { DateRange } from "react-day-picker";
 import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { toApiDate } from "#/lib/queries/reserves";
 import { type ReserveExclusion, useResources } from "#/lib/queries/resources";
-import { RemoteMultiCombobox, type RemoteOption } from "@/components/shared/RemoteCombobox";
+import {
+  RemoteMultiCombobox,
+  type RemoteOption,
+} from "@/components/shared/RemoteCombobox";
 import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 /** Recurso reservável escolhido numa reserva. */
@@ -66,7 +74,10 @@ export function ReserveResourcesField({
   const available = useMemo(() => {
     const map = new Map<number, number>();
     for (const resource of query.data ?? []) {
-      map.set(Number(resource.id), Number(resource.available ?? resource.quantity ?? 0));
+      map.set(
+        Number(resource.id),
+        Number(resource.available ?? resource.quantity ?? 0),
+      );
     }
     return map;
   }, [query.data]);
@@ -80,7 +91,10 @@ export function ReserveResourcesField({
     [query.data],
   );
 
-  const selected = useMemo<RemoteOption[]>(() => value.map((item) => ({ id: item.id, name: item.name })), [value]);
+  const selected = useMemo<RemoteOption[]>(
+    () => value.map((item) => ({ id: item.id, name: item.name })),
+    [value],
+  );
 
   function handleSelect(next: RemoteOption[]) {
     const current = new Map(value.map((item) => [item.id, item]));
@@ -88,14 +102,19 @@ export function ReserveResourcesField({
       next.map((option) => {
         const existing = current.get(option.id);
         // o rótulo da opção traz "(N livres)": guarda só o nome do recurso
-        const name = existing?.name ?? option.name.replace(/\s\(\d+ livres\)$/, "");
+        const name =
+          existing?.name ?? option.name.replace(/\s\(\d+ livres\)$/, "");
         return existing ?? { id: option.id, name, quantity: 1 };
       }),
     );
   }
 
   function setQuantity(resourceId: number, quantity: number) {
-    onChange(value.map((item) => (item.id === resourceId ? { ...item, quantity } : item)));
+    onChange(
+      value.map((item) =>
+        item.id === resourceId ? { ...item, quantity } : item,
+      ),
+    );
   }
 
   const hasErrors = Boolean(errors?.length);
@@ -113,7 +132,9 @@ export function ReserveResourcesField({
         value={selected}
         onValueChange={handleSelect}
         disabled={!hasRange}
-        placeholder={hasRange ? "Notebooks, projetor..." : "Selecione o período primeiro"}
+        placeholder={
+          hasRange ? "Notebooks, projetor..." : "Selecione o período primeiro"
+        }
         emptyText="Nenhum recurso livre neste período."
       />
 
@@ -127,7 +148,9 @@ export function ReserveResourcesField({
                 key={item.id}
                 className="flex items-center gap-2 rounded-md border px-2 py-1.5 dark:border-violet-400/20"
               >
-                <span className="min-w-0 flex-1 truncate text-sm font-medium">{item.name}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                  {item.name}
+                </span>
                 <Button
                   type="button"
                   variant="outline"
@@ -147,7 +170,8 @@ export function ReserveResourcesField({
                   value={item.quantity}
                   onChange={(event) => {
                     const next = event.target.valueAsNumber;
-                    if (Number.isInteger(next) && next >= 1) setQuantity(item.id, next);
+                    if (Number.isInteger(next) && next >= 1)
+                      setQuantity(item.id, next);
                   }}
                   aria-invalid={overLimit}
                   className="h-8 w-16 text-center tabular-nums"
@@ -170,7 +194,9 @@ export function ReserveResourcesField({
                   variant="ghost"
                   size="icon-sm"
                   aria-label={`Remover ${item.name}`}
-                  onClick={() => onChange(value.filter((other) => other.id !== item.id))}
+                  onClick={() =>
+                    onChange(value.filter((other) => other.id !== item.id))
+                  }
                 >
                   <X />
                 </Button>
@@ -182,7 +208,8 @@ export function ReserveResourcesField({
 
       {value.length > 0 && (
         <FieldDescription>
-          Os recursos acompanham o período e os horários da sala. Horários sem unidades suficientes somem da lista.
+          Os recursos acompanham o período e os horários da sala. Horários sem
+          unidades suficientes somem da lista.
         </FieldDescription>
       )}
       {hasErrors && <FieldError errors={errors} />}

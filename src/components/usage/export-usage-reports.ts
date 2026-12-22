@@ -1,7 +1,15 @@
-import { fetchReserveUsage, type ReserveKind, type UsageSession } from "#/lib/queries/usage";
+import {
+  fetchReserveUsage,
+  type ReserveKind,
+  type UsageSession,
+} from "#/lib/queries/usage";
 import { ApiError } from "#/lib/types/error-types";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { exportUsagePdf, type UsagePdfGroup, usagePdfFileName } from "#/lib/utils/usage-pdf";
+import {
+  exportUsagePdf,
+  type UsagePdfGroup,
+  usagePdfFileName,
+} from "#/lib/utils/usage-pdf";
 import { sessionTitle } from "./usage-format";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -10,7 +18,10 @@ const today = () => new Date().toISOString().slice(0, 10);
 export type SelectedReserve = { id: number; title: string; subtitle: string };
 
 /** Busca o relatório de uso de cada reserva selecionada e gera um PDF só, com uma seção por reserva. */
-export async function exportReservesUsagePdf(kind: ReserveKind, reserves: SelectedReserve[]) {
+export async function exportReservesUsagePdf(
+  kind: ReserveKind,
+  reserves: SelectedReserve[],
+) {
   try {
     const groups: UsagePdfGroup[] = await Promise.all(
       reserves.map(async (reserve) => ({
@@ -23,7 +34,10 @@ export async function exportReservesUsagePdf(kind: ReserveKind, reserves: Select
     exportUsagePdf(
       groups,
       label,
-      usagePdfFileName(kind === "space" ? "reservas-de-espaco" : "reservas-de-recurso", today()),
+      usagePdfFileName(
+        kind === "space" ? "reservas-de-espaco" : "reservas-de-recurso",
+        today(),
+      ),
     );
     notifySuccess("PDF gerado.");
   } catch (error) {

@@ -24,7 +24,14 @@ type InfoDialogProps = {
  * Dialog (e não popover) para "ver mais info": em telas pequenas um popover fica espremido
  * ou sai da tela, enquanto o dialog ocupa a largura útil e rola o conteúdo.
  */
-export function InfoDialog({ open, onClose, title, description, children, footerExtra }: InfoDialogProps) {
+export function InfoDialog({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  footerExtra,
+}: InfoDialogProps) {
   return (
     <Dialog
       open={open}
@@ -40,7 +47,9 @@ export function InfoDialog({ open, onClose, title, description, children, footer
         <div className="text-sm">{children}</div>
         <DialogFooter className="flex border-t bg-transparent">
           {footerExtra}
-          <DialogClose render={<Button type="button" variant="outline" />}>Fechar</DialogClose>
+          <DialogClose render={<Button type="button" variant="outline" />}>
+            Fechar
+          </DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

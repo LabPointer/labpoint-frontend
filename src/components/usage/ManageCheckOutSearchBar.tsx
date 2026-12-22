@@ -6,7 +6,10 @@ import { toApiDate } from "#/lib/queries/reserves";
 import { USAGE_STATUS, usageStatusLabel } from "#/lib/queries/usage";
 import { DEFAULT_PAGE_LIMIT } from "#/lib/utils/pagination";
 import { DateRangeField } from "@/components/reserve/DateRangeField";
-import { AccountMultiSelect, SpaceMultiSelect } from "@/components/shared/entity-selects";
+import {
+  AccountMultiSelect,
+  SpaceMultiSelect,
+} from "@/components/shared/entity-selects";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { PageLimitSelect } from "@/components/shared/PageLimitSelect";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
@@ -29,7 +32,9 @@ type StatusFilter = "open" | "all" | `${number}`;
 const STATUS_FILTERS: Record<StatusFilter, number[]> = {
   open: [USAGE_STATUS.CHECKED_IN, USAGE_STATUS.CHECKOUT_PENDING],
   all: [],
-  ...Object.fromEntries(Object.values(USAGE_STATUS).map((status) => [String(status), [status]])),
+  ...Object.fromEntries(
+    Object.values(USAGE_STATUS).map((status) => [String(status), [status]]),
+  ),
 };
 
 const statusOptions: { label: string; value: StatusFilter }[] = [
@@ -47,7 +52,11 @@ const defaultRange = (): DateRange => {
   return { from: startOfMonth(today), to: endOfMonth(today) };
 };
 
-export function ManageCheckOutSearchBar({ onSearch }: { onSearch: (filters: CheckOutFilters) => void }) {
+export function ManageCheckOutSearchBar({
+  onSearch,
+}: {
+  onSearch: (filters: CheckOutFilters) => void;
+}) {
   const maxDate = useMemo(() => endOfYear(addYears(new Date(), 1)), []);
   const [range, setRange] = useState<DateRange>(defaultRange);
   const [status, setStatus] = useState<StatusFilter>("open");
@@ -74,7 +83,12 @@ export function ManageCheckOutSearchBar({ onSearch }: { onSearch: (filters: Chec
 
   return (
     <SearchPanel>
-      <SearchFilters activeCount={[status !== "open", spaces.length, accounts.length].filter(Boolean).length}>
+      <SearchFilters
+        activeCount={
+          [status !== "open", spaces.length, accounts.length].filter(Boolean)
+            .length
+        }
+      >
         <DateRangeField
           id="check-out-period"
           label="Período"
@@ -92,9 +106,24 @@ export function ManageCheckOutSearchBar({ onSearch }: { onSearch: (filters: Chec
           value={status}
           onValueChange={setStatus}
         />
-        <SpaceMultiSelect id="check-out-spaces" label="Sala" value={spaces} onValueChange={setSpaces} />
-        <AccountMultiSelect id="check-out-accounts" label="Usuários" value={accounts} onValueChange={setAccounts} />
-        <PageLimitSelect id="check-out-limit" value={limit} onValueChange={setLimit} className="w-full" />
+        <SpaceMultiSelect
+          id="check-out-spaces"
+          label="Sala"
+          value={spaces}
+          onValueChange={setSpaces}
+        />
+        <AccountMultiSelect
+          id="check-out-accounts"
+          label="Usuários"
+          value={accounts}
+          onValueChange={setAccounts}
+        />
+        <PageLimitSelect
+          id="check-out-limit"
+          value={limit}
+          onValueChange={setLimit}
+          className="w-full"
+        />
       </SearchFilters>
     </SearchPanel>
   );

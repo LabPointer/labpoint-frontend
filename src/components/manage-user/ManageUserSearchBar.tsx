@@ -10,8 +10,16 @@ import {
   ComboboxValue,
 } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../ui/collapsible";
 import { useDebounce } from "ahooks";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError } from "#/lib/types/error-types";
@@ -63,7 +71,11 @@ function subjectQuery(name: string) {
       const { response, data, error } = res;
 
       if (!response.ok && error) {
-        throw new ApiError("Erro ao buscar matérias.", response.status, error?.logout ?? false);
+        throw new ApiError(
+          "Erro ao buscar matérias.",
+          response.status,
+          error?.logout ?? false,
+        );
       }
 
       return data ?? [];
@@ -73,7 +85,9 @@ function subjectQuery(name: string) {
   return query;
 }
 
-export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {}) {
+export function ManageUserSearchBar({
+  onSearch,
+}: ManageUserSearchBarProps = {}) {
   // Materias
   const [subjectName, setSubjectName] = useState<string>("");
   const {
@@ -84,7 +98,8 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
   } = subjectQuery(subjectName);
 
   const isSubjectFirstLoading = isSubjectLoading && !subjectData;
-  const isSubjectCriticalError = isSubjectError && (subjectError as ApiError).logout;
+  const isSubjectCriticalError =
+    isSubjectError && (subjectError as ApiError).logout;
   const subjectList = Object.values(subjectData ?? {});
 
   const [subjectMap, setSubjectMap] = useState<Map<number, string>>(new Map());
@@ -108,7 +123,10 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
   const [status, setStatus] = useState(statuses[0]);
   const [selectedSubject, setSelectedSubject] = useState<number | undefined>();
   const availableSubjectIds = Array.from(
-    new Set([...(selectedSubject !== undefined ? [selectedSubject] : []), ...subjectList.map((r) => Number(r.id))]),
+    new Set([
+      ...(selectedSubject !== undefined ? [selectedSubject] : []),
+      ...subjectList.map((r) => Number(r.id)),
+    ]),
   );
 
   const debouncedSearchQuery = useDebounce<UserSearchFilters>(
@@ -151,7 +169,9 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
 
       <Collapsible>
         <CollapsibleTrigger
-          className={"w-full md:w-fit border dark:border-violet-300/20 hover:dark:border-violet-400/40 rounded-md p-2"}
+          className={
+            "w-full md:w-fit border dark:border-violet-300/20 hover:dark:border-violet-400/40 rounded-md p-2"
+          }
         >
           <div className="flex items-center gap-x-2">
             <Filter className="size-4" />
@@ -161,7 +181,11 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
         <CollapsibleContent className={"flex flex-col gap-y-4 pt-3"}>
           <Field className="w-full min-w-40">
             <FieldLabel htmlFor="space-role">Cargo</FieldLabel>
-            <Combobox items={roles} value={role} onValueChange={(value) => setRole(value ?? roles[0])}>
+            <Combobox
+              items={roles}
+              value={role}
+              onValueChange={(value) => setRole(value ?? roles[0])}
+            >
               <ComboboxInput
                 id="space-role"
                 aria-label="Filtrar por cargo"
@@ -193,7 +217,9 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
               }}
               inputValue={subjectName}
               onInputValueChange={setSubjectName}
-              itemToStringLabel={(id: number) => subjectMap.get(id) ?? String(id)}
+              itemToStringLabel={(id: number) =>
+                subjectMap.get(id) ?? String(id)
+              }
               disabled={isSubjectCriticalError}
             >
               <ComboboxInput
@@ -205,12 +231,16 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
               />
               <ComboboxContent>
                 <ComboboxEmpty>
-                  {isSubjectFirstLoading ? "Carregando disciplinas..." : "Nenhuma matéria encontrada."}
+                  {isSubjectFirstLoading
+                    ? "Carregando disciplinas..."
+                    : "Nenhuma matéria encontrada."}
                 </ComboboxEmpty>
                 <ComboboxList>
                   {(id: number) => (
                     <ComboboxItem key={id} value={id}>
-                      <ComboboxValue>{subjectMap.get(id) ?? String(id)}</ComboboxValue>
+                      <ComboboxValue>
+                        {subjectMap.get(id) ?? String(id)}
+                      </ComboboxValue>
                     </ComboboxItem>
                   )}
                 </ComboboxList>
@@ -220,7 +250,11 @@ export function ManageUserSearchBar({ onSearch }: ManageUserSearchBarProps = {})
 
           <Field className="w-full min-w-40">
             <FieldLabel htmlFor="space-status">Status</FieldLabel>
-            <Combobox items={statuses} value={status} onValueChange={(value) => setStatus(value ?? statuses[0])}>
+            <Combobox
+              items={statuses}
+              value={status}
+              onValueChange={(value) => setStatus(value ?? statuses[0])}
+            >
               <ComboboxInput
                 id="space-status"
                 aria-label="Filtrar por status"

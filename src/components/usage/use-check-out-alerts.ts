@@ -1,7 +1,12 @@
 import { subYears } from "date-fns";
 import { useNow } from "#/hooks/use-now";
 import { toApiDate } from "#/lib/queries/reserves";
-import { USAGE_STATUS, type UsageSession, useAdminUsages, useMyUsages } from "#/lib/queries/usage";
+import {
+  USAGE_STATUS,
+  type UsageSession,
+  useAdminUsages,
+  useMyUsages,
+} from "#/lib/queries/usage";
 import { checkInWindow, checkOutWindow } from "./usage-windows";
 
 const REFRESH_MS = 60_000;
@@ -9,8 +14,10 @@ const REFRESH_MS = 60_000;
 /** Sessão com check-in ou check-out liberado agora. */
 function hasOpenStep(session: UsageSession, now: number) {
   const status = Number(session.status);
-  if (status === USAGE_STATUS.SCHEDULED) return checkInWindow(session, now).open;
-  if (status === USAGE_STATUS.CHECKED_IN) return checkOutWindow(session, now).open;
+  if (status === USAGE_STATUS.SCHEDULED)
+    return checkInWindow(session, now).open;
+  if (status === USAGE_STATUS.CHECKED_IN)
+    return checkOutWindow(session, now).open;
   return false;
 }
 

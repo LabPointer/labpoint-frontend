@@ -1,6 +1,12 @@
 import { BarChart3Icon } from "lucide-react";
 import { formatMonthYearPeriod } from "#/lib/utils/month-year";
-import { formatPercent, pluralize, type ReportCopy, type ReportData, type ReportSpaceStat } from "#/lib/utils/report";
+import {
+  formatPercent,
+  pluralize,
+  type ReportCopy,
+  type ReportData,
+  type ReportSpaceStat,
+} from "#/lib/utils/report";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import {
@@ -40,7 +46,8 @@ export function ReportRankingCard({ report, mode }: ReportRankingCardProps) {
       barClass: "bg-violet-600 dark:bg-violet-500",
       stats: ranking.highestDemand,
       value: (stat) => stat.occupancyRate,
-      valueText: (stat) => `${formatPercent(stat.occupancyRate)} de ${copy.rate}`,
+      valueText: (stat) =>
+        `${formatPercent(stat.occupancyRate)} de ${copy.rate}`,
       emptyText: copy.rankingEmptyHighest,
       previewWidth: 78,
     },
@@ -51,7 +58,8 @@ export function ReportRankingCard({ report, mode }: ReportRankingCardProps) {
       barClass: "bg-amber-500",
       stats: ranking.lowestDemand,
       value: (stat) => stat.occupancyRate,
-      valueText: (stat) => `${formatPercent(stat.occupancyRate)} de ${copy.rate}`,
+      valueText: (stat) =>
+        `${formatPercent(stat.occupancyRate)} de ${copy.rate}`,
       emptyText: copy.rankingEmptyLowest,
       previewWidth: 42,
     },
@@ -76,7 +84,9 @@ export function ReportRankingCard({ report, mode }: ReportRankingCardProps) {
           <BarChart3Icon className="size-5" />
         </SectionIcon>
         <div>
-          <h2 className="text-lg font-bold leading-tight">{copy.rankingTitle}</h2>
+          <h2 className="text-lg font-bold leading-tight">
+            {copy.rankingTitle}
+          </h2>
           <p className="text-sm text-muted-foreground">
             Percentual de {copy.rate} em {formatMonthYearPeriod(report.period)}
           </p>
@@ -95,12 +105,22 @@ export function ReportRankingCard({ report, mode }: ReportRankingCardProps) {
 /** Quantos espaços empatados aparecem antes do botão "Ver mais". */
 const VISIBLE_TIES = 3;
 
-function RankingRow({ row, mode, copy }: { row: RowConfig; mode: ReportMode; copy: ReportCopy }) {
+function RankingRow({
+  row,
+  mode,
+  copy,
+}: {
+  row: RowConfig;
+  mode: ReportMode;
+  copy: ReportCopy;
+}) {
   if (mode !== "data") {
     return (
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">
-          <p className={cn("shrink-0 text-sm font-semibold", row.tagClass)}>{row.tag}</p>
+          <p className={cn("shrink-0 text-sm font-semibold", row.tagClass)}>
+            {row.tag}
+          </p>
           <ReportSkeleton mode={mode} className="h-3 w-20 sm:w-32" />
         </div>
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
@@ -120,11 +140,17 @@ function RankingRow({ row, mode, copy }: { row: RowConfig; mode: ReportMode; cop
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="min-w-0 text-sm font-semibold wrap-break-word">
             <span className="text-muted-foreground">—</span>{" "}
-            <span className={cn("text-xs font-medium", row.tagClass)}>({row.tag})</span>
+            <span className={cn("text-xs font-medium", row.tagClass)}>
+              ({row.tag})
+            </span>
           </p>
           <p className="text-sm text-muted-foreground">{row.emptyText}</p>
         </div>
-        <PercentBar value={0} colorClass={row.barClass} label={`${row.tag}: sem dados`} />
+        <PercentBar
+          value={0}
+          colorClass={row.barClass}
+          label={`${row.tag}: sem dados`}
+        />
       </div>
     );
   }
@@ -135,16 +161,30 @@ function RankingRow({ row, mode, copy }: { row: RowConfig; mode: ReportMode; cop
       <CollapsibleList
         items={row.stats}
         limit={VISIBLE_TIES}
-        noun={row.stats.length - VISIBLE_TIES === 1 ? copy.tiedOne : copy.tiedMany}
+        noun={
+          row.stats.length - VISIBLE_TIES === 1 ? copy.tiedOne : copy.tiedMany
+        }
         renderItem={(stat) => (
           <div key={stat.spaceId} className="flex flex-col gap-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <p className="min-w-0 text-sm font-semibold wrap-break-word" title={stat.name}>
-                {stat.name} <span className={cn("text-xs font-medium", row.tagClass)}>({row.tag})</span>
+              <p
+                className="min-w-0 text-sm font-semibold wrap-break-word"
+                title={stat.name}
+              >
+                {stat.name}{" "}
+                <span className={cn("text-xs font-medium", row.tagClass)}>
+                  ({row.tag})
+                </span>
               </p>
-              <p className="text-sm text-muted-foreground">{row.valueText(stat)}</p>
+              <p className="text-sm text-muted-foreground">
+                {row.valueText(stat)}
+              </p>
             </div>
-            <PercentBar value={row.value(stat)} colorClass={row.barClass} label={`${row.tag}: ${stat.name}`} />
+            <PercentBar
+              value={row.value(stat)}
+              colorClass={row.barClass}
+              label={`${row.tag}: ${stat.name}`}
+            />
           </div>
         )}
       />

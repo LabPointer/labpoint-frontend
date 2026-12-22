@@ -19,8 +19,16 @@ const formSchema = z
   })
   .superRefine((value, ctx) => {
     if (value.password !== value.passwordConfirm) {
-      ctx.addIssue({ code: "custom", path: ["password"], message: "As senhas não coincidem." });
-      ctx.addIssue({ code: "custom", path: ["passwordConfirm"], message: "As senhas não coincidem." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["password"],
+        message: "As senhas não coincidem.",
+      });
+      ctx.addIssue({
+        code: "custom",
+        path: ["passwordConfirm"],
+        message: "As senhas não coincidem.",
+      });
     }
   });
 
@@ -30,7 +38,11 @@ interface ResetPasswordProps {
   onFormSubmitSuccess: (newPassword: string) => Promise<void>;
 }
 
-export function ResetPasswordForm({ isSubmitting, isRedirectting, onFormSubmitSuccess }: ResetPasswordProps) {
+export function ResetPasswordForm({
+  isSubmitting,
+  isRedirectting,
+  onFormSubmitSuccess,
+}: ResetPasswordProps) {
   const LinkButton = createLink(Button);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isDisabled = isSubmitting || isRedirectting;
@@ -50,7 +62,11 @@ export function ResetPasswordForm({ isSubmitting, isRedirectting, onFormSubmitSu
       description="Crie uma nova senha para a sua conta."
       footer={
         <Field orientation="vertical">
-          <SubmitButton form="reset-password-form" isLoading={isSubmitting} disabled={isDisabled}>
+          <SubmitButton
+            form="reset-password-form"
+            isLoading={isSubmitting}
+            disabled={isDisabled}
+          >
             Redefinir senha
           </SubmitButton>
           <LinkButton

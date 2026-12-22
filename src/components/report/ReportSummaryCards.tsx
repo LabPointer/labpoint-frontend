@@ -1,4 +1,9 @@
-import { formatPercent, limitList, pluralize, type ReportData } from "#/lib/utils/report";
+import {
+  formatPercent,
+  limitList,
+  pluralize,
+  type ReportData,
+} from "#/lib/utils/report";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { type ReportMode, ReportSkeleton, reportCardClass } from "./report-ui";
@@ -33,10 +38,17 @@ export function ReportSummaryCards({ report, mode }: ReportSummaryCardsProps) {
         <SummaryCard label="Taxa de ociosidade / no-show" mode={mode}>
           {hasData && summary.idleRate !== null ? (
             <>
-              <Value className="text-destructive">{formatPercent(summary.idleRate)}</Value>
+              <Value className="text-destructive">
+                {formatPercent(summary.idleRate)}
+              </Value>
               <Caption>
-                dos horários reservados · {pluralize(summary.absentReserves, "reserva ausente", "reservas ausentes")} de{" "}
-                {summary.totalReserves}
+                dos horários reservados ·{" "}
+                {pluralize(
+                  summary.absentReserves,
+                  "reserva ausente",
+                  "reservas ausentes",
+                )}{" "}
+                de {summary.totalReserves}
               </Caption>
             </>
           ) : (
@@ -44,10 +56,16 @@ export function ReportSummaryCards({ report, mode }: ReportSummaryCardsProps) {
           )}
         </SummaryCard>
 
-        <SummaryCard label={tied ? copy.mostDisputedMany : copy.mostDisputedOne} mode={mode}>
+        <SummaryCard
+          label={tied ? copy.mostDisputedMany : copy.mostDisputedOne}
+          mode={mode}
+        >
           {hasData && disputed.length === 1 ? (
             <>
-              <Value className="truncate text-violet-600 dark:text-violet-400" title={disputed[0].name}>
+              <Value
+                className="truncate text-violet-600 dark:text-violet-400"
+                title={disputed[0].name}
+              >
                 {disputed[0].name}
               </Value>
               <Caption>
@@ -90,7 +108,15 @@ export function ReportSummaryCards({ report, mode }: ReportSummaryCardsProps) {
   );
 }
 
-function SummaryCard({ label, mode, children }: { label: string; mode: ReportMode; children: React.ReactNode }) {
+function SummaryCard({
+  label,
+  mode,
+  children,
+}: {
+  label: string;
+  mode: ReportMode;
+  children: React.ReactNode;
+}) {
   return (
     <Card className={cn(reportCardClass(mode), "min-w-0 gap-1")}>
       <p className="text-sm text-muted-foreground">{label}</p>
@@ -99,9 +125,23 @@ function SummaryCard({ label, mode, children }: { label: string; mode: ReportMod
   );
 }
 
-function Value({ className, children, title }: { className?: string; children: React.ReactNode; title?: string }) {
+function Value({
+  className,
+  children,
+  title,
+}: {
+  className?: string;
+  children: React.ReactNode;
+  title?: string;
+}) {
   return (
-    <p title={title} className={cn("text-3xl font-bold leading-tight text-foreground", className)}>
+    <p
+      title={title}
+      className={cn(
+        "text-3xl font-bold leading-tight text-foreground",
+        className,
+      )}
+    >
       {children}
     </p>
   );

@@ -6,7 +6,10 @@ import z from "zod";
 import type { ResourceReserve } from "#/lib/queries/resource-reserves";
 import type { ReserveExclusion } from "#/lib/queries/resources";
 import { scheduleLabel, sortSchedules } from "#/lib/queries/schedules";
-import { DateRangeField, firstAvailableDate } from "@/components/reserve/DateRangeField";
+import {
+  DateRangeField,
+  firstAvailableDate,
+} from "@/components/reserve/DateRangeField";
 import { ReserveScheduleField } from "@/components/reserve/ReserveScheduleField";
 import { FormDialog } from "@/components/shared/FormDialog";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
@@ -32,13 +35,24 @@ type ResourceReserveEditModalProps = {
  * de período/horários vale também para a reserva da sala (o backend confere a sala e os demais recursos dela).
  * O pai deve remontar o modal (`key`) a cada abertura.
  */
-export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: ResourceReserveEditModalProps) {
+export function ResourceReserveEditModal({
+  reserve,
+  open,
+  onClose,
+  onSubmit,
+}: ResourceReserveEditModalProps) {
   const total = Number(reserve.resource.quantity ?? reserve.quantity);
   const linked = reserve.spaceReserve;
-  const ownScheduleIds = useMemo(() => reserve.schedules.map((schedule) => Number(schedule.id)), [reserve.schedules]);
+  const ownScheduleIds = useMemo(
+    () => reserve.schedules.map((schedule) => Number(schedule.id)),
+    [reserve.schedules],
+  );
   // vinculada: as unidades de TODA a reserva de sala não contam (inclusive esta); avulsa: só esta reserva
   const exclude = useMemo<ReserveExclusion>(
-    () => (linked ? { spaceReserveId: Number(linked.id) } : { resourceReserveId: Number(reserve.id) }),
+    () =>
+      linked
+        ? { spaceReserveId: Number(linked.id) }
+        : { resourceReserveId: Number(reserve.id) },
     [linked, reserve.id],
   );
 
@@ -47,12 +61,17 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
       z.object({
         range: z
           .custom<DateRange | undefined>()
-          .refine((range) => Boolean(range?.from), "Selecione a data da reserva.")
+          .refine(
+            (range) => Boolean(range?.from),
+            "Selecione a data da reserva.",
+          )
           .refine(
             (range) => !range?.from || range.from >= firstAvailableDate(),
             "A nova data deve começar a partir de amanhã.",
           ),
-        schedules: z.array(z.object({ id: z.number(), name: z.string() })).min(1, "Selecione pelo menos um horário."),
+        schedules: z
+          .array(z.object({ id: z.number(), name: z.string() }))
+          .min(1, "Selecione pelo menos um horário."),
         quantity: z
           .number({ error: "Informe a quantidade." })
           .int("A quantidade deve ser um número inteiro.")
@@ -64,7 +83,10 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
 
   const form = useForm({
     defaultValues: {
-      range: { from: parseISO(reserve.dateFrom), to: parseISO(reserve.dateTo) } as DateRange | undefined,
+      range: {
+        from: parseISO(reserve.dateFrom),
+        to: parseISO(reserve.dateTo),
+      } as DateRange | undefined,
       schedules: sortSchedules(reserve.schedules).map((schedule) => ({
         id: Number(schedule.id),
         name: scheduleLabel(schedule),
@@ -74,7 +96,11 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
     validators: { onSubmit: formSchema },
     onSubmit: async ({ value }) => {
       if (!value.range?.from) return;
-      await onSubmit({ range: value.range, schedules: value.schedules, quantity: value.quantity });
+      await onSubmit({
+        range: value.range,
+        schedules: value.schedules,
+        quantity: value.quantity,
+      });
     },
   });
 
@@ -93,8 +119,10 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
         linked ? (
           <Alert>
             <AlertDescription>
-              Esta reserva foi feita junto com a sala <strong>{linked.spaceName}</strong>. Mudar o período ou os
-              horários altera também a reserva da sala e os outros recursos dela.
+              Esta reserva foi feita junto com a sala{" "}
+              <strong>{linked.spaceName}</strong>. Mudar o período ou os
+              horários altera também a reserva da sala e os outros recursos
+              dela.
             </AlertDescription>
           </Alert>
         ) : undefined
@@ -112,7 +140,9 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
             calendarRules="block"
             label="Nova data"
             value={field.state.value}
-            errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+            errors={
+              field.state.meta.isTouched ? field.state.meta.errors : undefined
+            }
             onChange={(range) => {
               field.handleChange(range);
               form.setFieldValue("schedules", []);
@@ -123,10 +153,13 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
 
       <form.Field name="quantity">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor="resource-edit-quantity">Quantidade</FieldLabel>
+              <FieldLabel htmlFor="resource-edit-quantity">
+                Quantidade
+              </FieldLabel>
               <Input
                 id="resource-edit-quantity"
                 type="number"
@@ -135,7 +168,9 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
                 max={total}
                 value={Number.isNaN(field.state.value) ? "" : field.state.value}
                 onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.valueAsNumber)}
+                onChange={(event) =>
+                  field.handleChange(event.target.valueAsNumber)
+                }
                 aria-invalid={isInvalid}
               />
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -144,7 +179,12 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
         }}
       </form.Field>
 
-      <form.Subscribe selector={(state) => ({ range: state.values.range, quantity: state.values.quantity })}>
+      <form.Subscribe
+        selector={(state) => ({
+          range: state.values.range,
+          quantity: state.values.quantity,
+        })}
+      >
         {({ range, quantity }) => (
           <form.Field name="schedules">
             {(field) => (
@@ -157,13 +197,18 @@ export function ResourceReserveEditModal({ reserve, open, onClose, onSubmit }: R
                 resources={[
                   {
                     id: Number(reserve.resource.id),
-                    quantity: Number.isInteger(quantity) && quantity > 0 ? quantity : 1,
+                    quantity:
+                      Number.isInteger(quantity) && quantity > 0 ? quantity : 1,
                   },
                 ]}
                 exclude={exclude}
                 value={field.state.value}
                 onChange={field.handleChange}
-                errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                errors={
+                  field.state.meta.isTouched
+                    ? field.state.meta.errors
+                    : undefined
+                }
               />
             )}
           </form.Field>

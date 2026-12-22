@@ -32,20 +32,30 @@ export function AgendaEventRow({ data }: AgendaEventRowProps) {
       />
 
       {/* Nome da sala (ou do recurso, na reserva avulsa) + recursos reservados junto */}
-      {data.kind === "resource" && <Package aria-label="Recurso" className="size-3.5 shrink-0 text-muted-foreground" />}
+      {data.kind === "resource" && (
+        <Package
+          aria-label="Recurso"
+          className="size-3.5 shrink-0 text-muted-foreground"
+        />
+      )}
       <span className="min-w-0 flex-1 truncate text-sm font-medium">
         {data.spaceName}
         {data.resources.length > 0 && (
           <span className="font-normal text-muted-foreground">
             {" · "}
-            {data.resources.map((resource) => `${resource.name} × ${resource.quantity}`).join(", ")}
+            {data.resources
+              .map((resource) => `${resource.name} × ${resource.quantity}`)
+              .join(", ")}
           </span>
         )}
       </span>
 
       {/* Badge de status */}
       <span
-        className={cn("shrink-0 rounded border px-1.5 py-0.5 text-xs font-semibold", statusVariantClass(data.status))}
+        className={cn(
+          "shrink-0 rounded border px-1.5 py-0.5 text-xs font-semibold",
+          statusVariantClass(data.status),
+        )}
       >
         {statusLabel(data.status)}
       </span>

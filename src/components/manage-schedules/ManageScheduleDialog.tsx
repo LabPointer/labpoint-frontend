@@ -23,7 +23,10 @@ type ManageScheduleDialogProps = {
   onSubmit: (data: ScheduleFormData) => Promise<void>;
 };
 
-const shiftOptions = Object.entries(shiftLabels).map(([value, label]) => ({ label, value: Number(value) }));
+const shiftOptions = Object.entries(shiftLabels).map(([value, label]) => ({
+  label,
+  value: Number(value),
+}));
 
 const formSchema = z
   .object({
@@ -46,7 +49,13 @@ const timeInputClass =
   "appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none";
 
 /** Dialog único de criação/edição. O pai deve remontá-lo (`key`) a cada abertura. */
-export function ManageScheduleDialog({ mode, schedule, open, onClose, onSubmit }: ManageScheduleDialogProps) {
+export function ManageScheduleDialog({
+  mode,
+  schedule,
+  open,
+  onClose,
+  onSubmit,
+}: ManageScheduleDialogProps) {
   const isEdit = mode === "edit";
 
   const form = useForm({
@@ -85,7 +94,8 @@ export function ManageScheduleDialog({ mode, schedule, open, onClose, onSubmit }
     >
       <form.Field name="startAt">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={field.name}>Horário de início</FieldLabel>
@@ -107,7 +117,8 @@ export function ManageScheduleDialog({ mode, schedule, open, onClose, onSubmit }
 
       <form.Field name="endAt">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
               <FieldLabel htmlFor={field.name}>Horário de término</FieldLabel>

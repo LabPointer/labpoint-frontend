@@ -2,12 +2,27 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useFormDialog } from "#/hooks/use-form-dialog";
 import { usePagination } from "#/hooks/use-pagination";
-import { type Space, useCreateSpace, useDeleteSpace, useEditSpace, useSpaces } from "#/lib/queries/spaces";
+import {
+  type Space,
+  useCreateSpace,
+  useDeleteSpace,
+  useEditSpace,
+  useSpaces,
+} from "#/lib/queries/spaces";
 import { succeeded } from "#/lib/utils/api-result";
 import { DEFAULT_PAGE_LIMIT, toPaged } from "#/lib/utils/pagination";
-import { ManageSpaceDialog, type SpaceFormData } from "@/components/manage-spaces/ManageSpaceDialog";
-import { ManageSpaceSearchBar, type SpaceFilters } from "@/components/manage-spaces/ManageSpaceSearchBar";
-import { ManageSpaceTable, spaceColumns } from "@/components/manage-spaces/ManageSpaceTable";
+import {
+  ManageSpaceDialog,
+  type SpaceFormData,
+} from "@/components/manage-spaces/ManageSpaceDialog";
+import {
+  ManageSpaceSearchBar,
+  type SpaceFilters,
+} from "@/components/manage-spaces/ManageSpaceSearchBar";
+import {
+  ManageSpaceTable,
+  spaceColumns,
+} from "@/components/manage-spaces/ManageSpaceTable";
 import { DeleteConfirmDialog } from "@/components/shared/DeleteConfirmDialog";
 import { ColumnChooser } from "@/components/shared/data-table/ColumnChooser";
 import { useColumnPreferences } from "@/components/shared/data-table/use-column-preferences";
@@ -26,7 +41,10 @@ const initialFilters: SpaceFilters = {
   limit: DEFAULT_PAGE_LIMIT,
 };
 
-const toOption = ({ id, name }: { id: number | string; name: string }) => ({ id: Number(id), name });
+const toOption = ({ id, name }: { id: number | string; name: string }) => ({
+  id: Number(id),
+  name,
+});
 
 function RouteComponent() {
   const [filters, setFilters] = useState<SpaceFilters>(initialFilters);
@@ -51,13 +69,19 @@ function RouteComponent() {
   async function handleDelete() {
     const space = deleteDialog.target;
     if (!space) return;
-    const ok = await succeeded(deleteSpace.mutateAsync({ id: space.id, confirmName: space.name }));
+    const ok = await succeeded(
+      deleteSpace.mutateAsync({ id: space.id, confirmName: space.name }),
+    );
     if (ok) deleteDialog.close();
   }
 
   // contagens da página exibida
   const inactive = items.filter((space) => space.locked).length;
-  const summary = { total: items.length, inactive, active: items.length - inactive };
+  const summary = {
+    total: items.length,
+    inactive,
+    active: items.length - inactive,
+  };
 
   async function handleCreate(data: SpaceFormData) {
     const ok = await succeeded(
@@ -136,13 +160,17 @@ function RouteComponent() {
       )}
 
       <section className="container mb-8">
-        <ManageSpaceSearchBar onSearch={setFilters} onAddNewSpace={() => createDialog.open()} />
+        <ManageSpaceSearchBar
+          onSearch={setFilters}
+          onAddNewSpace={() => createDialog.open()}
+        />
       </section>
 
       <section className="container flex flex-col gap-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold">
-            {summary.total} espaço(s) exibido(s) · {summary.active} ativo(s) · {summary.inactive} inativo(s)
+            {summary.total} espaço(s) exibido(s) · {summary.active} ativo(s) ·{" "}
+            {summary.inactive} inativo(s)
           </h2>
           <ColumnChooser columns={spaceColumns} state={columns} />
         </div>

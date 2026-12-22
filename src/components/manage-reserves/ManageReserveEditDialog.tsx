@@ -10,7 +10,10 @@ import { scheduleLabel, sortSchedules } from "#/lib/queries/schedules";
 import type { ReservationStatus } from "#/lib/types/reservation-types";
 import { statusLabel } from "#/lib/utils/reservation-utils";
 import { DateRangeField } from "@/components/reserve/DateRangeField";
-import { type ReservedResource, ReserveResourcesField } from "@/components/reserve/ReserveResourcesField";
+import {
+  type ReservedResource,
+  ReserveResourcesField,
+} from "@/components/reserve/ReserveResourcesField";
 import { ReserveScheduleField } from "@/components/reserve/ReserveScheduleField";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { FormDialog } from "@/components/shared/FormDialog";
@@ -31,35 +34,65 @@ type ManageReserveEditDialogProps = {
   onSubmit: (data: ManageReserveEditData) => Promise<void>;
 };
 
-const statusOptions = (Object.keys(RESERVE_STATUS) as ReservationStatus[]).map((key) => ({
-  label: statusLabel(key),
-  value: RESERVE_STATUS[key],
-}));
+const statusOptions = (Object.keys(RESERVE_STATUS) as ReservationStatus[]).map(
+  (key) => ({
+    label: statusLabel(key),
+    value: RESERVE_STATUS[key],
+  }),
+);
 
 const formSchema = z.object({
-  range: z.custom<DateRange | undefined>().refine((range) => Boolean(range?.from), "Selecione a data da reserva."),
-  schedules: z.array(z.object({ id: z.number(), name: z.string() })).min(1, "Selecione pelo menos um horário."),
+  range: z
+    .custom<DateRange | undefined>()
+    .refine((range) => Boolean(range?.from), "Selecione a data da reserva."),
+  schedules: z
+    .array(z.object({ id: z.number(), name: z.string() }))
+    .min(1, "Selecione pelo menos um horário."),
   resources: z.array(
-    z.object({ id: z.number(), name: z.string(), quantity: z.number().int().min(1, "Quantidade mínima: 1.") }),
+    z.object({
+      id: z.number(),
+      name: z.string(),
+      quantity: z.number().int().min(1, "Quantidade mínima: 1."),
+    }),
   ),
   status: z.number(),
 });
 
 /** Recursos ativos (pendentes ou confirmados) vinculados à reserva de sala. */
-export function activeAdminLinkedResources(reserve: AdminReserve): ReservedResource[] {
+export function activeAdminLinkedResources(
+  reserve: AdminReserve,
+): ReservedResource[] {
   return reserve.resources
     .filter((resource) => isActiveReserveStatus(resource.status))
-    .map((resource) => ({ id: Number(resource.resourceId), name: resource.name, quantity: Number(resource.quantity) }));
+    .map((resource) => ({
+      id: Number(resource.resourceId),
+      name: resource.name,
+      quantity: Number(resource.quantity),
+    }));
 }
 
 /** Admin: altera dia, horários, recursos e status. Sem restrição de data mínima. O pai deve remontar (`key`) a cada abertura. */
-export function ManageReserveEditDialog({ reserve, open, onClose, onSubmit }: ManageReserveEditDialogProps) {
-  const ownScheduleIds = useMemo(() => reserve.schedules.map((schedule) => Number(schedule.id)), [reserve.schedules]);
-  const exclude = useMemo(() => ({ spaceReserveId: Number(reserve.id) }), [reserve.id]);
+export function ManageReserveEditDialog({
+  reserve,
+  open,
+  onClose,
+  onSubmit,
+}: ManageReserveEditDialogProps) {
+  const ownScheduleIds = useMemo(
+    () => reserve.schedules.map((schedule) => Number(schedule.id)),
+    [reserve.schedules],
+  );
+  const exclude = useMemo(
+    () => ({ spaceReserveId: Number(reserve.id) }),
+    [reserve.id],
+  );
 
   const form = useForm({
     defaultValues: {
-      range: { from: parseISO(reserve.dateFrom), to: parseISO(reserve.dateTo) } as DateRange | undefined,
+      range: {
+        from: parseISO(reserve.dateFrom),
+        to: parseISO(reserve.dateTo),
+      } as DateRange | undefined,
       schedules: sortSchedules(reserve.schedules).map((schedule) => ({
         id: Number(schedule.id),
         name: scheduleLabel(schedule),
@@ -104,7 +137,9 @@ export function ManageReserveEditDialog({ reserve, open, onClose, onSubmit }: Ma
             minDate={null}
             maxDays={null}
             value={field.state.value}
-            errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+            errors={
+              field.state.meta.isTouched ? field.state.meta.errors : undefined
+            }
             onChange={(range) => {
               field.handleChange(range);
               // os horários disponíveis dependem do período: limpa a seleção ao trocar
@@ -133,7 +168,11 @@ export function ManageReserveEditDialog({ reserve, open, onClose, onSubmit }: Ma
                   exclude={exclude}
                   value={field.state.value}
                   onChange={field.handleChange}
-                  errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                  errors={
+                    field.state.meta.isTouched
+                      ? field.state.meta.errors
+                      : undefined
+                  }
                 />
               )}
             </form.Field>
@@ -148,7 +187,11 @@ export function ManageReserveEditDialog({ reserve, open, onClose, onSubmit }: Ma
                   exclude={exclude}
                   value={field.state.value}
                   onChange={field.handleChange}
-                  errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                  errors={
+                    field.state.meta.isTouched
+                      ? field.state.meta.errors
+                      : undefined
+                  }
                 />
               )}
             </form.Field>

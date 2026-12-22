@@ -2,8 +2,21 @@ import { useForm } from "@tanstack/react-form";
 import z from "zod";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "../ui/field";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../ui/dialog";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "../ui/field";
 import { Input } from "../ui/input";
 
 export type ManageEditResourceData = {
@@ -26,7 +39,12 @@ const formSchema = z.object({
   enabled: z.boolean(),
 });
 
-export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: ManageEditResourceDialogProps) {
+export function ManageEditResourceDialog({
+  data,
+  isOpen,
+  onClose,
+  onSubmit,
+}: ManageEditResourceDialogProps) {
   const { name, canReserve: canReserved, enabled } = data;
   const form = useForm({
     defaultValues: {
@@ -63,7 +81,8 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
         <DialogHeader>
           <DialogTitle>Editar recurso</DialogTitle>
           <DialogDescription>
-            Por favor, preencha apenas os campos que deseja alterar para prosseguir com a edição do recurso.
+            Por favor, preencha apenas os campos que deseja alterar para
+            prosseguir com a edição do recurso.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -77,7 +96,8 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="name"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -92,7 +112,9 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
                       placeholder={`Nome atual: ${name}`}
                       autoComplete="off"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -100,7 +122,8 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="canReserve"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Reservavel</FieldLabel>
@@ -111,11 +134,19 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
                         checked={field.state.value as boolean}
                         onCheckedChange={(e) => field.setValue(e)}
                       />
-                      <FieldLabel htmlFor="canBeReserved-checkbox-basic">{field.state.value as boolean ? 'Sim' : 'Não'}</FieldLabel>
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      <FieldLabel htmlFor="canBeReserved-checkbox-basic">
+                        {(field.state.value as boolean) ? "Sim" : "Não"}
+                      </FieldLabel>
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
                     </Field>
-                    <FieldDescription>Recurso pode ser reservado.</FieldDescription>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    <FieldDescription>
+                      Recurso pode ser reservado.
+                    </FieldDescription>
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -123,7 +154,8 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
             <form.Field
               name="enabled"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Ativo</FieldLabel>
@@ -134,11 +166,19 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
                         checked={field.state.value as boolean}
                         onCheckedChange={(e) => field.setValue(e)}
                       />
-                      <FieldLabel htmlFor="enabled-checkbox-basic">{field.state.value as boolean ? 'Ativo' : 'Inativo'}</FieldLabel>
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      <FieldLabel htmlFor="enabled-checkbox-basic">
+                        {(field.state.value as boolean) ? "Ativo" : "Inativo"}
+                      </FieldLabel>
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
                     </Field>
-                    <FieldDescription>Uma trava para usar o recurso.</FieldDescription>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    <FieldDescription>
+                      Uma trava para usar o recurso.
+                    </FieldDescription>
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -147,7 +187,11 @@ export function ManageEditResourceDialog({ data, isOpen, onClose, onSubmit }: Ma
         </form>
         <DialogFooter className="flex bg-transparent border-t">
           <Field orientation="horizontal" className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => form.reset()}
+            >
               Limpar
             </Button>
             <Button type="submit" form="edit-resource-form">

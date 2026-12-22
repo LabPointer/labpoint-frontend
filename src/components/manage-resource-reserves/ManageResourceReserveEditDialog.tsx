@@ -46,9 +46,15 @@ export function ManageResourceReserveEditDialog({
 }: ManageResourceReserveEditDialogProps) {
   const total = Number(reserve.resource.quantity ?? reserve.quantity);
   const linked = reserve.spaceReserve;
-  const ownScheduleIds = useMemo(() => reserve.schedules.map((schedule) => Number(schedule.id)), [reserve.schedules]);
+  const ownScheduleIds = useMemo(
+    () => reserve.schedules.map((schedule) => Number(schedule.id)),
+    [reserve.schedules],
+  );
   const exclude = useMemo<ReserveExclusion>(
-    () => (linked ? { spaceReserveId: Number(linked.id) } : { resourceReserveId: Number(reserve.id) }),
+    () =>
+      linked
+        ? { spaceReserveId: Number(linked.id) }
+        : { resourceReserveId: Number(reserve.id) },
     [linked, reserve.id],
   );
 
@@ -57,8 +63,13 @@ export function ManageResourceReserveEditDialog({
       z.object({
         range: z
           .custom<DateRange | undefined>()
-          .refine((range) => Boolean(range?.from), "Selecione a data da reserva."),
-        schedules: z.array(z.object({ id: z.number(), name: z.string() })).min(1, "Selecione pelo menos um horário."),
+          .refine(
+            (range) => Boolean(range?.from),
+            "Selecione a data da reserva.",
+          ),
+        schedules: z
+          .array(z.object({ id: z.number(), name: z.string() }))
+          .min(1, "Selecione pelo menos um horário."),
         quantity: z
           .number({ error: "Informe a quantidade." })
           .int("A quantidade deve ser um número inteiro.")
@@ -71,7 +82,10 @@ export function ManageResourceReserveEditDialog({
 
   const form = useForm({
     defaultValues: {
-      range: { from: parseISO(reserve.dateFrom), to: parseISO(reserve.dateTo) } as DateRange | undefined,
+      range: {
+        from: parseISO(reserve.dateFrom),
+        to: parseISO(reserve.dateTo),
+      } as DateRange | undefined,
       schedules: sortSchedules(reserve.schedules).map((schedule) => ({
         id: Number(schedule.id),
         name: scheduleLabel(schedule),
@@ -105,8 +119,9 @@ export function ManageResourceReserveEditDialog({
         linked ? (
           <Alert>
             <AlertDescription>
-              Reserva feita junto com a sala <strong>{linked.spaceName}</strong>. Mudar o período ou os horários altera
-              também a reserva da sala. O status muda só o recurso.
+              Reserva feita junto com a sala <strong>{linked.spaceName}</strong>
+              . Mudar o período ou os horários altera também a reserva da sala.
+              O status muda só o recurso.
             </AlertDescription>
           </Alert>
         ) : undefined
@@ -126,7 +141,9 @@ export function ManageResourceReserveEditDialog({
             minDate={null}
             maxDays={null}
             value={field.state.value}
-            errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+            errors={
+              field.state.meta.isTouched ? field.state.meta.errors : undefined
+            }
             onChange={(range) => {
               field.handleChange(range);
               form.setFieldValue("schedules", []);
@@ -137,10 +154,13 @@ export function ManageResourceReserveEditDialog({
 
       <form.Field name="quantity">
         {(field) => {
-          const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
           return (
             <Field data-invalid={isInvalid}>
-              <FieldLabel htmlFor="manage-resource-reserve-quantity">Quantidade</FieldLabel>
+              <FieldLabel htmlFor="manage-resource-reserve-quantity">
+                Quantidade
+              </FieldLabel>
               <Input
                 id="manage-resource-reserve-quantity"
                 type="number"
@@ -149,7 +169,9 @@ export function ManageResourceReserveEditDialog({
                 max={total}
                 value={Number.isNaN(field.state.value) ? "" : field.state.value}
                 onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.valueAsNumber)}
+                onChange={(event) =>
+                  field.handleChange(event.target.valueAsNumber)
+                }
                 aria-invalid={isInvalid}
               />
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -158,7 +180,12 @@ export function ManageResourceReserveEditDialog({
         }}
       </form.Field>
 
-      <form.Subscribe selector={(state) => ({ range: state.values.range, quantity: state.values.quantity })}>
+      <form.Subscribe
+        selector={(state) => ({
+          range: state.values.range,
+          quantity: state.values.quantity,
+        })}
+      >
         {({ range, quantity }) => (
           <form.Field name="schedules">
             {(field) => (
@@ -170,13 +197,18 @@ export function ManageResourceReserveEditDialog({
                 resources={[
                   {
                     id: Number(reserve.resource.id),
-                    quantity: Number.isInteger(quantity) && quantity > 0 ? quantity : 1,
+                    quantity:
+                      Number.isInteger(quantity) && quantity > 0 ? quantity : 1,
                   },
                 ]}
                 exclude={exclude}
                 value={field.state.value}
                 onChange={field.handleChange}
-                errors={field.state.meta.isTouched ? field.state.meta.errors : undefined}
+                errors={
+                  field.state.meta.isTouched
+                    ? field.state.meta.errors
+                    : undefined
+                }
               />
             )}
           </form.Field>

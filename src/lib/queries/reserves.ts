@@ -1,5 +1,18 @@
-import { keepPreviousData, type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { addDays, endOfMonth, format, parseISO, startOfMonth, startOfToday } from "date-fns";
+import {
+  keepPreviousData,
+  type QueryClient,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import {
+  addDays,
+  endOfMonth,
+  format,
+  parseISO,
+  startOfMonth,
+  startOfToday,
+} from "date-fns";
 import { useCallback } from "react";
 import type { ReservationStatus } from "#/lib/types/reservation-types";
 import type { components } from "#/lib/utils/api";
@@ -21,7 +34,9 @@ export const RESERVE_STATUS: Record<ReservationStatus, number> = {
 };
 
 export function statusFromNumber(status: number | string): ReservationStatus {
-  const entry = Object.entries(RESERVE_STATUS).find(([, value]) => value === Number(status));
+  const entry = Object.entries(RESERVE_STATUS).find(
+    ([, value]) => value === Number(status),
+  );
   return (entry?.[0] as ReservationStatus | undefined) ?? "BOOKING";
 }
 
@@ -31,7 +46,10 @@ export type ReserveTab = "next" | "concluded" | "canceled";
  * Próximas = ainda não terminaram; Concluídas = já terminaram;
  * Canceladas = status que não estão mais ativos (cancelada, recusada ou bloqueada).
  */
-export function reserveTab(reserve: Reserve, today = startOfToday()): ReserveTab {
+export function reserveTab(
+  reserve: Reserve,
+  today = startOfToday(),
+): ReserveTab {
   const status = statusFromNumber(reserve.status);
   if (status === "CANCELED" || status === "REJECTED") return "canceled";
   return parseISO(reserve.dateTo) < today ? "concluded" : "next";
@@ -49,11 +67,30 @@ export const toApiDate = (date: Date) => format(date, "yyyy-MM-dd");
 
 export const reserveKeys = {
   all: ["reserves"] as const,
-  month: (year: number, month: number) => [...reserveKeys.all, "month", year, month] as const,
-  range: (startAt: string, endAt: string, status: number | undefined, spaceIds?: number[]) =>
-    [...reserveKeys.all, "range", startAt, endAt, status, spaceIds?.length ? spaceIds : undefined] as const,
+  month: (year: number, month: number) =>
+    [...reserveKeys.all, "month", year, month] as const,
+  range: (
+    startAt: string,
+    endAt: string,
+    status: number | undefined,
+    spaceIds?: number[],
+  ) =>
+    [
+      ...reserveKeys.all,
+      "range",
+      startAt,
+      endAt,
+      status,
+      spaceIds?.length ? spaceIds : undefined,
+    ] as const,
   existingSchedules: (spaceId: number, startAt: string, endAt: string) =>
-    [...reserveKeys.all, "existing-schedules", spaceId, startAt, endAt] as const,
+    [
+      ...reserveKeys.all,
+      "existing-schedules",
+      spaceId,
+      startAt,
+      endAt,
+    ] as const,
 };
 
 /** Reservas mais longas que isso podem ficar de fora da janela do mês (a UI limita a reserva a 30 dias). */
@@ -65,7 +102,13 @@ const MAX_RESERVE_DAYS = 30;
  * O backend filtra por CONTENÇÃO (`DateFrom >= StartAt && DateTo <= EndAt`), então uma reserva que cruza a virada
  * do mês não apareceria em nenhuma das duas consultas. Pedimos uma janela maior e filtramos a sobreposição aqui.
  */
-export function useMonthReserves({ year, month }: { year: number; month: number }) {
+export function useMonthReserves({
+  year,
+  month,
+}: {
+  year: number;
+  month: number;
+}) {
   const first = startOfMonth(new Date(year, month, 1));
   const last = endOfMonth(first);
   const startAt = toApiDate(addDays(first, -MAX_RESERVE_DAYS));
@@ -74,7 +117,11 @@ export function useMonthReserves({ year, month }: { year: number; month: number 
   const monthEnd = toApiDate(last);
 
   const select = useCallback(
-    (reserves: Reserve[]) => reserves.filter((reserve) => reserve.dateFrom <= monthEnd && reserve.dateTo >= monthStart),
+    (reserves: Reserve[]) =>
+      reserves.filter(
+        (reserve) =>
+          reserve.dateFrom <= monthEnd && reserve.dateTo >= monthStart,
+      ),
     [monthStart, monthEnd],
   );
 
@@ -84,7 +131,10 @@ export function useMonthReserves({ year, month }: { year: number; month: number 
       // O api.ts tipa o 200 de GET /space-reserve como SpaceResponseDTO[] (anotação errada no controller),
       // mas o corpo real é SpaceReserveResponseDTO[].
       unwrapList(
-        await api.GET("/space-reserve", { params: { query: { StartAt: startAt, EndAt: endAt } }, signal }),
+        await api.GET("/space-reserve", {
+          params: { query: { StartAt: startAt, EndAt: endAt } },
+          signal,
+        }),
         "Erro ao buscar reservas.",
       ) as unknown as Reserve[],
     select,
@@ -112,7 +162,10 @@ export function useRangeReserves({
   const windowEnd = toApiDate(addDays(parseISO(endAt), MAX_RESERVE_DAYS));
 
   const select = useCallback(
-    (reserves: Reserve[]) => reserves.filter((reserve) => reserve.dateFrom <= endAt && reserve.dateTo >= startAt),
+    (reserves: Reserve[]) =>
+      reserves.filter(
+        (reserve) => reserve.dateFrom <= endAt && reserve.dateTo >= startAt,
+      ),
     [startAt, endAt],
   );
 
@@ -142,7 +195,10 @@ export function useRangeReserves({
  * Horários já ocupados do espaço no período (`to` ausente = um único dia).
  * Sem `spaceId` (reserva só de recurso) não consulta nada.
  */
-export function useExistingSchedules(spaceId: number | undefined, range: { from?: Date; to?: Date } | undefined) {
+export function useExistingSchedules(
+  spaceId: number | undefined,
+  range: { from?: Date; to?: Date } | undefined,
+) {
   const from = range?.from;
   const startAt = from ? toApiDate(from) : "";
   const endAt = from ? toApiDate(range?.to ?? from) : "";
@@ -152,7 +208,10 @@ export function useExistingSchedules(spaceId: number | undefined, range: { from?
     queryFn: async ({ signal }): Promise<Schedule[]> =>
       unwrapList(
         await api.GET("/space-reserve/existing-schedules/{spaceId}", {
-          params: { path: { spaceId: spaceId ?? 0 }, query: { StartAt: startAt, EndAt: endAt } },
+          params: {
+            path: { spaceId: spaceId ?? 0 },
+            query: { StartAt: startAt, EndAt: endAt },
+          },
           signal,
         }),
         "Erro ao buscar horários ocupados.",
@@ -171,7 +230,13 @@ export function useCreateReserve() {
     }: {
       spaceId: number;
       body: components["schemas"]["SpaceReserveCreateRequestDTO"];
-    }) => assertOk(await api.POST("/space-reserve/create/{spaceId}", { params: { path: { spaceId } }, body })),
+    }) =>
+      assertOk(
+        await api.POST("/space-reserve/create/{spaceId}", {
+          params: { path: { spaceId } },
+          body,
+        }),
+      ),
     onSuccess: () => {
       notifySuccess("Reserva criada com sucesso!");
       return invalidateReservations(queryClient);
@@ -190,7 +255,13 @@ export function useEditReserve() {
     }: {
       reserveId: number;
       body: components["schemas"]["SpaceReserveEditRequestDTO"];
-    }) => assertOk(await api.PATCH("/space-reserve/edit/{reserveId}", { params: { path: { reserveId } }, body })),
+    }) =>
+      assertOk(
+        await api.PATCH("/space-reserve/edit/{reserveId}", {
+          params: { path: { reserveId } },
+          body,
+        }),
+      ),
     onSuccess: () => {
       notifySuccess("Reserva atualizada com sucesso!");
       return invalidateReservations(queryClient);
@@ -204,7 +275,11 @@ export function useCancelReserve() {
 
   return useMutation({
     mutationFn: async (id: number) =>
-      assertOk(await api.DELETE("/space-reserve/cancel/{id}", { params: { path: { id } } })),
+      assertOk(
+        await api.DELETE("/space-reserve/cancel/{id}", {
+          params: { path: { id } },
+        }),
+      ),
     onSuccess: () => {
       notifySuccess("Reserva cancelada com sucesso!");
       return invalidateReservations(queryClient);

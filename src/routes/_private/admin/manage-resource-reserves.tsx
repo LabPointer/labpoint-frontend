@@ -33,7 +33,9 @@ import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { ResultsHeader } from "@/components/shared/ResultsHeader";
 import { exportReservesUsagePdf } from "@/components/usage/export-usage-reports";
 
-export const Route = createFileRoute("/_private/admin/manage-resource-reserves")({
+export const Route = createFileRoute(
+  "/_private/admin/manage-resource-reserves",
+)({
   component: RouteComponent,
 });
 
@@ -45,7 +47,10 @@ function RouteComponent() {
   const selection = useRowSelection<AdminResourceReserve>(reserveKey);
   const clearSelection = selection.clear;
   const [isExporting, setIsExporting] = useState(false);
-  const columns = useColumnPreferences("manage-resource-reserves", resourceReserveColumns);
+  const columns = useColumnPreferences(
+    "manage-resource-reserves",
+    resourceReserveColumns,
+  );
   // A barra de pesquisa emite os filtros iniciais (mês atual) na montagem; a query só roda depois disso.
   const [filters, setFilters] = useState<ResourceReserveFilters | null>(null);
   const pagination = usePagination(filters);
@@ -64,7 +69,9 @@ function RouteComponent() {
         id: Number(r.id),
         title: `${r.resource.name} × ${r.quantity}`,
         subtitle: `${r.account.username} (${r.account.registration}) · ${
-          r.dateFrom === r.dateTo ? formatDay(r.dateFrom) : `${formatDay(r.dateFrom)} a ${formatDay(r.dateTo)}`
+          r.dateFrom === r.dateTo
+            ? formatDay(r.dateFrom)
+            : `${formatDay(r.dateFrom)} a ${formatDay(r.dateTo)}`
         }`,
       })),
     );
@@ -95,14 +102,25 @@ function RouteComponent() {
 
     const startAt = toApiDate(data.range.from);
     const endAt = toApiDate(data.range.to ?? data.range.from);
-    const scheduleIds = data.schedules.map((schedule) => schedule.id).sort((a, b) => a - b);
-    const currentScheduleIds = reserve.schedules.map((schedule) => Number(schedule.id)).sort((a, b) => a - b);
-    const datesChanged = startAt !== reserve.dateFrom || endAt !== reserve.dateTo;
-    const schedulesChanged = scheduleIds.join(",") !== currentScheduleIds.join(",");
+    const scheduleIds = data.schedules
+      .map((schedule) => schedule.id)
+      .sort((a, b) => a - b);
+    const currentScheduleIds = reserve.schedules
+      .map((schedule) => Number(schedule.id))
+      .sort((a, b) => a - b);
+    const datesChanged =
+      startAt !== reserve.dateFrom || endAt !== reserve.dateTo;
+    const schedulesChanged =
+      scheduleIds.join(",") !== currentScheduleIds.join(",");
     const quantityChanged = data.quantity !== Number(reserve.quantity);
     const statusChanged = data.status !== Number(reserve.status);
 
-    if (!datesChanged && !schedulesChanged && !quantityChanged && !statusChanged) {
+    if (
+      !datesChanged &&
+      !schedulesChanged &&
+      !quantityChanged &&
+      !statusChanged
+    ) {
       editDialog.close();
       return;
     }
@@ -126,7 +144,8 @@ function RouteComponent() {
     const reserve = cancelDialog.target;
     if (!reserve) return;
 
-    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id)))) cancelDialog.close();
+    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id))))
+      cancelDialog.close();
   }
 
   return (

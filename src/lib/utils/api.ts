@@ -4,4617 +4,4617 @@
  */
 
 export interface paths {
-    "/api/account/@me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Informação da conta
-         * @description Retorna informações do usuário autenticado, incluindo ID, matrícula, nome de usuário, e-mail e cargo.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AccountResponseDTO"];
-                        "application/json": components["schemas"]["AccountResponseDTO"];
-                        "text/json": components["schemas"]["AccountResponseDTO"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+  "/api/account/@me": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/account/edit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Informação da conta
+     * @description Retorna informações do usuário autenticado, incluindo ID, matrícula, nome de usuário, e-mail e cargo.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["AccountResponseDTO"];
+            "application/json": components["schemas"]["AccountResponseDTO"];
+            "text/json": components["schemas"]["AccountResponseDTO"];
+          };
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar conta
-         * @description Edita a conta do usuário autenticado: nome de usuário e/ou matéria associada (campos nulos são ignorados).
-         *     Regrava o cookie auth-info com os dados atualizados e devolve a conta.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AccountEditRequestDTO"];
-                    "text/json": components["schemas"]["AccountEditRequestDTO"];
-                    "application/*+json": components["schemas"]["AccountEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AccountResponseDTO"];
-                        "application/json": components["schemas"]["AccountResponseDTO"];
-                        "text/json": components["schemas"]["AccountResponseDTO"];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Conflict */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
         };
-        trace?: never;
+      };
     };
-    "/api/account/admin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Admin: listar usuarios
-         * @description Lista todos os usuários cadastrados no sistema.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    SearchQuery?: string;
-                    Role?: components["schemas"]["EAccountRole"];
-                    Limit?: number | string;
-                    Offset?: number | string;
-                    SubjectId?: number | string;
-                    Enabled?: boolean;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AccountResponseDTO"][];
-                        "application/json": components["schemas"]["AccountResponseDTO"][];
-                        "text/json": components["schemas"]["AccountResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/account/edit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/account/admin/edit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar conta
+     * @description Edita a conta do usuário autenticado: nome de usuário e/ou matéria associada (campos nulos são ignorados).
+     *     Regrava o cookie auth-info com os dados atualizados e devolve a conta.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AccountEditRequestDTO"];
+          "text/json": components["schemas"]["AccountEditRequestDTO"];
+          "application/*+json": components["schemas"]["AccountEditRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Admin: editar usuário
-         * @description Somente o Root altera cargos. Ativar/desativar a conta exige cargo superior ao do usuário alvo
-         *     (ordem crescente: User, Admin, Root).
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminAccountEditRequestDTO"];
-                    "text/json": components["schemas"]["AdminAccountEditRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminAccountEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Conflict */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["AccountResponseDTO"];
+            "application/json": components["schemas"]["AccountResponseDTO"];
+            "text/json": components["schemas"]["AccountResponseDTO"];
+          };
         };
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/account/admin/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Admin: excluir usuário permanentemente
-         * @description Exclui a conta de vez, junto com as reservas e o histórico de uso dela. Exige cargo estritamente superior ao do
-         *     usuário alvo e digitar o nome de usuário para confirmar. Liberações de calendário feitas pela conta passam
-         *     para quem excluiu.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminAccountDeleteRequestDTO"];
-                    "text/json": components["schemas"]["AdminAccountDeleteRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminAccountDeleteRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    trace?: never;
+  };
+  "/api/account/admin": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/auth/sign-up": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Admin: listar usuarios
+     * @description Lista todos os usuários cadastrados no sistema.
+     */
+    get: {
+      parameters: {
+        query?: {
+          SearchQuery?: string;
+          Role?: components["schemas"]["EAccountRole"];
+          Limit?: number | string;
+          Offset?: number | string;
+          SubjectId?: number | string;
+          Enabled?: boolean;
         };
-        get?: never;
-        put?: never;
-        /**
-         * Registrar
-         * @description Registra um novo usuário com a role "User" e envia um e-mail de confirmação.
-         *     Apenas um Admin/Root autenticado pode definir outra role através do campo "role".
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SignUpRequestDTO"];
-                    "text/json": components["schemas"]["SignUpRequestDTO"];
-                    "application/*+json": components["schemas"]["SignUpRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["AccountResponseDTO"][];
+            "application/json": components["schemas"]["AccountResponseDTO"][];
+            "text/json": components["schemas"]["AccountResponseDTO"][];
+          };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/auth/confirm-email": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Confirmar e-mail
-         * @description Rota aberta pelo link enviado por e-mail após o cadastro.
-         */
-        get: operations["ConfirmEmail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/account/admin/edit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/auth/resend-confirmation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Admin: editar usuário
+     * @description Somente o Root altera cargos. Ativar/desativar a conta exige cargo superior ao do usuário alvo
+     *     (ordem crescente: User, Admin, Root).
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminAccountEditRequestDTO"];
+          "text/json": components["schemas"]["AdminAccountEditRequestDTO"];
+          "application/*+json": components["schemas"]["AdminAccountEditRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        /**
-         * Reenviar confirmação de e-mail
-         * @description Responde sempre 202, exista a conta ou não, para não revelar quais e-mails estão cadastrados.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["EmailRequestDTO"];
-                    "text/json": components["schemas"]["EmailRequestDTO"];
-                    "application/*+json": components["schemas"]["EmailRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Accepted */
-                202: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/auth/sign-in": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Entrar
-         * @description Autentica por matrícula e senha, grava o cookie de sessão e devolve um bearer token ML-DSA-65.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SignInRequestDTO"];
-                    "text/json": components["schemas"]["SignInRequestDTO"];
-                    "application/*+json": components["schemas"]["SignInRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["SignInResponseDTO"];
-                        "application/json": components["schemas"]["SignInResponseDTO"];
-                        "text/json": components["schemas"]["SignInResponseDTO"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    trace?: never;
+  };
+  "/api/account/admin/delete": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/auth/sign-out": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Admin: excluir usuário permanentemente
+     * @description Exclui a conta de vez, junto com as reservas e o histórico de uso dela. Exige cargo estritamente superior ao do
+     *     usuário alvo e digitar o nome de usuário para confirmar. Liberações de calendário feitas pela conta passam
+     *     para quem excluiu.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminAccountDeleteRequestDTO"];
+          "text/json": components["schemas"]["AdminAccountDeleteRequestDTO"];
+          "application/*+json": components["schemas"]["AdminAccountDeleteRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        /**
-         * Sair
-         * @description Remove o cookie de sessão.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/auth/forgot-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Solicitar redefinição de senha
-         * @description Envia um e-mail com o link para o front-end. Responde sempre 202, exista a conta ou não.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["EmailRequestDTO"];
-                    "text/json": components["schemas"]["EmailRequestDTO"];
-                    "application/*+json": components["schemas"]["EmailRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Accepted */
-                202: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/sign-up": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/auth/reset-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Registrar
+     * @description Registra um novo usuário com a role "User" e envia um e-mail de confirmação.
+     *     Apenas um Admin/Root autenticado pode definir outra role através do campo "role".
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SignUpRequestDTO"];
+          "text/json": components["schemas"]["SignUpRequestDTO"];
+          "application/*+json": components["schemas"]["SignUpRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        /**
-         * Redefinir senha
-         * @description Troca a senha usando o token recebido por e-mail.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ResetPasswordRequestDTO"];
-                    "text/json": components["schemas"]["ResetPasswordRequestDTO"];
-                    "application/*+json": components["schemas"]["ResetPasswordRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/calendar/days": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dias do calendário
-         * @description Situação de cada dia do período (no máximo 400 dias): fim de semana, feriados, liberado pela coordenação e
-         *     bloqueado para reservas. Fins de semana e feriados ficam bloqueados até um admin liberar a data.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["CalendarDayResponseDTO"][];
-                        "application/json": components["schemas"]["CalendarDayResponseDTO"][];
-                        "text/json": components["schemas"]["CalendarDayResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/confirm-email": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/calendar/admin/release": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Liberar datas
-         * @description Libera fins de semana e feriados para reservas. Datas já liberadas são ignoradas.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ReleaseDatesRequestDTO"];
-                    "text/json": components["schemas"]["ReleaseDatesRequestDTO"];
-                    "application/*+json": components["schemas"]["ReleaseDatesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /**
+     * Confirmar e-mail
+     * @description Rota aberta pelo link enviado por e-mail após o cadastro.
+     */
+    get: operations["ConfirmEmail"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/resend-confirmation": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/calendar/admin/affected": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Reenviar confirmação de e-mail
+     * @description Responde sempre 202, exista a conta ou não, para não revelar quais e-mails estão cadastrados.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["EmailRequestDTO"];
+          "text/json": components["schemas"]["EmailRequestDTO"];
+          "application/*+json": components["schemas"]["EmailRequestDTO"];
         };
-        /**
-         * Reservas afetadas
-         * @description Quantas reservas ativas (de sala e de recurso avulsa) usam a data, para decidir entre manter e cancelar
-         *     antes de bloquear o dia de novo.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    date?: string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AffectedReservesResponseDTO"];
-                        "application/json": components["schemas"]["AffectedReservesResponseDTO"];
-                        "text/json": components["schemas"]["AffectedReservesResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description Accepted */
+        202: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
     };
-    "/api/calendar/admin/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Bloquear data de novo
-         * @description Remove a liberação. Com "keepReserves", as reservas já feitas continuam usando o dia; sem, o dia sai delas e
-         *     as que ficam sem nenhum outro dia são canceladas.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["RevokeDateRequestDTO"];
-                    "text/json": components["schemas"]["RevokeDateRequestDTO"];
-                    "application/*+json": components["schemas"]["RevokeDateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/sign-in": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/calendar/admin/holiday": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Entrar
+     * @description Autentica por matrícula e senha, grava o cookie de sessão e devolve um bearer token ML-DSA-65.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SignInRequestDTO"];
+          "text/json": components["schemas"]["SignInRequestDTO"];
+          "application/*+json": components["schemas"]["SignInRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        /**
-         * Cadastrar feriado extra
-         * @description Feriado que não vem da lista nacional, estadual ou municipal (recesso, ponte, feriado decretado).
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["HolidayCreateRequestDTO"];
-                    "text/json": components["schemas"]["HolidayCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["HolidayCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["SignInResponseDTO"];
+            "application/json": components["schemas"]["SignInResponseDTO"];
+            "text/json": components["schemas"]["SignInResponseDTO"];
+          };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/calendar/admin/holiday/{holidayId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Remover feriado extra
-         * @description Só feriados cadastrados pela coordenação podem ser removidos.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    holidayId: number;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/sign-out": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/report": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Sair
+     * @description Remove o cookie de sessão.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        /**
-         * Relatório de um período de meses
-         * @description Retorna o relatório de ocupação e ociosidade de um mês ou de uma sequência de meses já encerrados
-         *     (do mês anterior ao atual para trás). Informe `FromYear`/`FromMonth` e, para mais de um mês,
-         *     também `ToYear`/`ToMonth`; sem o fim, o período é só o mês inicial.
-         *     Reservas canceladas, recusadas e bloqueadas não entram. Reservas pendentes cuja data de início já passou
-         *     contam como ausentes; pendentes que ainda não chegaram ao dia da reserva ficam de fora.
-         *     Quando há empate nos rankings (espaços ou usuários), todos os empatados são retornados.
-         *     O resultado é gravado na primeira consulta de cada período; use `Refresh=true` para recalcular.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    FromYear?: number | string;
-                    FromMonth?: number | string;
-                    ToYear?: number | string;
-                    ToMonth?: number | string;
-                    Refresh?: boolean;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ReportResponseDTO"];
-                        "application/json": components["schemas"]["ReportResponseDTO"];
-                        "text/json": components["schemas"]["ReportResponseDTO"];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
     };
-    "/api/report/resources": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Relatório de recursos de um período de meses
-         * @description Utilização e ociosidade dos recursos reserváveis, com as mesmas regras do relatório de salas (meses encerrados,
-         *     pendentes já iniciadas contam como ausentes, empates retornam todos, cache por período com `Refresh`).
-         *     A taxa de utilização considera a quantidade: unidades reservadas x horários x dias sobre
-         *     unidades x horários por dia x dias do período.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    FromYear?: number | string;
-                    FromMonth?: number | string;
-                    ToYear?: number | string;
-                    ToMonth?: number | string;
-                    Refresh?: boolean;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ResourceReportResponseDTO"];
-                        "application/json": components["schemas"]["ResourceReportResponseDTO"];
-                        "text/json": components["schemas"]["ResourceReportResponseDTO"];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/forgot-password": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/usage/token/{token}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Solicitar redefinição de senha
+     * @description Envia um e-mail com o link para o front-end. Responde sempre 202, exista a conta ou não.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["EmailRequestDTO"];
+          "text/json": components["schemas"]["EmailRequestDTO"];
+          "application/*+json": components["schemas"]["EmailRequestDTO"];
         };
-        /**
-         * Sessão aberta por um link do e-mail
-         * @description Dados da reserva no turno, relatório preenchido até agora e a etapa (check-in ou check-out) do link.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    token: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["UsageTokenResponseDTO"];
-                        "application/json": components["schemas"]["UsageTokenResponseDTO"];
-                        "text/json": components["schemas"]["UsageTokenResponseDTO"];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description Accepted */
+        202: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/usage/token/{token}/check-in": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Check-in pelo link do e-mail
-         * @description Exige ao menos o primeiro horário do turno. `RepeatForAll` copia a primeira linha para todos.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    token: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/auth/reset-password": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/usage/token/{token}/check-out": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Redefinir senha
+     * @description Troca a senha usando o token recebido por e-mail.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ResetPasswordRequestDTO"];
+          "text/json": components["schemas"]["ResetPasswordRequestDTO"];
+          "application/*+json": components["schemas"]["ResetPasswordRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        /**
-         * Check-out pelo link do e-mail
-         * @description Todos os horários do turno precisam terminar com entrada e saída preenchidas.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    token: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/usage/mine": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Minhas sessões de uso
-         * @description Mais recentes primeiro. Retorna até `Limit + 1` itens: o extra indica que há próxima página.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                    Statuses?: components["schemas"]["EUsageStatus"][];
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
-                        "application/json": components["schemas"]["UsageSessionResponseDTO"][];
-                        "text/json": components["schemas"]["UsageSessionResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/calendar/days": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/usage/{usageId}/check-in": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Dias do calendário
+     * @description Situação de cada dia do período (no máximo 400 dias): fim de semana, feriados, liberado pela coordenação e
+     *     bloqueado para reservas. Fins de semana e feriados ficam bloqueados até um admin liberar a data.
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
         };
-        get?: never;
-        put?: never;
-        /** Check-in de uma sessão própria */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    usageId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["CalendarDayResponseDTO"][];
+            "application/json": components["schemas"]["CalendarDayResponseDTO"][];
+            "text/json": components["schemas"]["CalendarDayResponseDTO"][];
+          };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/usage/{usageId}/entries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * Preencher o relatório de uma sessão própria
-         * @description Só entre o check-in e o check-out. Grava apenas os horários enviados.
-         */
-        put: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    usageId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/calendar/admin/release": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/usage/{usageId}/check-out": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Liberar datas
+     * @description Libera fins de semana e feriados para reservas. Datas já liberadas são ignoradas.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ReleaseDatesRequestDTO"];
+          "text/json": components["schemas"]["ReleaseDatesRequestDTO"];
+          "application/*+json": components["schemas"]["ReleaseDatesRequestDTO"];
         };
-        get?: never;
-        put?: never;
-        /** Check-out de uma sessão própria */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    usageId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/usage/reserve/space/{spaceReserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Sessões de uso de uma reserva de sala
-         * @description Dono da reserva ou Admin/Root. Lista vazia quando ainda não há sessões.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    spaceReserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
-                        "application/json": components["schemas"]["UsageSessionResponseDTO"][];
-                        "text/json": components["schemas"]["UsageSessionResponseDTO"][];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/calendar/admin/affected": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/usage/reserve/resource/{resourceReserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Reservas afetadas
+     * @description Quantas reservas ativas (de sala e de recurso avulsa) usam a data, para decidir entre manter e cancelar
+     *     antes de bloquear o dia de novo.
+     */
+    get: {
+      parameters: {
+        query?: {
+          date?: string;
         };
-        /**
-         * Sessões de uso de uma reserva de recurso
-         * @description Reserva vinculada devolve as sessões da sala. Dono da reserva ou Admin/Root.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    resourceReserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
-                        "application/json": components["schemas"]["UsageSessionResponseDTO"][];
-                        "text/json": components["schemas"]["UsageSessionResponseDTO"][];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["AffectedReservesResponseDTO"];
+            "application/json": components["schemas"]["AffectedReservesResponseDTO"];
+            "text/json": components["schemas"]["AffectedReservesResponseDTO"];
+          };
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
     };
-    "/api/usage/admin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Admin: listar sessões de uso
-         * @description Sessões dos outros usuários no período. Retorna até `Limit + 1` itens.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                    Statuses?: components["schemas"]["EUsageStatus"][];
-                    SpaceIds?: (number | string)[];
-                    AccountIds?: string[];
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
-                        "application/json": components["schemas"]["UsageSessionResponseDTO"][];
-                        "text/json": components["schemas"]["UsageSessionResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/calendar/admin/revoke": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/usage/admin/{usageId}/entries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Bloquear data de novo
+     * @description Remove a liberação. Com "keepReserves", as reservas já feitas continuam usando o dia; sem, o dia sai delas e
+     *     as que ficam sem nenhum outro dia são canceladas.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["RevokeDateRequestDTO"];
+          "text/json": components["schemas"]["RevokeDateRequestDTO"];
+          "application/*+json": components["schemas"]["RevokeDateRequestDTO"];
         };
-        get?: never;
-        /**
-         * Admin: editar o relatório de uma sessão
-         * @description Qualquer sessão com check-in, inclusive já encerrada.
-         */
-        put: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    usageId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/usage/admin/{usageId}/check-out": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Admin: fechar o check-out de uma sessão
-         * @description Para sessões em uso ou com o prazo de check-out vencido. Registra quem fechou.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    usageId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "text/json": components["schemas"]["UsageEntriesRequestDTO"];
-                    "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/calendar/admin/holiday": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/resource": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Cadastrar feriado extra
+     * @description Feriado que não vem da lista nacional, estadual ou municipal (recesso, ponte, feriado decretado).
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["HolidayCreateRequestDTO"];
+          "text/json": components["schemas"]["HolidayCreateRequestDTO"];
+          "application/*+json": components["schemas"]["HolidayCreateRequestDTO"];
         };
-        /**
-         * Listar todos os recursos
-         * @description Lista todas os recursos cadastradas
-         */
-        get: {
-            parameters: {
-                query?: {
-                    Name?: string;
-                    Enabled?: boolean;
-                    Limit?: number | string;
-                    Offset?: number | string;
-                    SearchQuery?: string;
-                    Reservable?: boolean;
-                    StartAt?: string;
-                    EndAt?: string;
-                    ScheduleIds?: (number | string)[];
-                    MinQuantity?: number | string;
-                    ExcludeSpaceReserveId?: number | string;
-                    ExcludeResourceReserveId?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ResourceResponseDTO"][];
-                        "application/json": components["schemas"]["ResourceResponseDTO"][];
-                        "text/json": components["schemas"]["ResourceResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/resource/admin/create": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Criar recurso
-         * @description Cria um novo recurso. Apenas usuários com permissões adequadas podem criar recursos.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ResourceCreateRequestDTO"];
-                    "text/json": components["schemas"]["ResourceCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["ResourceCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/calendar/admin/holiday/{holidayId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/resource/admin/edit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Remover feriado extra
+     * @description Só feriados cadastrados pela coordenação podem ser removidos.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          holidayId: number;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar recurso
-         * @description Edita um recurso existente. Apenas usuários com permissões adequadas podem editar recursos.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ResourceEditRequestDTO"];
-                    "text/json": components["schemas"]["ResourceEditRequestDTO"];
-                    "application/*+json": components["schemas"]["ResourceEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/resource/admin/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Excluir recurso permanentemente
-         * @description Exclui o recurso de vez, junto com as reservas dele e o histórico de uso. Exige digitar o nome do recurso.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "text/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/report": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/resource-reserve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Relatório de um período de meses
+     * @description Retorna o relatório de ocupação e ociosidade de um mês ou de uma sequência de meses já encerrados
+     *     (do mês anterior ao atual para trás). Informe `FromYear`/`FromMonth` e, para mais de um mês,
+     *     também `ToYear`/`ToMonth`; sem o fim, o período é só o mês inicial.
+     *     Reservas canceladas, recusadas e bloqueadas não entram. Reservas pendentes cuja data de início já passou
+     *     contam como ausentes; pendentes que ainda não chegaram ao dia da reserva ficam de fora.
+     *     Quando há empate nos rankings (espaços ou usuários), todos os empatados são retornados.
+     *     O resultado é gravado na primeira consulta de cada período; use `Refresh=true` para recalcular.
+     */
+    get: {
+      parameters: {
+        query?: {
+          FromYear?: number | string;
+          FromMonth?: number | string;
+          ToYear?: number | string;
+          ToMonth?: number | string;
+          Refresh?: boolean;
         };
-        /**
-         * Listar minhas reservas de recurso
-         * @description Reservas de recurso do usuário autenticado (avulsas e vinculadas a uma sala). As datas filtram por
-         *     sobreposição com o período. Retorna até `Limit + 1` itens: o extra indica que há próxima página.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    SearchQuery?: string;
-                    StartAt?: string;
-                    EndAt?: string;
-                    ScheduleIds?: (number | string)[];
-                    Status?: components["schemas"]["EReserveStatus"];
-                    Standalone?: boolean;
-                    ResourceIds?: (number | string)[];
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ResourceReserveResponseDTO"][];
-                        "application/json": components["schemas"]["ResourceReserveResponseDTO"][];
-                        "text/json": components["schemas"]["ResourceReserveResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ReportResponseDTO"];
+            "application/json": components["schemas"]["ReportResponseDTO"];
+            "text/json": components["schemas"]["ReportResponseDTO"];
+          };
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/resource-reserve/availability/{resourceId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Disponibilidade de um recurso por horário
-         * @description Para cada horário ativo, a menor quantidade de unidades livres do recurso no período.
-         *     Na edição, informe a própria reserva em `ExcludeSpaceReserveId` ou `ExcludeResourceReserveId`
-         *     para que as unidades dela não contem como ocupadas.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                    ExcludeSpaceReserveId?: number | string;
-                    ExcludeResourceReserveId?: number | string;
-                };
-                header?: never;
-                path: {
-                    resourceId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ResourceScheduleAvailabilityDTO"][];
-                        "application/json": components["schemas"]["ResourceScheduleAvailabilityDTO"][];
-                        "text/json": components["schemas"]["ResourceScheduleAvailabilityDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/report/resources": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/resource-reserve/create/{resourceId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Relatório de recursos de um período de meses
+     * @description Utilização e ociosidade dos recursos reserváveis, com as mesmas regras do relatório de salas (meses encerrados,
+     *     pendentes já iniciadas contam como ausentes, empates retornam todos, cache por período com `Refresh`).
+     *     A taxa de utilização considera a quantidade: unidades reservadas x horários x dias sobre
+     *     unidades x horários por dia x dias do período.
+     */
+    get: {
+      parameters: {
+        query?: {
+          FromYear?: number | string;
+          FromMonth?: number | string;
+          ToYear?: number | string;
+          ToMonth?: number | string;
+          Refresh?: boolean;
         };
-        get?: never;
-        put?: never;
-        /**
-         * Reservar recurso
-         * @description Reserva avulsa (sem sala) de N unidades de um recurso reservável. Recusa se, em algum dia e horário do
-         *     período, não houver unidades livres suficientes.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    resourceId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ResourceReserveCreateRequestDTO"];
-                    "text/json": components["schemas"]["ResourceReserveCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["ResourceReserveCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ResourceReportResponseDTO"];
+            "application/json": components["schemas"]["ResourceReportResponseDTO"];
+            "text/json": components["schemas"]["ResourceReportResponseDTO"];
+          };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/resource-reserve/edit/{resourceReserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar reserva de recurso
-         * @description Altera período, horários e/ou quantidade. Se a reserva estiver vinculada a uma sala, o novo período e os
-         *     novos horários valem também para a reserva da sala e para os outros recursos dela (todos são conferidos).
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    resourceReserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ResourceReserveEditRequestDTO"];
-                    "text/json": components["schemas"]["ResourceReserveEditRequestDTO"];
-                    "application/*+json": components["schemas"]["ResourceReserveEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/token/{token}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/resource-reserve/cancel/{resourceReserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Sessão aberta por um link do e-mail
+     * @description Dados da reserva no turno, relatório preenchido até agora e a etapa (check-in ou check-out) do link.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          token: string;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Cancelar reserva de recurso
-         * @description Marca a reserva como cancelada. Não cancela a reserva de sala a que ela está vinculada.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    resourceReserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["UsageTokenResponseDTO"];
+            "application/json": components["schemas"]["UsageTokenResponseDTO"];
+            "text/json": components["schemas"]["UsageTokenResponseDTO"];
+          };
         };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/resource-reserve/admin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Admin: listar reservas de recurso
-         * @description Reservas de recurso dos outros usuários (exceto o autenticado) que se sobrepõem ao período. Retorna até `Limit + 1` itens.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                    SearchQuery?: string;
-                    SpaceIds?: (number | string)[];
-                    ResourceIds?: (number | string)[];
-                    AccountIds?: string[];
-                    Status?: components["schemas"]["EReserveStatus"];
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AdminResourceReserveResponseDTO"][];
-                        "application/json": components["schemas"]["AdminResourceReserveResponseDTO"][];
-                        "text/json": components["schemas"]["AdminResourceReserveResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/token/{token}/check-in": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/resource-reserve/admin/edit/{resourceReserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Check-in pelo link do e-mail
+     * @description Exige ao menos o primeiro horário do turno. `RepeatForAll` copia a primeira linha para todos.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          token: string;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Admin: editar reserva de recurso
-         * @description Altera status, período, horários e/ou quantidade. O status do recurso não muda o da sala vinculada.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    resourceReserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminResourceReserveEditRequestDTO"];
-                    "text/json": components["schemas"]["AdminResourceReserveEditRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminResourceReserveEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
         };
-        trace?: never;
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/schedule": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Listar todos os horarios
-         * @description Lista todas os horarios cadastrados
-         */
-        get: {
-            parameters: {
-                query?: {
-                    shift?: components["schemas"]["EShift"];
-                    Enabled?: boolean;
-                    StartAt?: string;
-                    EndAt?: string;
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ScheduleResponseDTO"][];
-                        "application/json": components["schemas"]["ScheduleResponseDTO"][];
-                        "text/json": components["schemas"]["ScheduleResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/token/{token}/check-out": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/schedule/admin/create": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /**
+     * Check-out pelo link do e-mail
+     * @description Todos os horários do turno precisam terminar com entrada e saída preenchidas.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          token: string;
         };
-        get?: never;
-        put?: never;
-        /**
-         * Criar horario
-         * @description Cria um novo horario. Apenas usuários com permissões adequadas podem criar horarios.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ScheduleCreateRequestDTO"];
-                    "text/json": components["schemas"]["ScheduleCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["ScheduleCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/schedule/admin/edit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar horario
-         * @description Edita um horario existente. Apenas usuários com permissões adequadas podem editar horarios.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["ScheduleEditRequestDTO"];
-                    "text/json": components["schemas"]["ScheduleEditRequestDTO"];
-                    "application/*+json": components["schemas"]["ScheduleEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/mine": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/schedule/admin/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Minhas sessões de uso
+     * @description Mais recentes primeiro. Retorna até `Limit + 1` itens: o extra indica que há próxima página.
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+          Statuses?: components["schemas"]["EUsageStatus"][];
+          Limit?: number | string;
+          Offset?: number | string;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Excluir horário permanentemente
-         * @description Exclui o horário de vez e o retira das reservas e dos relatórios de uso; reservas que ficarem sem horários são excluídas. Exige digitar o rótulo "HH:mm - HH:mm".
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "text/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
+            "application/json": components["schemas"]["UsageSessionResponseDTO"][];
+            "text/json": components["schemas"]["UsageSessionResponseDTO"][];
+          };
         };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/space": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Listar todos os espaços
-         * @description Lista todos os espaços cadastrados
-         */
-        get: {
-            parameters: {
-                query?: {
-                    SearchQuery?: string;
-                    Capacity?: number | string;
-                    Resources?: (number | string)[];
-                    Subjects?: (number | string)[];
-                    StartAt?: string;
-                    EndAt?: string;
-                    Schedules?: (number | string)[];
-                    Locked?: boolean;
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["SpaceResponseDTO"][];
-                        "application/json": components["schemas"]["SpaceResponseDTO"][];
-                        "text/json": components["schemas"]["SpaceResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/{usageId}/check-in": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/space/admin/create": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /** Check-in de uma sessão própria */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          usageId: number | string;
         };
-        get?: never;
-        put?: never;
-        /**
-         * Criar espaço
-         * @description Cria um novo espaço com base nos parâmetros fornecidos. Apenas usuários com permissões adequadas podem criar espaços.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SpaceCreateRequestDTO"];
-                    "text/json": components["schemas"]["SpaceCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["SpaceCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/space/admin/edit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar espaço
-         * @description Edita os dados de um espaço existente. Apenas usuários com permissões adequadas podem editar espaços.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SpaceEditRequestDTO"];
-                    "text/json": components["schemas"]["SpaceEditRequestDTO"];
-                    "application/*+json": components["schemas"]["SpaceEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/{usageId}/entries": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/space/admin/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    /**
+     * Preencher o relatório de uma sessão própria
+     * @description Só entre o check-in e o check-out. Grava apenas os horários enviados.
+     */
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          usageId: number | string;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Excluir espaço permanentemente
-         * @description Exclui o espaço de vez, junto com as reservas dele (e os recursos reservados com elas) e o histórico de uso. Exige digitar o nome do espaço.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "text/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
         };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/space-reserve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Listar reservas
-         * @description Lista todas as reservas de espaços cadastradas de acordo com os filtros fornecidos
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                    SpaceIds?: (number | string)[];
-                    Status?: components["schemas"]["EReserveStatus"];
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["SpaceReserveResponseDTO"][];
-                        "application/json": components["schemas"]["SpaceReserveResponseDTO"][];
-                        "text/json": components["schemas"]["SpaceReserveResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/{usageId}/check-out": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/space-reserve/existing-schedules/{spaceId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    /** Check-out de uma sessão própria */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          usageId: number | string;
         };
-        /**
-         * Pegar horarios
-         * @description Retorna uma lista de horarios ja reservados para um espaco especifico de acordo com data range fornecido
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                };
-                header?: never;
-                path: {
-                    spaceId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ScheduleResponseDTO"][];
-                        "application/json": components["schemas"]["ScheduleResponseDTO"][];
-                        "text/json": components["schemas"]["ScheduleResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/space-reserve/create/{spaceId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Criar reserva
-         * @description Cria uma nova reserva para o espaço especificado, com base nas datas fornecidas e no usuário autenticado
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    spaceId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SpaceReserveCreateRequestDTO"];
-                    "text/json": components["schemas"]["SpaceReserveCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["SpaceReserveCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Conflict */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/reserve/space/{spaceReserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/space-reserve/edit/{reserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Sessões de uso de uma reserva de sala
+     * @description Dono da reserva ou Admin/Root. Lista vazia quando ainda não há sessões.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          spaceReserveId: number | string;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar reserva
-         * @description Edita a data e horário de uma reserva de espaço existente.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    reserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SpaceReserveEditRequestDTO"];
-                    "text/json": components["schemas"]["SpaceReserveEditRequestDTO"];
-                    "application/*+json": components["schemas"]["SpaceReserveEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
+            "application/json": components["schemas"]["UsageSessionResponseDTO"][];
+            "text/json": components["schemas"]["UsageSessionResponseDTO"][];
+          };
         };
-        trace?: never;
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/space-reserve/cancel/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Cancelar reserva
-         * @description Cancela uma reserva de espaço existente.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/reserve/resource/{resourceReserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/space-reserve/admin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Sessões de uso de uma reserva de recurso
+     * @description Reserva vinculada devolve as sessões da sala. Dono da reserva ou Admin/Root.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          resourceReserveId: number | string;
         };
-        /**
-         * Admin: listar reservas
-         * @description Lista todos os espaços cadastrados
-         */
-        get: {
-            parameters: {
-                query?: {
-                    StartAt?: string;
-                    EndAt?: string;
-                    SpaceIds?: (number | string)[];
-                    ScheduleIds?: (number | string)[];
-                    Status?: components["schemas"]["EReserveStatus"];
-                    AccountIds?: string[];
-                    SearchQuery?: string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["AdminSpaceReserveResponseDTO"][];
-                        "application/json": components["schemas"]["AdminSpaceReserveResponseDTO"][];
-                        "text/json": components["schemas"]["AdminSpaceReserveResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
+            "application/json": components["schemas"]["UsageSessionResponseDTO"][];
+            "text/json": components["schemas"]["UsageSessionResponseDTO"][];
+          };
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/space-reserve/admin/edit/{reserveId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Admin: editar reserva
-         * @description Edita status, período e/ou horários de uma reserva de espaço de outro usuário (campos nulos não são alterados).
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    reserveId: number | string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminSpaceReserveEditRequestDTO"];
-                    "text/json": components["schemas"]["AdminSpaceReserveEditRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminSpaceReserveEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/admin": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/subject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    /**
+     * Admin: listar sessões de uso
+     * @description Sessões dos outros usuários no período. Retorna até `Limit + 1` itens.
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+          Statuses?: components["schemas"]["EUsageStatus"][];
+          SpaceIds?: (number | string)[];
+          AccountIds?: string[];
+          Limit?: number | string;
+          Offset?: number | string;
         };
-        /**
-         * Listar todas as matérias
-         * @description Lista todas as matérias cadastradas
-         */
-        get: {
-            parameters: {
-                query?: {
-                    Name?: string;
-                    Enabled?: boolean;
-                    Limit?: number | string;
-                    Offset?: number | string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["SubjectResponseDTO"][];
-                        "application/json": components["schemas"]["SubjectResponseDTO"][];
-                        "text/json": components["schemas"]["SubjectResponseDTO"][];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["UsageSessionResponseDTO"][];
+            "application/json": components["schemas"]["UsageSessionResponseDTO"][];
+            "text/json": components["schemas"]["UsageSessionResponseDTO"][];
+          };
         };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/subject/admin/create": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Criar matéria
-         * @description Cria uma nova matéria. Apenas usuários com permissões adequadas podem criar matérias.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SubjectCreateRequestDTO"];
-                    "text/json": components["schemas"]["SubjectCreateRequestDTO"];
-                    "application/*+json": components["schemas"]["SubjectCreateRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/admin/{usageId}/entries": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/subject/admin/edit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    /**
+     * Admin: editar o relatório de uma sessão
+     * @description Qualquer sessão com check-in, inclusive já encerrada.
+     */
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          usageId: number | string;
         };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Editar matéria
-         * @description Edita os dados de uma matéria. Apenas usuários com permissões adequadas podem editar matérias.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["SubjectEditRequestDTO"];
-                    "text/json": components["schemas"]["SubjectEditRequestDTO"];
-                    "application/*+json": components["schemas"]["SubjectEditRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
         };
-        trace?: never;
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
     };
-    "/api/subject/admin/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Excluir matéria permanentemente
-         * @description Exclui a matéria de vez e remove o vínculo dela com usuários e espaços. Exige digitar o nome da matéria.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "text/json": components["schemas"]["AdminDeleteRequestDTO"];
-                    "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
-                };
-            };
-            responses: {
-                /** @description No Content */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ErroResponseDTO"];
-                        "application/json": components["schemas"]["ErroResponseDTO"];
-                        "text/json": components["schemas"]["ErroResponseDTO"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/usage/admin/{usageId}/check-out": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    get?: never;
+    put?: never;
+    /**
+     * Admin: fechar o check-out de uma sessão
+     * @description Para sessões em uso ou com o prazo de check-out vencido. Registra quem fechou.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          usageId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "text/json": components["schemas"]["UsageEntriesRequestDTO"];
+          "application/*+json": components["schemas"]["UsageEntriesRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Listar todos os recursos
+     * @description Lista todas os recursos cadastradas
+     */
+    get: {
+      parameters: {
+        query?: {
+          Name?: string;
+          Enabled?: boolean;
+          Limit?: number | string;
+          Offset?: number | string;
+          SearchQuery?: string;
+          Reservable?: boolean;
+          StartAt?: string;
+          EndAt?: string;
+          ScheduleIds?: (number | string)[];
+          MinQuantity?: number | string;
+          ExcludeSpaceReserveId?: number | string;
+          ExcludeResourceReserveId?: number | string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ResourceResponseDTO"][];
+            "application/json": components["schemas"]["ResourceResponseDTO"][];
+            "text/json": components["schemas"]["ResourceResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource/admin/create": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Criar recurso
+     * @description Cria um novo recurso. Apenas usuários com permissões adequadas podem criar recursos.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ResourceCreateRequestDTO"];
+          "text/json": components["schemas"]["ResourceCreateRequestDTO"];
+          "application/*+json": components["schemas"]["ResourceCreateRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource/admin/edit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar recurso
+     * @description Edita um recurso existente. Apenas usuários com permissões adequadas podem editar recursos.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ResourceEditRequestDTO"];
+          "text/json": components["schemas"]["ResourceEditRequestDTO"];
+          "application/*+json": components["schemas"]["ResourceEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/resource/admin/delete": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Excluir recurso permanentemente
+     * @description Exclui o recurso de vez, junto com as reservas dele e o histórico de uso. Exige digitar o nome do recurso.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "text/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource-reserve": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Listar minhas reservas de recurso
+     * @description Reservas de recurso do usuário autenticado (avulsas e vinculadas a uma sala). As datas filtram por
+     *     sobreposição com o período. Retorna até `Limit + 1` itens: o extra indica que há próxima página.
+     */
+    get: {
+      parameters: {
+        query?: {
+          SearchQuery?: string;
+          StartAt?: string;
+          EndAt?: string;
+          ScheduleIds?: (number | string)[];
+          Status?: components["schemas"]["EReserveStatus"];
+          Standalone?: boolean;
+          ResourceIds?: (number | string)[];
+          Limit?: number | string;
+          Offset?: number | string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ResourceReserveResponseDTO"][];
+            "application/json": components["schemas"]["ResourceReserveResponseDTO"][];
+            "text/json": components["schemas"]["ResourceReserveResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource-reserve/availability/{resourceId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Disponibilidade de um recurso por horário
+     * @description Para cada horário ativo, a menor quantidade de unidades livres do recurso no período.
+     *     Na edição, informe a própria reserva em `ExcludeSpaceReserveId` ou `ExcludeResourceReserveId`
+     *     para que as unidades dela não contem como ocupadas.
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+          ExcludeSpaceReserveId?: number | string;
+          ExcludeResourceReserveId?: number | string;
+        };
+        header?: never;
+        path: {
+          resourceId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ResourceScheduleAvailabilityDTO"][];
+            "application/json": components["schemas"]["ResourceScheduleAvailabilityDTO"][];
+            "text/json": components["schemas"]["ResourceScheduleAvailabilityDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource-reserve/create/{resourceId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Reservar recurso
+     * @description Reserva avulsa (sem sala) de N unidades de um recurso reservável. Recusa se, em algum dia e horário do
+     *     período, não houver unidades livres suficientes.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          resourceId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ResourceReserveCreateRequestDTO"];
+          "text/json": components["schemas"]["ResourceReserveCreateRequestDTO"];
+          "application/*+json": components["schemas"]["ResourceReserveCreateRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource-reserve/edit/{resourceReserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar reserva de recurso
+     * @description Altera período, horários e/ou quantidade. Se a reserva estiver vinculada a uma sala, o novo período e os
+     *     novos horários valem também para a reserva da sala e para os outros recursos dela (todos são conferidos).
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          resourceReserveId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ResourceReserveEditRequestDTO"];
+          "text/json": components["schemas"]["ResourceReserveEditRequestDTO"];
+          "application/*+json": components["schemas"]["ResourceReserveEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/resource-reserve/cancel/{resourceReserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Cancelar reserva de recurso
+     * @description Marca a reserva como cancelada. Não cancela a reserva de sala a que ela está vinculada.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          resourceReserveId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource-reserve/admin": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Admin: listar reservas de recurso
+     * @description Reservas de recurso dos outros usuários (exceto o autenticado) que se sobrepõem ao período. Retorna até `Limit + 1` itens.
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+          SearchQuery?: string;
+          SpaceIds?: (number | string)[];
+          ResourceIds?: (number | string)[];
+          AccountIds?: string[];
+          Status?: components["schemas"]["EReserveStatus"];
+          Limit?: number | string;
+          Offset?: number | string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["AdminResourceReserveResponseDTO"][];
+            "application/json": components["schemas"]["AdminResourceReserveResponseDTO"][];
+            "text/json": components["schemas"]["AdminResourceReserveResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/resource-reserve/admin/edit/{resourceReserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Admin: editar reserva de recurso
+     * @description Altera status, período, horários e/ou quantidade. O status do recurso não muda o da sala vinculada.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          resourceReserveId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminResourceReserveEditRequestDTO"];
+          "text/json": components["schemas"]["AdminResourceReserveEditRequestDTO"];
+          "application/*+json": components["schemas"]["AdminResourceReserveEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/schedule": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Listar todos os horarios
+     * @description Lista todas os horarios cadastrados
+     */
+    get: {
+      parameters: {
+        query?: {
+          shift?: components["schemas"]["EShift"];
+          Enabled?: boolean;
+          StartAt?: string;
+          EndAt?: string;
+          Limit?: number | string;
+          Offset?: number | string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ScheduleResponseDTO"][];
+            "application/json": components["schemas"]["ScheduleResponseDTO"][];
+            "text/json": components["schemas"]["ScheduleResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/schedule/admin/create": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Criar horario
+     * @description Cria um novo horario. Apenas usuários com permissões adequadas podem criar horarios.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ScheduleCreateRequestDTO"];
+          "text/json": components["schemas"]["ScheduleCreateRequestDTO"];
+          "application/*+json": components["schemas"]["ScheduleCreateRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/schedule/admin/edit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar horario
+     * @description Edita um horario existente. Apenas usuários com permissões adequadas podem editar horarios.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["ScheduleEditRequestDTO"];
+          "text/json": components["schemas"]["ScheduleEditRequestDTO"];
+          "application/*+json": components["schemas"]["ScheduleEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/schedule/admin/delete": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Excluir horário permanentemente
+     * @description Exclui o horário de vez e o retira das reservas e dos relatórios de uso; reservas que ficarem sem horários são excluídas. Exige digitar o rótulo "HH:mm - HH:mm".
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "text/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Listar todos os espaços
+     * @description Lista todos os espaços cadastrados
+     */
+    get: {
+      parameters: {
+        query?: {
+          SearchQuery?: string;
+          Capacity?: number | string;
+          Resources?: (number | string)[];
+          Subjects?: (number | string)[];
+          StartAt?: string;
+          EndAt?: string;
+          Schedules?: (number | string)[];
+          Locked?: boolean;
+          Limit?: number | string;
+          Offset?: number | string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["SpaceResponseDTO"][];
+            "application/json": components["schemas"]["SpaceResponseDTO"][];
+            "text/json": components["schemas"]["SpaceResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space/admin/create": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Criar espaço
+     * @description Cria um novo espaço com base nos parâmetros fornecidos. Apenas usuários com permissões adequadas podem criar espaços.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SpaceCreateRequestDTO"];
+          "text/json": components["schemas"]["SpaceCreateRequestDTO"];
+          "application/*+json": components["schemas"]["SpaceCreateRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space/admin/edit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar espaço
+     * @description Edita os dados de um espaço existente. Apenas usuários com permissões adequadas podem editar espaços.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SpaceEditRequestDTO"];
+          "text/json": components["schemas"]["SpaceEditRequestDTO"];
+          "application/*+json": components["schemas"]["SpaceEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/space/admin/delete": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Excluir espaço permanentemente
+     * @description Exclui o espaço de vez, junto com as reservas dele (e os recursos reservados com elas) e o histórico de uso. Exige digitar o nome do espaço.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "text/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space-reserve": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Listar reservas
+     * @description Lista todas as reservas de espaços cadastradas de acordo com os filtros fornecidos
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+          SpaceIds?: (number | string)[];
+          Status?: components["schemas"]["EReserveStatus"];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["SpaceReserveResponseDTO"][];
+            "application/json": components["schemas"]["SpaceReserveResponseDTO"][];
+            "text/json": components["schemas"]["SpaceReserveResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space-reserve/existing-schedules/{spaceId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Pegar horarios
+     * @description Retorna uma lista de horarios ja reservados para um espaco especifico de acordo com data range fornecido
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+        };
+        header?: never;
+        path: {
+          spaceId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ScheduleResponseDTO"][];
+            "application/json": components["schemas"]["ScheduleResponseDTO"][];
+            "text/json": components["schemas"]["ScheduleResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space-reserve/create/{spaceId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Criar reserva
+     * @description Cria uma nova reserva para o espaço especificado, com base nas datas fornecidas e no usuário autenticado
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          spaceId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SpaceReserveCreateRequestDTO"];
+          "text/json": components["schemas"]["SpaceReserveCreateRequestDTO"];
+          "application/*+json": components["schemas"]["SpaceReserveCreateRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space-reserve/edit/{reserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar reserva
+     * @description Edita a data e horário de uma reserva de espaço existente.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          reserveId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SpaceReserveEditRequestDTO"];
+          "text/json": components["schemas"]["SpaceReserveEditRequestDTO"];
+          "application/*+json": components["schemas"]["SpaceReserveEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/space-reserve/cancel/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Cancelar reserva
+     * @description Cancela uma reserva de espaço existente.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space-reserve/admin": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Admin: listar reservas
+     * @description Lista todos os espaços cadastrados
+     */
+    get: {
+      parameters: {
+        query?: {
+          StartAt?: string;
+          EndAt?: string;
+          SpaceIds?: (number | string)[];
+          ScheduleIds?: (number | string)[];
+          Status?: components["schemas"]["EReserveStatus"];
+          AccountIds?: string[];
+          SearchQuery?: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["AdminSpaceReserveResponseDTO"][];
+            "application/json": components["schemas"]["AdminSpaceReserveResponseDTO"][];
+            "text/json": components["schemas"]["AdminSpaceReserveResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/space-reserve/admin/edit/{reserveId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Admin: editar reserva
+     * @description Edita status, período e/ou horários de uma reserva de espaço de outro usuário (campos nulos não são alterados).
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          reserveId: number | string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminSpaceReserveEditRequestDTO"];
+          "text/json": components["schemas"]["AdminSpaceReserveEditRequestDTO"];
+          "application/*+json": components["schemas"]["AdminSpaceReserveEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/subject": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Listar todas as matérias
+     * @description Lista todas as matérias cadastradas
+     */
+    get: {
+      parameters: {
+        query?: {
+          Name?: string;
+          Enabled?: boolean;
+          Limit?: number | string;
+          Offset?: number | string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["SubjectResponseDTO"][];
+            "application/json": components["schemas"]["SubjectResponseDTO"][];
+            "text/json": components["schemas"]["SubjectResponseDTO"][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/subject/admin/create": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Criar matéria
+     * @description Cria uma nova matéria. Apenas usuários com permissões adequadas podem criar matérias.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SubjectCreateRequestDTO"];
+          "text/json": components["schemas"]["SubjectCreateRequestDTO"];
+          "application/*+json": components["schemas"]["SubjectCreateRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/subject/admin/edit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Editar matéria
+     * @description Edita os dados de uma matéria. Apenas usuários com permissões adequadas podem editar matérias.
+     */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SubjectEditRequestDTO"];
+          "text/json": components["schemas"]["SubjectEditRequestDTO"];
+          "application/*+json": components["schemas"]["SubjectEditRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    trace?: never;
+  };
+  "/api/subject/admin/delete": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Excluir matéria permanentemente
+     * @description Exclui a matéria de vez e remove o vínculo dela com usuários e espaços. Exige digitar o nome da matéria.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "text/json": components["schemas"]["AdminDeleteRequestDTO"];
+          "application/*+json": components["schemas"]["AdminDeleteRequestDTO"];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "text/plain": components["schemas"]["ErroResponseDTO"];
+            "application/json": components["schemas"]["ErroResponseDTO"];
+            "text/json": components["schemas"]["ErroResponseDTO"];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        AccountEditRequestDTO: {
-            username: null | string;
-            /** Format: int64 */
-            subjectId: null | number | string;
-        };
-        AccountResponseDTO: {
-            id: string;
-            registration: string;
-            username: string;
-            email: string;
-            role: components["schemas"]["EAccountRole"];
-            subject: null | components["schemas"]["SubjectResponseDTO"];
-            enabled: boolean;
-        };
-        AdminAccountDeleteRequestDTO: {
-            id: string;
-            confirmName: string;
-        };
-        AdminAccountEditRequestDTO: {
-            id: string;
-            registration: null | string;
-            username: null | string;
-            role: null | components["schemas"]["EAccountRole"];
-            /** Format: int64 */
-            subjectId: null | number | string;
-            lockAccount: null | boolean;
-        };
-        AdminDeleteRequestDTO: {
-            /** Format: int64 */
-            id: number | string;
-            confirmName: string;
-        };
-        AdminResourceReserveEditRequestDTO: {
-            status: null | components["schemas"]["EReserveStatus"];
-            /** Format: date */
-            startAt: null | string;
-            /** Format: date */
-            endAt: null | string;
-            scheduleIds: null | (number | string)[];
-            /** Format: int32 */
-            quantity: null | number | string;
-        };
-        AdminResourceReserveResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date */
-            dateFrom: string;
-            /** Format: date */
-            dateTo: string;
-            purpose: string;
-            status: components["schemas"]["EReserveStatus"];
-            /** Format: int32 */
-            quantity: number | string;
-            resource: components["schemas"]["ResourceResponseDTO"];
-            schedules: components["schemas"]["ScheduleResponseDTO"][];
-            spaceReserve: null | components["schemas"]["LinkedSpaceReserveDTO"];
-            account: components["schemas"]["AccountResponseDTO"];
-            usage?: null | components["schemas"]["UsageSummaryDTO"];
-        };
-        AdminSpaceReserveEditRequestDTO: {
-            status: null | components["schemas"]["EReserveStatus"];
-            /** Format: date */
-            startAt: null | string;
-            /** Format: date */
-            endAt: null | string;
-            scheduleIds: null | (number | string)[];
-            resources?: null | components["schemas"]["ReserveResourceItemDTO"][];
-        };
-        AdminSpaceReserveResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date */
-            dateFrom: string;
-            /** Format: date */
-            dateTo: string;
-            purpose: string;
-            status: components["schemas"]["EReserveStatus"];
-            spaces: components["schemas"]["SpaceResponseDTO"];
-            account: components["schemas"]["AccountResponseDTO"];
-            schedules: components["schemas"]["ScheduleResponseDTO"][];
-            resources: components["schemas"]["LinkedResourceDTO"][];
-            usage?: null | components["schemas"]["UsageSummaryDTO"];
-        };
-        AffectedReservesResponseDTO: {
-            /** Format: date */
-            date: string;
-            /** Format: int32 */
-            spaceReserves: number | string;
-            /** Format: int32 */
-            resourceReserves: number | string;
-        };
-        CalendarDayResponseDTO: {
-            /** Format: date */
-            date: string;
-            isWeekend: boolean;
-            holidays: components["schemas"]["HolidayResponseDTO"][];
-            released: boolean;
-            blocked: boolean;
-        };
-        EAccountRole: number;
-        EEmailStatus: number;
-        EHolidaySource: number;
-        EmailRequestDTO: {
-            email: string;
-        };
-        EReportReserveStatus: number;
-        EReserveStatus: number;
-        ErroResponseDTO: {
-            message: string;
-            /** Format: int32 */
-            statusCode: number | string;
-            /** @default false */
-            logout: boolean;
-        };
-        EShift: number;
-        EUsageModality: number;
-        EUsageStatus: number;
-        EUsageStep: number;
-        HolidayCreateRequestDTO: {
-            /** Format: date */
-            date: string;
-            name: string;
-        };
-        HolidayResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: date */
-            date: string;
-            name: string;
-            source: components["schemas"]["EHolidaySource"];
-        };
-        LinkedResourceDTO: {
-            /** Format: int64 */
-            reserveId: number | string;
-            /** Format: int64 */
-            resourceId: number | string;
-            name: string;
-            description: null | string;
-            /** Format: int32 */
-            quantity: number | string;
-            status: components["schemas"]["EReserveStatus"];
-        };
-        LinkedSpaceReserveDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: int64 */
-            spaceId: number | string;
-            spaceName: string;
-            status: components["schemas"]["EReserveStatus"];
-        };
-        ReleaseDatesRequestDTO: {
-            dates: string[];
-        };
-        ReportRankingDTO: {
-            highestDemand: components["schemas"]["ReportSpaceStatDTO"][];
-            lowestDemand: components["schemas"]["ReportSpaceStatDTO"][];
-            mostIdle: components["schemas"]["ReportSpaceStatDTO"][];
-        };
-        ReportReserveDTO: {
-            /** Format: int64 */
-            id: number | string;
-            spaceName: string;
-            userName: string;
-            /** Format: date */
-            dateFrom: string;
-            /** Format: date */
-            dateTo: string;
-            status: components["schemas"]["EReportReserveStatus"];
-        };
-        ReportResourceStatDTO: {
-            /** Format: int64 */
-            resourceId: number | string;
-            name: string;
-            /** Format: int32 */
-            quantity: number | string;
-            /** Format: double */
-            utilizationRate: number | string;
-            /** Format: int32 */
-            totalReserves: number | string;
-            /** Format: int32 */
-            confirmedReserves: number | string;
-            /** Format: int32 */
-            absentReserves: number | string;
-            /** Format: int32 */
-            unitsReserved: number | string;
-            /** Format: double */
-            idleRate: number | string;
-        };
-        ReportResponseDTO: {
-            /** Format: int32 */
-            fromYear: number | string;
-            /** Format: int32 */
-            fromMonth: number | string;
-            /** Format: int32 */
-            toYear: number | string;
-            /** Format: int32 */
-            toMonth: number | string;
-            /** Format: date-time */
-            generatedAt: string;
-            summary: components["schemas"]["ReportSummaryDTO"];
-            ranking: components["schemas"]["ReportRankingDTO"];
-            users: components["schemas"]["ReportUsersDTO"];
-            reserves: components["schemas"]["ReportReserveDTO"][];
-        };
-        ReportSpaceStatDTO: {
-            /** Format: int64 */
-            spaceId: number | string;
-            name: string;
-            /** Format: double */
-            occupancyRate: number | string;
-            /** Format: int32 */
-            totalReserves: number | string;
-            /** Format: int32 */
-            confirmedReserves: number | string;
-            /** Format: int32 */
-            absentReserves: number | string;
-            /** Format: double */
-            idleRate: number | string;
-        };
-        ReportSummaryDTO: {
-            /** Format: double */
-            averageOccupancyRate: number | string;
-            /** Format: double */
-            idleRate: number | string;
-            /** Format: int32 */
-            totalReserves: number | string;
-            /** Format: int32 */
-            confirmedReserves: number | string;
-            /** Format: int32 */
-            absentReserves: number | string;
-            mostDisputedSpaces: components["schemas"]["ReportSpaceStatDTO"][];
-        };
-        ReportUsersDTO: {
-            mostReserves: components["schemas"]["ReportUserStatDTO"][];
-            mostIdle: components["schemas"]["ReportUserStatDTO"][];
-        };
-        ReportUserStatDTO: {
-            accountId: string;
-            name: string;
-            registration: string;
-            /** Format: int32 */
-            totalReserves: number | string;
-            /** Format: int32 */
-            confirmedReserves: number | string;
-            /** Format: int32 */
-            absentReserves: number | string;
-            /** Format: double */
-            idleRate: number | string;
-        };
-        ReserveResourceItemDTO: {
-            /** Format: int64 */
-            resourceId: number | string;
-            /** Format: int32 */
-            quantity: number | string;
-        };
-        ResetPasswordRequestDTO: {
-            email: string;
-            token: string;
-            newPassword: string;
-        };
-        ResourceCreateRequestDTO: {
-            name: string;
-            description?: null | string;
-            /** @default true */
-            enabled: boolean;
-            /** @default false */
-            reservable: boolean;
-            /** Format: int32 */
-            quantity?: null | number | string;
-        };
-        ResourceEditRequestDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: null | string;
-            enabled: null | boolean;
-            description?: null | string;
-            reservable?: null | boolean;
-            /** Format: int32 */
-            quantity?: null | number | string;
-        };
-        ResourceReportRankingDTO: {
-            highestDemand: components["schemas"]["ReportResourceStatDTO"][];
-            lowestDemand: components["schemas"]["ReportResourceStatDTO"][];
-            mostIdle: components["schemas"]["ReportResourceStatDTO"][];
-        };
-        ResourceReportReserveDTO: {
-            /** Format: int64 */
-            id: number | string;
-            resourceName: string;
-            userName: string;
-            /** Format: int32 */
-            quantity: number | string;
-            spaceName: null | string;
-            /** Format: date */
-            dateFrom: string;
-            /** Format: date */
-            dateTo: string;
-            status: components["schemas"]["EReportReserveStatus"];
-        };
-        ResourceReportResponseDTO: {
-            /** Format: int32 */
-            fromYear: number | string;
-            /** Format: int32 */
-            fromMonth: number | string;
-            /** Format: int32 */
-            toYear: number | string;
-            /** Format: int32 */
-            toMonth: number | string;
-            /** Format: date-time */
-            generatedAt: string;
-            summary: components["schemas"]["ResourceReportSummaryDTO"];
-            ranking: components["schemas"]["ResourceReportRankingDTO"];
-            users: components["schemas"]["ReportUsersDTO"];
-            reserves: components["schemas"]["ResourceReportReserveDTO"][];
-        };
-        ResourceReportSummaryDTO: {
-            /** Format: double */
-            averageUtilizationRate: number | string;
-            /** Format: double */
-            idleRate: number | string;
-            /** Format: int32 */
-            totalReserves: number | string;
-            /** Format: int32 */
-            confirmedReserves: number | string;
-            /** Format: int32 */
-            absentReserves: number | string;
-            /** Format: int32 */
-            linkedReserves: number | string;
-            /** Format: int32 */
-            standaloneReserves: number | string;
-            mostDemandedResources: components["schemas"]["ReportResourceStatDTO"][];
-        };
-        ResourceReserveCreateRequestDTO: {
-            /** Format: date */
-            startAt: string;
-            /** Format: date */
-            endAt: string;
-            scheduleIds: (number | string)[];
-            /** Format: int32 */
-            quantity: number | string;
-            purpose: string;
-        };
-        ResourceReserveEditRequestDTO: {
-            /** Format: date */
-            startAt: null | string;
-            /** Format: date */
-            endAt: null | string;
-            scheduleIds: null | (number | string)[];
-            /** Format: int32 */
-            quantity: null | number | string;
-        };
-        ResourceReserveResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date */
-            dateFrom: string;
-            /** Format: date */
-            dateTo: string;
-            purpose: string;
-            status: components["schemas"]["EReserveStatus"];
-            /** Format: int32 */
-            quantity: number | string;
-            resource: components["schemas"]["ResourceResponseDTO"];
-            schedules: components["schemas"]["ScheduleResponseDTO"][];
-            spaceReserve: null | components["schemas"]["LinkedSpaceReserveDTO"];
-            usage?: null | components["schemas"]["UsageSummaryDTO"];
-        };
-        ResourceResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: string;
-            enabled: boolean;
-            description: null | string;
-            reservable: boolean;
-            /** Format: int32 */
-            quantity: null | number | string;
-            /** Format: int32 */
-            available: null | number | string;
-        };
-        ResourceScheduleAvailabilityDTO: {
-            /** Format: int64 */
-            scheduleId: number | string;
-            /** Format: int32 */
-            available: number | string;
-        };
-        RevokeDateRequestDTO: {
-            /** Format: date */
-            date: string;
-            keepReserves: boolean;
-        };
-        ScheduleCreateRequestDTO: {
-            /** Format: time */
-            startAt: string;
-            /** Format: time */
-            endAt: string;
-            shift: components["schemas"]["EShift"];
-            enabled: boolean;
-        };
-        ScheduleEditRequestDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: time */
-            startAt: null | string;
-            /** Format: time */
-            endAt: null | string;
-            shift: null | components["schemas"]["EShift"];
-            enabled: null | boolean;
-        };
-        ScheduleResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: time */
-            startAt: string;
-            /** Format: time */
-            endAt: string;
-            shift: components["schemas"]["EShift"];
-            enabled: boolean;
-        };
-        SignInRequestDTO: {
-            registration: string;
-            password: string;
-            /** @default false */
-            rememberMe: boolean;
-        };
-        SignInResponseDTO: {
-            accessToken: string;
-            tokenType: string;
-            /** Format: int32 */
-            expiresIn: number | string;
-        };
-        SignUpRequestDTO: {
-            username: string;
-            registration: string;
-            email: string;
-            password: string;
-        };
-        SpaceCreateRequestDTO: {
-            name: string;
-            description: string;
-            /** Format: int32 */
-            capacity: number | string;
-            locked: boolean;
-            subjects: (number | string)[];
-            resources: (number | string)[];
-        };
-        SpaceEditRequestDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: null | string;
-            description: null | string;
-            /** Format: int32 */
-            capacity: null | number | string;
-            locked: null | boolean;
-            subjects: null | (number | string)[];
-            resources: null | (number | string)[];
-        };
-        SpaceHashDataDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: string;
-        };
-        SpaceReserveCreateRequestDTO: {
-            /** Format: date */
-            startAt: string;
-            /** Format: date */
-            endAt: string;
-            scheduleIds: (number | string)[];
-            lock: boolean;
-            purpose: string;
-            resources?: null | components["schemas"]["ReserveResourceItemDTO"][];
-        };
-        SpaceReserveEditRequestDTO: {
-            /** Format: date */
-            startAt: null | string;
-            /** Format: date */
-            endAt: null | string;
-            scheduleIds: null | (number | string)[];
-            resources?: null | components["schemas"]["ReserveResourceItemDTO"][];
-        };
-        SpaceReserveResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date */
-            dateFrom: string;
-            /** Format: date */
-            dateTo: string;
-            purpose: string;
-            status: components["schemas"]["EReserveStatus"];
-            space: components["schemas"]["SpaceResponseDTO"];
-            schedules: components["schemas"]["ScheduleResponseDTO"][];
-            resources: components["schemas"]["LinkedResourceDTO"][];
-            usage?: null | components["schemas"]["UsageSummaryDTO"];
-        };
-        SpaceResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: string;
-            /** Format: int32 */
-            capacity: number | string;
-            description: string;
-            locked: boolean;
-            subjects: components["schemas"]["SpaceHashDataDTO"][];
-            resources: components["schemas"]["SpaceHashDataDTO"][];
-        };
-        SubjectCreateRequestDTO: {
-            name: string;
-            /** @default false */
-            enabled: boolean;
-        };
-        SubjectEditRequestDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: null | string;
-            enabled: null | boolean;
-        };
-        SubjectResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            name: string;
-            enabled: boolean;
-        };
-        UsageAccountDTO: {
-            id: string;
-            userName: null | string;
-            registration: string;
-        };
-        UsageEmailDTO: {
-            status: components["schemas"]["EEmailStatus"];
-            /** Format: int32 */
-            attempts: number | string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            sentAt: null | string;
-        };
-        UsageEntriesRequestDTO: {
-            entries: components["schemas"]["UsageEntryInputDTO"][];
-            /** @default false */
-            repeatForAll: boolean;
-        };
-        UsageEntryInputDTO: {
-            /** Format: int64 */
-            scheduleId: number | string;
-            className: string;
-            modality: components["schemas"]["EUsageModality"];
-            /** Format: int32 */
-            notebooksIn: number | string;
-            /** Format: int32 */
-            chargersIn: number | string;
-            /** Format: int32 */
-            notebooksOut?: null | number | string;
-            /** Format: int32 */
-            chargersOut?: null | number | string;
-        };
-        UsageEntryResponseDTO: {
-            /** Format: int64 */
-            scheduleId: number | string;
-            className: string;
-            modality: components["schemas"]["EUsageModality"];
-            /** Format: int32 */
-            notebooksIn: number | string;
-            /** Format: int32 */
-            chargersIn: number | string;
-            /** Format: int32 */
-            notebooksOut: null | number | string;
-            /** Format: int32 */
-            chargersOut: null | number | string;
-        };
-        UsageResourceDTO: {
-            /** Format: int64 */
-            resourceId: number | string;
-            name: string;
-            /** Format: int32 */
-            quantity: number | string;
-        };
-        UsageSessionResponseDTO: {
-            /** Format: int64 */
-            id: number | string;
-            /** Format: int64 */
-            spaceReserveId: null | number | string;
-            /** Format: int64 */
-            resourceReserveId: null | number | string;
-            spaceName: null | string;
-            resources: components["schemas"]["UsageResourceDTO"][];
-            account: components["schemas"]["UsageAccountDTO"];
-            /** Format: date */
-            date: string;
-            shift: components["schemas"]["EShift"];
-            status: components["schemas"]["EUsageStatus"];
-            schedules: components["schemas"]["ScheduleResponseDTO"][];
-            /** Format: date-time */
-            checkInOpensAt: string;
-            /** Format: date-time */
-            checkInClosesAt: string;
-            /** Format: date-time */
-            checkOutOpensAt: string;
-            /** Format: date-time */
-            checkOutClosesAt: string;
-            /** Format: date-time */
-            checkedInAt: null | string;
-            /** Format: date-time */
-            checkedOutAt: null | string;
-            checkedOutBy: null | components["schemas"]["UsageAccountDTO"];
-            entries: components["schemas"]["UsageEntryResponseDTO"][];
-            checkInEmail?: null | components["schemas"]["UsageEmailDTO"];
-            checkOutEmail?: null | components["schemas"]["UsageEmailDTO"];
-        };
-        UsageSummaryDTO: {
-            /** Format: int32 */
-            total: number | string;
-            /** Format: int32 */
-            scheduled: number | string;
-            /** Format: int32 */
-            checkedIn: number | string;
-            /** Format: int32 */
-            checkoutPending: number | string;
-            /** Format: int32 */
-            completed: number | string;
-            /** Format: int32 */
-            absent: number | string;
-        };
-        UsageTokenResponseDTO: {
-            step: components["schemas"]["EUsageStep"];
-            session: components["schemas"]["UsageSessionResponseDTO"];
-        };
+  schemas: {
+    AccountEditRequestDTO: {
+      username: null | string;
+      /** Format: int64 */
+      subjectId: null | number | string;
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    AccountResponseDTO: {
+      id: string;
+      registration: string;
+      username: string;
+      email: string;
+      role: components["schemas"]["EAccountRole"];
+      subject: null | components["schemas"]["SubjectResponseDTO"];
+      enabled: boolean;
+    };
+    AdminAccountDeleteRequestDTO: {
+      id: string;
+      confirmName: string;
+    };
+    AdminAccountEditRequestDTO: {
+      id: string;
+      registration: null | string;
+      username: null | string;
+      role: null | components["schemas"]["EAccountRole"];
+      /** Format: int64 */
+      subjectId: null | number | string;
+      lockAccount: null | boolean;
+    };
+    AdminDeleteRequestDTO: {
+      /** Format: int64 */
+      id: number | string;
+      confirmName: string;
+    };
+    AdminResourceReserveEditRequestDTO: {
+      status: null | components["schemas"]["EReserveStatus"];
+      /** Format: date */
+      startAt: null | string;
+      /** Format: date */
+      endAt: null | string;
+      scheduleIds: null | (number | string)[];
+      /** Format: int32 */
+      quantity: null | number | string;
+    };
+    AdminResourceReserveResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date */
+      dateFrom: string;
+      /** Format: date */
+      dateTo: string;
+      purpose: string;
+      status: components["schemas"]["EReserveStatus"];
+      /** Format: int32 */
+      quantity: number | string;
+      resource: components["schemas"]["ResourceResponseDTO"];
+      schedules: components["schemas"]["ScheduleResponseDTO"][];
+      spaceReserve: null | components["schemas"]["LinkedSpaceReserveDTO"];
+      account: components["schemas"]["AccountResponseDTO"];
+      usage?: null | components["schemas"]["UsageSummaryDTO"];
+    };
+    AdminSpaceReserveEditRequestDTO: {
+      status: null | components["schemas"]["EReserveStatus"];
+      /** Format: date */
+      startAt: null | string;
+      /** Format: date */
+      endAt: null | string;
+      scheduleIds: null | (number | string)[];
+      resources?: null | components["schemas"]["ReserveResourceItemDTO"][];
+    };
+    AdminSpaceReserveResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date */
+      dateFrom: string;
+      /** Format: date */
+      dateTo: string;
+      purpose: string;
+      status: components["schemas"]["EReserveStatus"];
+      spaces: components["schemas"]["SpaceResponseDTO"];
+      account: components["schemas"]["AccountResponseDTO"];
+      schedules: components["schemas"]["ScheduleResponseDTO"][];
+      resources: components["schemas"]["LinkedResourceDTO"][];
+      usage?: null | components["schemas"]["UsageSummaryDTO"];
+    };
+    AffectedReservesResponseDTO: {
+      /** Format: date */
+      date: string;
+      /** Format: int32 */
+      spaceReserves: number | string;
+      /** Format: int32 */
+      resourceReserves: number | string;
+    };
+    CalendarDayResponseDTO: {
+      /** Format: date */
+      date: string;
+      isWeekend: boolean;
+      holidays: components["schemas"]["HolidayResponseDTO"][];
+      released: boolean;
+      blocked: boolean;
+    };
+    EAccountRole: number;
+    EEmailStatus: number;
+    EHolidaySource: number;
+    EmailRequestDTO: {
+      email: string;
+    };
+    EReportReserveStatus: number;
+    EReserveStatus: number;
+    ErroResponseDTO: {
+      message: string;
+      /** Format: int32 */
+      statusCode: number | string;
+      /** @default false */
+      logout: boolean;
+    };
+    EShift: number;
+    EUsageModality: number;
+    EUsageStatus: number;
+    EUsageStep: number;
+    HolidayCreateRequestDTO: {
+      /** Format: date */
+      date: string;
+      name: string;
+    };
+    HolidayResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: date */
+      date: string;
+      name: string;
+      source: components["schemas"]["EHolidaySource"];
+    };
+    LinkedResourceDTO: {
+      /** Format: int64 */
+      reserveId: number | string;
+      /** Format: int64 */
+      resourceId: number | string;
+      name: string;
+      description: null | string;
+      /** Format: int32 */
+      quantity: number | string;
+      status: components["schemas"]["EReserveStatus"];
+    };
+    LinkedSpaceReserveDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: int64 */
+      spaceId: number | string;
+      spaceName: string;
+      status: components["schemas"]["EReserveStatus"];
+    };
+    ReleaseDatesRequestDTO: {
+      dates: string[];
+    };
+    ReportRankingDTO: {
+      highestDemand: components["schemas"]["ReportSpaceStatDTO"][];
+      lowestDemand: components["schemas"]["ReportSpaceStatDTO"][];
+      mostIdle: components["schemas"]["ReportSpaceStatDTO"][];
+    };
+    ReportReserveDTO: {
+      /** Format: int64 */
+      id: number | string;
+      spaceName: string;
+      userName: string;
+      /** Format: date */
+      dateFrom: string;
+      /** Format: date */
+      dateTo: string;
+      status: components["schemas"]["EReportReserveStatus"];
+    };
+    ReportResourceStatDTO: {
+      /** Format: int64 */
+      resourceId: number | string;
+      name: string;
+      /** Format: int32 */
+      quantity: number | string;
+      /** Format: double */
+      utilizationRate: number | string;
+      /** Format: int32 */
+      totalReserves: number | string;
+      /** Format: int32 */
+      confirmedReserves: number | string;
+      /** Format: int32 */
+      absentReserves: number | string;
+      /** Format: int32 */
+      unitsReserved: number | string;
+      /** Format: double */
+      idleRate: number | string;
+    };
+    ReportResponseDTO: {
+      /** Format: int32 */
+      fromYear: number | string;
+      /** Format: int32 */
+      fromMonth: number | string;
+      /** Format: int32 */
+      toYear: number | string;
+      /** Format: int32 */
+      toMonth: number | string;
+      /** Format: date-time */
+      generatedAt: string;
+      summary: components["schemas"]["ReportSummaryDTO"];
+      ranking: components["schemas"]["ReportRankingDTO"];
+      users: components["schemas"]["ReportUsersDTO"];
+      reserves: components["schemas"]["ReportReserveDTO"][];
+    };
+    ReportSpaceStatDTO: {
+      /** Format: int64 */
+      spaceId: number | string;
+      name: string;
+      /** Format: double */
+      occupancyRate: number | string;
+      /** Format: int32 */
+      totalReserves: number | string;
+      /** Format: int32 */
+      confirmedReserves: number | string;
+      /** Format: int32 */
+      absentReserves: number | string;
+      /** Format: double */
+      idleRate: number | string;
+    };
+    ReportSummaryDTO: {
+      /** Format: double */
+      averageOccupancyRate: number | string;
+      /** Format: double */
+      idleRate: number | string;
+      /** Format: int32 */
+      totalReserves: number | string;
+      /** Format: int32 */
+      confirmedReserves: number | string;
+      /** Format: int32 */
+      absentReserves: number | string;
+      mostDisputedSpaces: components["schemas"]["ReportSpaceStatDTO"][];
+    };
+    ReportUsersDTO: {
+      mostReserves: components["schemas"]["ReportUserStatDTO"][];
+      mostIdle: components["schemas"]["ReportUserStatDTO"][];
+    };
+    ReportUserStatDTO: {
+      accountId: string;
+      name: string;
+      registration: string;
+      /** Format: int32 */
+      totalReserves: number | string;
+      /** Format: int32 */
+      confirmedReserves: number | string;
+      /** Format: int32 */
+      absentReserves: number | string;
+      /** Format: double */
+      idleRate: number | string;
+    };
+    ReserveResourceItemDTO: {
+      /** Format: int64 */
+      resourceId: number | string;
+      /** Format: int32 */
+      quantity: number | string;
+    };
+    ResetPasswordRequestDTO: {
+      email: string;
+      token: string;
+      newPassword: string;
+    };
+    ResourceCreateRequestDTO: {
+      name: string;
+      description?: null | string;
+      /** @default true */
+      enabled: boolean;
+      /** @default false */
+      reservable: boolean;
+      /** Format: int32 */
+      quantity?: null | number | string;
+    };
+    ResourceEditRequestDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: null | string;
+      enabled: null | boolean;
+      description?: null | string;
+      reservable?: null | boolean;
+      /** Format: int32 */
+      quantity?: null | number | string;
+    };
+    ResourceReportRankingDTO: {
+      highestDemand: components["schemas"]["ReportResourceStatDTO"][];
+      lowestDemand: components["schemas"]["ReportResourceStatDTO"][];
+      mostIdle: components["schemas"]["ReportResourceStatDTO"][];
+    };
+    ResourceReportReserveDTO: {
+      /** Format: int64 */
+      id: number | string;
+      resourceName: string;
+      userName: string;
+      /** Format: int32 */
+      quantity: number | string;
+      spaceName: null | string;
+      /** Format: date */
+      dateFrom: string;
+      /** Format: date */
+      dateTo: string;
+      status: components["schemas"]["EReportReserveStatus"];
+    };
+    ResourceReportResponseDTO: {
+      /** Format: int32 */
+      fromYear: number | string;
+      /** Format: int32 */
+      fromMonth: number | string;
+      /** Format: int32 */
+      toYear: number | string;
+      /** Format: int32 */
+      toMonth: number | string;
+      /** Format: date-time */
+      generatedAt: string;
+      summary: components["schemas"]["ResourceReportSummaryDTO"];
+      ranking: components["schemas"]["ResourceReportRankingDTO"];
+      users: components["schemas"]["ReportUsersDTO"];
+      reserves: components["schemas"]["ResourceReportReserveDTO"][];
+    };
+    ResourceReportSummaryDTO: {
+      /** Format: double */
+      averageUtilizationRate: number | string;
+      /** Format: double */
+      idleRate: number | string;
+      /** Format: int32 */
+      totalReserves: number | string;
+      /** Format: int32 */
+      confirmedReserves: number | string;
+      /** Format: int32 */
+      absentReserves: number | string;
+      /** Format: int32 */
+      linkedReserves: number | string;
+      /** Format: int32 */
+      standaloneReserves: number | string;
+      mostDemandedResources: components["schemas"]["ReportResourceStatDTO"][];
+    };
+    ResourceReserveCreateRequestDTO: {
+      /** Format: date */
+      startAt: string;
+      /** Format: date */
+      endAt: string;
+      scheduleIds: (number | string)[];
+      /** Format: int32 */
+      quantity: number | string;
+      purpose: string;
+    };
+    ResourceReserveEditRequestDTO: {
+      /** Format: date */
+      startAt: null | string;
+      /** Format: date */
+      endAt: null | string;
+      scheduleIds: null | (number | string)[];
+      /** Format: int32 */
+      quantity: null | number | string;
+    };
+    ResourceReserveResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date */
+      dateFrom: string;
+      /** Format: date */
+      dateTo: string;
+      purpose: string;
+      status: components["schemas"]["EReserveStatus"];
+      /** Format: int32 */
+      quantity: number | string;
+      resource: components["schemas"]["ResourceResponseDTO"];
+      schedules: components["schemas"]["ScheduleResponseDTO"][];
+      spaceReserve: null | components["schemas"]["LinkedSpaceReserveDTO"];
+      usage?: null | components["schemas"]["UsageSummaryDTO"];
+    };
+    ResourceResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: string;
+      enabled: boolean;
+      description: null | string;
+      reservable: boolean;
+      /** Format: int32 */
+      quantity: null | number | string;
+      /** Format: int32 */
+      available: null | number | string;
+    };
+    ResourceScheduleAvailabilityDTO: {
+      /** Format: int64 */
+      scheduleId: number | string;
+      /** Format: int32 */
+      available: number | string;
+    };
+    RevokeDateRequestDTO: {
+      /** Format: date */
+      date: string;
+      keepReserves: boolean;
+    };
+    ScheduleCreateRequestDTO: {
+      /** Format: time */
+      startAt: string;
+      /** Format: time */
+      endAt: string;
+      shift: components["schemas"]["EShift"];
+      enabled: boolean;
+    };
+    ScheduleEditRequestDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: time */
+      startAt: null | string;
+      /** Format: time */
+      endAt: null | string;
+      shift: null | components["schemas"]["EShift"];
+      enabled: null | boolean;
+    };
+    ScheduleResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: time */
+      startAt: string;
+      /** Format: time */
+      endAt: string;
+      shift: components["schemas"]["EShift"];
+      enabled: boolean;
+    };
+    SignInRequestDTO: {
+      registration: string;
+      password: string;
+      /** @default false */
+      rememberMe: boolean;
+    };
+    SignInResponseDTO: {
+      accessToken: string;
+      tokenType: string;
+      /** Format: int32 */
+      expiresIn: number | string;
+    };
+    SignUpRequestDTO: {
+      username: string;
+      registration: string;
+      email: string;
+      password: string;
+    };
+    SpaceCreateRequestDTO: {
+      name: string;
+      description: string;
+      /** Format: int32 */
+      capacity: number | string;
+      locked: boolean;
+      subjects: (number | string)[];
+      resources: (number | string)[];
+    };
+    SpaceEditRequestDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: null | string;
+      description: null | string;
+      /** Format: int32 */
+      capacity: null | number | string;
+      locked: null | boolean;
+      subjects: null | (number | string)[];
+      resources: null | (number | string)[];
+    };
+    SpaceHashDataDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: string;
+    };
+    SpaceReserveCreateRequestDTO: {
+      /** Format: date */
+      startAt: string;
+      /** Format: date */
+      endAt: string;
+      scheduleIds: (number | string)[];
+      lock: boolean;
+      purpose: string;
+      resources?: null | components["schemas"]["ReserveResourceItemDTO"][];
+    };
+    SpaceReserveEditRequestDTO: {
+      /** Format: date */
+      startAt: null | string;
+      /** Format: date */
+      endAt: null | string;
+      scheduleIds: null | (number | string)[];
+      resources?: null | components["schemas"]["ReserveResourceItemDTO"][];
+    };
+    SpaceReserveResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date */
+      dateFrom: string;
+      /** Format: date */
+      dateTo: string;
+      purpose: string;
+      status: components["schemas"]["EReserveStatus"];
+      space: components["schemas"]["SpaceResponseDTO"];
+      schedules: components["schemas"]["ScheduleResponseDTO"][];
+      resources: components["schemas"]["LinkedResourceDTO"][];
+      usage?: null | components["schemas"]["UsageSummaryDTO"];
+    };
+    SpaceResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: string;
+      /** Format: int32 */
+      capacity: number | string;
+      description: string;
+      locked: boolean;
+      subjects: components["schemas"]["SpaceHashDataDTO"][];
+      resources: components["schemas"]["SpaceHashDataDTO"][];
+    };
+    SubjectCreateRequestDTO: {
+      name: string;
+      /** @default false */
+      enabled: boolean;
+    };
+    SubjectEditRequestDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: null | string;
+      enabled: null | boolean;
+    };
+    SubjectResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      name: string;
+      enabled: boolean;
+    };
+    UsageAccountDTO: {
+      id: string;
+      userName: null | string;
+      registration: string;
+    };
+    UsageEmailDTO: {
+      status: components["schemas"]["EEmailStatus"];
+      /** Format: int32 */
+      attempts: number | string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      sentAt: null | string;
+    };
+    UsageEntriesRequestDTO: {
+      entries: components["schemas"]["UsageEntryInputDTO"][];
+      /** @default false */
+      repeatForAll: boolean;
+    };
+    UsageEntryInputDTO: {
+      /** Format: int64 */
+      scheduleId: number | string;
+      className: string;
+      modality: components["schemas"]["EUsageModality"];
+      /** Format: int32 */
+      notebooksIn: number | string;
+      /** Format: int32 */
+      chargersIn: number | string;
+      /** Format: int32 */
+      notebooksOut?: null | number | string;
+      /** Format: int32 */
+      chargersOut?: null | number | string;
+    };
+    UsageEntryResponseDTO: {
+      /** Format: int64 */
+      scheduleId: number | string;
+      className: string;
+      modality: components["schemas"]["EUsageModality"];
+      /** Format: int32 */
+      notebooksIn: number | string;
+      /** Format: int32 */
+      chargersIn: number | string;
+      /** Format: int32 */
+      notebooksOut: null | number | string;
+      /** Format: int32 */
+      chargersOut: null | number | string;
+    };
+    UsageResourceDTO: {
+      /** Format: int64 */
+      resourceId: number | string;
+      name: string;
+      /** Format: int32 */
+      quantity: number | string;
+    };
+    UsageSessionResponseDTO: {
+      /** Format: int64 */
+      id: number | string;
+      /** Format: int64 */
+      spaceReserveId: null | number | string;
+      /** Format: int64 */
+      resourceReserveId: null | number | string;
+      spaceName: null | string;
+      resources: components["schemas"]["UsageResourceDTO"][];
+      account: components["schemas"]["UsageAccountDTO"];
+      /** Format: date */
+      date: string;
+      shift: components["schemas"]["EShift"];
+      status: components["schemas"]["EUsageStatus"];
+      schedules: components["schemas"]["ScheduleResponseDTO"][];
+      /** Format: date-time */
+      checkInOpensAt: string;
+      /** Format: date-time */
+      checkInClosesAt: string;
+      /** Format: date-time */
+      checkOutOpensAt: string;
+      /** Format: date-time */
+      checkOutClosesAt: string;
+      /** Format: date-time */
+      checkedInAt: null | string;
+      /** Format: date-time */
+      checkedOutAt: null | string;
+      checkedOutBy: null | components["schemas"]["UsageAccountDTO"];
+      entries: components["schemas"]["UsageEntryResponseDTO"][];
+      checkInEmail?: null | components["schemas"]["UsageEmailDTO"];
+      checkOutEmail?: null | components["schemas"]["UsageEmailDTO"];
+    };
+    UsageSummaryDTO: {
+      /** Format: int32 */
+      total: number | string;
+      /** Format: int32 */
+      scheduled: number | string;
+      /** Format: int32 */
+      checkedIn: number | string;
+      /** Format: int32 */
+      checkoutPending: number | string;
+      /** Format: int32 */
+      completed: number | string;
+      /** Format: int32 */
+      absent: number | string;
+    };
+    UsageTokenResponseDTO: {
+      step: components["schemas"]["EUsageStep"];
+      session: components["schemas"]["UsageSessionResponseDTO"];
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    ConfirmEmail: {
-        parameters: {
-            query?: {
-                UserId?: string;
-                Token?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/plain": components["schemas"]["ErroResponseDTO"];
-                    "application/json": components["schemas"]["ErroResponseDTO"];
-                    "text/json": components["schemas"]["ErroResponseDTO"];
-                };
-            };
-        };
+  ConfirmEmail: {
+    parameters: {
+      query?: {
+        UserId?: string;
+        Token?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/plain": components["schemas"]["ErroResponseDTO"];
+          "application/json": components["schemas"]["ErroResponseDTO"];
+          "text/json": components["schemas"]["ErroResponseDTO"];
+        };
+      };
+    };
+  };
 }

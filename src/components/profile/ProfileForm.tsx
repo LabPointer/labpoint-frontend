@@ -1,19 +1,41 @@
 import { useForm, useStore } from "@tanstack/react-form";
 import z from "zod";
-import { type Account, type MyAccountEditPayload, roleLabel, useEditMyAccount } from "#/lib/queries/accounts";
+import {
+  type Account,
+  type MyAccountEditPayload,
+  roleLabel,
+  useEditMyAccount,
+} from "#/lib/queries/accounts";
 import { succeeded } from "#/lib/utils/api-result";
 import { SubjectSelect } from "@/components/shared/entity-selects";
 import type { RemoteOption } from "@/components/shared/RemoteCombobox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 
 const formSchema = z.object({
-  username: z.string().trim().min(1, "Nome é obrigatório.").max(100, "Nome deve ter no máximo 100 caracteres."),
+  username: z
+    .string()
+    .trim()
+    .min(1, "Nome é obrigatório.")
+    .max(100, "Nome deve ter no máximo 100 caracteres."),
   subject: z.object({ id: z.number(), name: z.string() }).or(z.undefined()),
 });
 
@@ -47,7 +69,8 @@ export function ProfileForm({ account }: { account: Account }) {
       const payload: MyAccountEditPayload = {};
       const username = value.username.trim();
       if (username !== account.username) payload.username = username;
-      if (value.subject && value.subject.id !== initialSubject?.id) payload.subjectId = value.subject.id;
+      if (value.subject && value.subject.id !== initialSubject?.id)
+        payload.subjectId = value.subject.id;
 
       if (Object.keys(payload).length === 0) return;
 
@@ -69,8 +92,12 @@ export function ProfileForm({ account }: { account: Account }) {
           <AvatarFallback>{initials(account.username)}</AvatarFallback>
         </Avatar>
         <div className="flex min-w-0 flex-col gap-1">
-          <CardTitle className="text-lg wrap-break-word sm:text-xl">{account.username}</CardTitle>
-          <CardDescription className="break-all">{account.email}</CardDescription>
+          <CardTitle className="text-lg wrap-break-word sm:text-xl">
+            {account.username}
+          </CardTitle>
+          <CardDescription className="break-all">
+            {account.email}
+          </CardDescription>
           <Badge variant="secondary" className="w-fit">
             {roleLabel(account.role)}
           </Badge>
@@ -88,7 +115,8 @@ export function ProfileForm({ account }: { account: Account }) {
           <FieldGroup>
             <form.Field name="username">
               {(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -97,11 +125,15 @@ export function ProfileForm({ account }: { account: Account }) {
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
-                      onChange={(event) => field.handleChange(event.target.value)}
+                      onChange={(event) =>
+                        field.handleChange(event.target.value)
+                      }
                       aria-invalid={isInvalid}
                       autoComplete="name"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -121,20 +153,40 @@ export function ProfileForm({ account }: { account: Account }) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field>
-                <FieldLabel htmlFor="profile-registration">Matrícula</FieldLabel>
-                <Input id="profile-registration" value={account.registration} disabled readOnly />
+                <FieldLabel htmlFor="profile-registration">
+                  Matrícula
+                </FieldLabel>
+                <Input
+                  id="profile-registration"
+                  value={account.registration}
+                  disabled
+                  readOnly
+                />
               </Field>
               <Field>
                 <FieldLabel htmlFor="profile-email">E-mail</FieldLabel>
-                <Input id="profile-email" value={account.email} disabled readOnly />
+                <Input
+                  id="profile-email"
+                  value={account.email}
+                  disabled
+                  readOnly
+                />
               </Field>
             </div>
-            <FieldDescription>Matrícula, e-mail e cargo só podem ser alterados por um administrador.</FieldDescription>
+            <FieldDescription>
+              Matrícula, e-mail e cargo só podem ser alterados por um
+              administrador.
+            </FieldDescription>
           </FieldGroup>
         </CardContent>
 
         <CardFooter className="flex border-t bg-transparent items-center justify-end">
-          <Button type="button" variant="outline" disabled={!isDirty || isSubmitting} onClick={() => form.reset()}>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!isDirty || isSubmitting}
+            onClick={() => form.reset()}
+          >
             Descartar
           </Button>
           <Button type="submit" disabled={!isDirty || isSubmitting}>

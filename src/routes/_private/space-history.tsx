@@ -19,7 +19,11 @@ import {
   type HistoryEditFormData,
   HistoryEditModal,
 } from "@/components/history/HistoryEditModal";
-import { type HistoryFilters, HistorySearchBar, initialHistoryFilters } from "@/components/history/HistorySearchBar";
+import {
+  type HistoryFilters,
+  HistorySearchBar,
+  initialHistoryFilters,
+} from "@/components/history/HistorySearchBar";
 import { sameResources } from "@/components/reserve/ReserveResourcesField";
 import { PaginationControls } from "@/components/shared/PaginationControls";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
@@ -52,7 +56,10 @@ function RouteComponent() {
     if (!reserve || !data.range.from) return;
 
     // recursos só vão no PATCH quando o conjunto mudou (null = não mexer nos recursos)
-    const resourcesChanged = !sameResources(data.resources, activeLinkedResources(reserve));
+    const resourcesChanged = !sameResources(
+      data.resources,
+      activeLinkedResources(reserve),
+    );
     const ok = await succeeded(
       editReserve.mutateAsync({
         reserveId: Number(reserve.id),
@@ -61,7 +68,10 @@ function RouteComponent() {
           endAt: toApiDate(data.range.to ?? data.range.from),
           scheduleIds: data.schedules.map((schedule) => schedule.id),
           resources: resourcesChanged
-            ? data.resources.map((resource) => ({ resourceId: resource.id, quantity: resource.quantity }))
+            ? data.resources.map((resource) => ({
+                resourceId: resource.id,
+                quantity: resource.quantity,
+              }))
             : null,
         },
       }),
@@ -73,7 +83,8 @@ function RouteComponent() {
     const reserve = cancelDialog.target;
     if (!reserve) return;
 
-    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id)))) cancelDialog.close();
+    if (await succeeded(cancelReserve.mutateAsync(Number(reserve.id))))
+      cancelDialog.close();
   }
 
   return (

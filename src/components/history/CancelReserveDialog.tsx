@@ -42,14 +42,21 @@ export function CancelReserveDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>Cancelar reserva?</AlertDialogTitle>
           <AlertDialogDescription>
-            {userName ? `A reserva de ${userName} em ${spaceName}` : `A reserva de ${spaceName}`} será cancelada e os
-            horários voltarão a ficar disponíveis. Essa ação não pode ser desfeita.
+            {userName
+              ? `A reserva de ${userName} em ${spaceName}`
+              : `A reserva de ${spaceName}`}{" "}
+            será cancelada e os horários voltarão a ficar disponíveis. Essa ação
+            não pode ser desfeita.
             {note && <span className="mt-2 block">{note}</span>}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Voltar</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" disabled={isPending} onClick={onConfirm}>
+          <AlertDialogAction
+            variant="destructive"
+            disabled={isPending}
+            onClick={onConfirm}
+          >
             {isPending ? "Cancelando..." : "Cancelar reserva"}
           </AlertDialogAction>
         </AlertDialogFooter>

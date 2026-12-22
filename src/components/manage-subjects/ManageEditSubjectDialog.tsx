@@ -2,8 +2,21 @@ import { useForm } from "@tanstack/react-form";
 import z from "zod";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "../ui/field";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../ui/dialog";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "../ui/field";
 import { Input } from "../ui/input";
 
 export type ManageEditSubjectData = {
@@ -24,7 +37,12 @@ const formSchema = z.object({
   status: z.boolean(),
 });
 
-export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: ManageEditSubjectDialogProps) {
+export function ManageEditSubjectDialog({
+  data,
+  isOpen,
+  onClose,
+  onSubmit,
+}: ManageEditSubjectDialogProps) {
   const { name, enabled: status } = data;
   const form = useForm({
     defaultValues: {
@@ -57,7 +75,8 @@ export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: Man
         <DialogHeader>
           <DialogTitle>Editar matéria</DialogTitle>
           <DialogDescription>
-            Por favor, preencha apenas os campos que deseja alterar para prosseguir com a edição da matéria.
+            Por favor, preencha apenas os campos que deseja alterar para
+            prosseguir com a edição da matéria.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -71,7 +90,8 @@ export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: Man
             <form.Field
               name="name"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
@@ -86,7 +106,9 @@ export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: Man
                       placeholder={`Nome atual: ${name}`}
                       autoComplete="off"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -94,7 +116,8 @@ export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: Man
             <form.Field
               name="status"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Ativo</FieldLabel>
@@ -105,11 +128,19 @@ export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: Man
                         checked={field.state.value as boolean}
                         onCheckedChange={(e) => field.setValue(e)}
                       />
-                      <FieldLabel htmlFor="enabled-checkbox-basic">{field.state.value as boolean ? 'Ativo' : 'Inativo'}</FieldLabel>
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      <FieldLabel htmlFor="enabled-checkbox-basic">
+                        {(field.state.value as boolean) ? "Ativo" : "Inativo"}
+                      </FieldLabel>
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
                     </Field>
-                    <FieldDescription>Uma trava para usar da materia.</FieldDescription>
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    <FieldDescription>
+                      Uma trava para usar da materia.
+                    </FieldDescription>
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 );
               }}
@@ -118,7 +149,11 @@ export function ManageEditSubjectDialog({ data, isOpen, onClose, onSubmit }: Man
         </form>
         <DialogFooter className="flex bg-transparent border-t">
           <Field orientation="horizontal" className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => form.reset()}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => form.reset()}
+            >
               Limpar
             </Button>
             <Button type="submit" form="edit-subject-form">

@@ -42,7 +42,9 @@ type ManageResourceReserveSearchBarProps = {
   onSearch: (filters: ResourceReserveFilters) => void;
 };
 
-export function ManageResourceReserveSearchBar({ onSearch }: ManageResourceReserveSearchBarProps) {
+export function ManageResourceReserveSearchBar({
+  onSearch,
+}: ManageResourceReserveSearchBarProps) {
   const maxDate = useMemo(() => endOfYear(addYears(new Date(), 1)), []);
   const [resources, setResources] = useState<RemoteOption[]>([]);
   const [range, setRange] = useState<DateRange>(defaultRange);
@@ -87,7 +89,12 @@ export function ManageResourceReserveSearchBar({ onSearch }: ManageResourceReser
         />
       </div>
 
-      <SearchFilters activeCount={[spaces.length, accounts.length, status !== undefined].filter(Boolean).length}>
+      <SearchFilters
+        activeCount={
+          [spaces.length, accounts.length, status !== undefined].filter(Boolean)
+            .length
+        }
+      >
         <DateRangeField
           id="resource-reserve-period"
           label="Período"
@@ -99,7 +106,12 @@ export function ManageResourceReserveSearchBar({ onSearch }: ManageResourceReser
           maxDays={null}
           hint={null}
         />
-        <SpaceMultiSelect id="resource-reserve-spaces" label="Sala" value={spaces} onValueChange={setSpaces} />
+        <SpaceMultiSelect
+          id="resource-reserve-spaces"
+          label="Sala"
+          value={spaces}
+          onValueChange={setSpaces}
+        />
         <AccountMultiSelect
           id="resource-reserve-accounts"
           label="Usuários"

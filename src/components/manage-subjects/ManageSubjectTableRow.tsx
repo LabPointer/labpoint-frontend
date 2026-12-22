@@ -4,7 +4,15 @@ import { ApiError } from "#/lib/types/error-types";
 import { useApi } from "#/lib/utils/restapi";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
 import type { SubjectFilters } from "./ManageSubjectSearchBar";
 
 export type ManageSubjectTableRowProps = {
@@ -42,7 +50,10 @@ function subjectQuery(filters: SubjectFilters) {
   return query;
 }
 
-export function ManageSubjectTableRow({ props, onEdit }: ManageSubjectTableRowProps) {
+export function ManageSubjectTableRow({
+  props,
+  onEdit,
+}: ManageSubjectTableRowProps) {
   const { search, enabled } = props;
 
   const { data } = subjectQuery({ enabled, search });
@@ -51,7 +62,9 @@ export function ManageSubjectTableRow({ props, onEdit }: ManageSubjectTableRowPr
     <>
       <div className="flex flex-wrap justify-between items-center mb-6">
         <h2 className="text-xl font-bold">Materias</h2>
-        <span className="text-sm font-bold">Encontrados: {data.length || 0}</span>
+        <span className="text-sm font-bold">
+          Encontrados: {data.length || 0}
+        </span>
       </div>
       <Table className="w-full bg-white dark:bg-white/5 border dark:border-violet-500/10 shadow-md hover:shadow-lg p-4 dark:shadow-violet-300/15">
         <TableCaption>Lista de materias</TableCaption>
@@ -65,9 +78,7 @@ export function ManageSubjectTableRow({ props, onEdit }: ManageSubjectTableRowPr
         <TableBody>
           {data.map((subject) => (
             <TableRow key={subject.id}>
-              <TableCell className="font-bold w-25">
-                {subject.name}
-              </TableCell>
+              <TableCell className="font-bold w-25">{subject.name}</TableCell>
               <TableCell className="text-center">
                 {subject.enabled ? (
                   <Badge

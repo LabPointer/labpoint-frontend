@@ -18,7 +18,11 @@ interface Props {
   onSubmitForm: (email: string) => Promise<void>;
 }
 
-export function ResendEmailConfirmationForm({ onSubmitForm, isRedirectting, isSubmitting }: Props) {
+export function ResendEmailConfirmationForm({
+  onSubmitForm,
+  isRedirectting,
+  isSubmitting,
+}: Props) {
   const LinkButton = createLink(Button);
   const isDisabled = isSubmitting || isRedirectting;
 
@@ -37,7 +41,11 @@ export function ResendEmailConfirmationForm({ onSubmitForm, isRedirectting, isSu
       description="Informe seu e-mail institucional e reenviaremos o link de confirmação."
       footer={
         <Field orientation="vertical">
-          <SubmitButton form="resend-email-form" isLoading={isSubmitting} disabled={isDisabled}>
+          <SubmitButton
+            form="resend-email-form"
+            isLoading={isSubmitting}
+            disabled={isDisabled}
+          >
             Enviar
           </SubmitButton>
           <LinkButton

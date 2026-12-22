@@ -2,7 +2,13 @@ import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /** Botão de exclusão permanente das tabelas da coordenação (abre o `DeleteConfirmDialog`). */
-export function DeleteButton({ label, onClick }: { label: string; onClick: () => void }) {
+export function DeleteButton({
+  label,
+  onClick,
+}: {
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <Button
       variant="outline"

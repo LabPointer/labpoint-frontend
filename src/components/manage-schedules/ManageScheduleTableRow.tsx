@@ -1,7 +1,15 @@
 import { Pencil } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ApiError } from "#/lib/types/error-types";
 import { useApi } from "#/lib/utils/restapi";
@@ -9,7 +17,13 @@ import type { ScheduleFilters } from "./ManageScheduleSearchBar";
 
 export type ManageScheduleTableRowProps = {
   props: ScheduleFilters;
-  onEdit: (data: { id: number; startAt: string; endAt: string; enabled: boolean; shift: number; }) => void;
+  onEdit: (data: {
+    id: number;
+    startAt: string;
+    endAt: string;
+    enabled: boolean;
+    shift: number;
+  }) => void;
 };
 
 const api = useApi();
@@ -36,13 +50,16 @@ function scheduleQuery(filters: ScheduleFilters) {
       }
 
       return data ?? [];
-    }
+    },
   });
 
   return query;
 }
 
-export function ManageScheduleTableRow({ props, onEdit }: ManageScheduleTableRowProps) {
+export function ManageScheduleTableRow({
+  props,
+  onEdit,
+}: ManageScheduleTableRowProps) {
   const { shift, enabled } = props;
 
   const { data } = scheduleQuery({ enabled, shift });
@@ -51,7 +68,9 @@ export function ManageScheduleTableRow({ props, onEdit }: ManageScheduleTableRow
     <>
       <div className="flex flex-wrap justify-between items-center mb-6">
         <h2 className="text-xl font-bold">Horarios</h2>
-        <span className="text-sm font-bold">Encontrados: {data.length || 0}</span>
+        <span className="text-sm font-bold">
+          Encontrados: {data.length || 0}
+        </span>
       </div>
       <Table className="w-full bg-white dark:bg-white/5 border dark:border-violet-500/10 shadow-md hover:shadow-lg p-4 dark:shadow-violet-300/15">
         <TableCaption>Lista de horarios</TableCaption>
@@ -66,7 +85,10 @@ export function ManageScheduleTableRow({ props, onEdit }: ManageScheduleTableRow
         <TableBody>
           {data.map((schedule) => (
             <TableRow key={schedule.id}>
-              <TableCell className="font-bold w-25">{schedule.startAt.substring(0, 5)} - {schedule.endAt.substring(0, 5)}</TableCell>
+              <TableCell className="font-bold w-25">
+                {schedule.startAt.substring(0, 5)} -{" "}
+                {schedule.endAt.substring(0, 5)}
+              </TableCell>
               <TableCell className="text-center">
                 {schedule.shift === 0 ? (
                   <Badge

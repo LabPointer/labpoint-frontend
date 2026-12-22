@@ -72,8 +72,15 @@ export function HistorySearchBar({ onSearch }: HistorySearchBarProps) {
 
   return (
     <SearchPanel className="w-full">
-      <SpaceMultiSelect id="history-spaces" label="Salas" value={spaces} onValueChange={setSpaces} />
-      <SearchFilters activeCount={[status !== undefined].filter(Boolean).length}>
+      <SpaceMultiSelect
+        id="history-spaces"
+        label="Salas"
+        value={spaces}
+        onValueChange={setSpaces}
+      />
+      <SearchFilters
+        activeCount={[status !== undefined].filter(Boolean).length}
+      >
         <DateRangeField
           id="history-period"
           label="Período"
@@ -92,7 +99,11 @@ export function HistorySearchBar({ onSearch }: HistorySearchBarProps) {
           value={status}
           onValueChange={setStatus}
         />
-        <PageLimitSelect id="history-limit" value={limit} onValueChange={setLimit} />
+        <PageLimitSelect
+          id="history-limit"
+          value={limit}
+          onValueChange={setLimit}
+        />
       </SearchFilters>
     </SearchPanel>
   );

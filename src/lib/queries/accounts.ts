@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import type { components } from "#/lib/utils/api";
 import { assertOk, unwrap, unwrapList } from "#/lib/utils/api-result";
@@ -19,7 +24,9 @@ export const ROLE_RANK = { User: 0, Admin: 1, Root: 2 } as const;
 export function highestRole(roles: readonly string[] | undefined): number {
   return Math.max(
     ROLE_RANK.User,
-    ...(roles ?? []).map((role) => ROLE_RANK[role as keyof typeof ROLE_RANK] ?? ROLE_RANK.User),
+    ...(roles ?? []).map(
+      (role) => ROLE_RANK[role as keyof typeof ROLE_RANK] ?? ROLE_RANK.User,
+    ),
   );
 }
 
@@ -44,7 +51,8 @@ export type AccountParams = {
 
 export const accountKeys = {
   all: ["accounts"] as const,
-  list: (params: AccountParams) => [...accountKeys.all, "list", params] as const,
+  list: (params: AccountParams) =>
+    [...accountKeys.all, "list", params] as const,
   me: () => [...accountKeys.all, "me"] as const,
 };
 
@@ -52,11 +60,17 @@ export const accountKeys = {
 export function useMe() {
   return useQuery({
     queryKey: accountKeys.me(),
-    queryFn: async ({ signal }) => unwrap(await api.GET("/account/@me", { signal }), "Erro ao carregar seu perfil."),
+    queryFn: async ({ signal }) =>
+      unwrap(
+        await api.GET("/account/@me", { signal }),
+        "Erro ao carregar seu perfil.",
+      ),
   });
 }
 
-export type MyAccountEditPayload = Partial<components["schemas"]["AccountEditRequestDTO"]>;
+export type MyAccountEditPayload = Partial<
+  components["schemas"]["AccountEditRequestDTO"]
+>;
 
 /**
  * Edita a própria conta. O backend regrava o cookie `auth-info`; `router.invalidate()` faz o `__root__`
@@ -67,8 +81,14 @@ export function useEditMyAccount() {
   const router = useRouter();
 
   return useMutation({
-    mutationFn: async ({ username = null, subjectId = null }: MyAccountEditPayload) =>
-      unwrap(await api.PATCH("/account/edit", { body: { username, subjectId } }), "Erro ao atualizar perfil."),
+    mutationFn: async ({
+      username = null,
+      subjectId = null,
+    }: MyAccountEditPayload) =>
+      unwrap(
+        await api.PATCH("/account/edit", { body: { username, subjectId } }),
+        "Erro ao atualizar perfil.",
+      ),
     onSuccess: async (account) => {
       notifySuccess("Perfil atualizado com sucesso!");
       queryClient.setQueryData(accountKeys.me(), account);
@@ -82,11 +102,25 @@ const DEFAULT_LIMIT = 30;
 
 /** Todos os filtros (busca, cargo, status e matéria) são aplicados no servidor. */
 export function useAccounts(
-  { search, role, enabled, subjectId, limit = DEFAULT_LIMIT, page }: AccountParams = {},
+  {
+    search,
+    role,
+    enabled,
+    subjectId,
+    limit = DEFAULT_LIMIT,
+    page,
+  }: AccountParams = {},
   options: { enabled?: boolean } = {},
 ) {
   return useQuery({
-    queryKey: accountKeys.list({ search: search || undefined, role, enabled, subjectId, limit, page }),
+    queryKey: accountKeys.list({
+      search: search || undefined,
+      role,
+      enabled,
+      subjectId,
+      limit,
+      page,
+    }),
     queryFn: async ({ signal }) =>
       unwrapList(
         await api.GET("/account/admin", {
@@ -126,7 +160,10 @@ export function useAccountsPage(
   const apiPage = page + FIRST_API_PAGE;
   const current = useAccounts({ ...params, limit, page: apiPage });
   const isFull = current.data?.length === limit;
-  const next = useAccounts({ ...params, limit, page: apiPage + 1 }, { enabled: isFull });
+  const next = useAccounts(
+    { ...params, limit, page: apiPage + 1 },
+    { enabled: isFull },
+  );
 
   return {
     items: current.data ?? [],
@@ -139,13 +176,15 @@ export function useAccountsPage(
   };
 }
 
-export type AccountEditPayload = components["schemas"]["AdminAccountEditRequestDTO"];
+export type AccountEditPayload =
+  components["schemas"]["AdminAccountEditRequestDTO"];
 
 export function useEditAccount() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: AccountEditPayload) => assertOk(await api.PATCH("/account/admin/edit", { body })),
+    mutationFn: async (body: AccountEditPayload) =>
+      assertOk(await api.PATCH("/account/admin/edit", { body })),
     onSuccess: () => {
       notifySuccess("Usuário editado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: accountKeys.all });
@@ -162,8 +201,9 @@ export function useDeleteAccount() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["AdminAccountDeleteRequestDTO"]) =>
-      assertOk(await api.DELETE("/account/admin/delete", { body })),
+    mutationFn: async (
+      body: components["schemas"]["AdminAccountDeleteRequestDTO"],
+    ) => assertOk(await api.DELETE("/account/admin/delete", { body })),
     onSuccess: () => {
       notifySuccess("Usuário excluído permanentemente.");
       return queryClient.invalidateQueries();

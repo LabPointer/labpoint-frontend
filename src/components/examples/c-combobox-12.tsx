@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { Fragment } from "react"
+import { Fragment } from "react";
 
 import {
   Combobox,
@@ -13,13 +13,13 @@ import {
   ComboboxList,
   ComboboxValue,
   useComboboxAnchor,
-} from "#/components/ui/combobox.tsx"
-import { Field } from "#/components/ui/field.tsx"
+} from "#/components/ui/combobox.tsx";
+import { Field } from "#/components/ui/field.tsx";
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 
 export function Pattern() {
-  const anchor = useComboboxAnchor()
+  const anchor = useComboboxAnchor();
 
   return (
     <Field className="max-w-xs">
@@ -53,5 +53,5 @@ export function Pattern() {
         </ComboboxContent>
       </Combobox>
     </Field>
-  )
+  );
 }

@@ -3,7 +3,10 @@ import { memo, useMemo } from "react";
 import type { Reserve } from "#/lib/queries/reserves";
 import { isActiveReserveStatus } from "#/lib/queries/resource-reserves";
 import { reportCount } from "#/lib/queries/usage";
-import { RESERVE_CARD_CLASS, ReserveCardIcon } from "@/components/shared/ReserveCardParts";
+import {
+  RESERVE_CARD_CLASS,
+  ReserveCardIcon,
+} from "@/components/shared/ReserveCardParts";
 import {
   HistoryCardActions,
   ReservePeriodStat,
@@ -33,12 +36,18 @@ export const HistoryCard = memo(function HistoryCard({
 }: HistoryCardProps) {
   // só os recursos ainda ativos (cancelados/recusados individualmente não aparecem)
   const linkedResources = useMemo(
-    () => (reserve.resources ?? []).filter((resource) => isActiveReserveStatus(resource.status)),
+    () =>
+      (reserve.resources ?? []).filter((resource) =>
+        isActiveReserveStatus(resource.status),
+      ),
     [reserve.resources],
   );
 
   return (
-    <Card aria-label={`Reserva de ${reserve.space.name}`} className={RESERVE_CARD_CLASS}>
+    <Card
+      aria-label={`Reserva de ${reserve.space.name}`}
+      className={RESERVE_CARD_CLASS}
+    >
       {/* Identificação: sala, capacidade e situação da reserva */}
       <CardHeader className="flex flex-row items-start gap-3 p-0">
         <ReserveCardIcon>
@@ -59,11 +68,17 @@ export const HistoryCard = memo(function HistoryCard({
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-4 p-0">
-        <ReservePeriodStat dateFrom={reserve.dateFrom} dateTo={reserve.dateTo} />
+        <ReservePeriodStat
+          dateFrom={reserve.dateFrom}
+          dateTo={reserve.dateTo}
+        />
         <ReserveSchedules schedules={reserve.schedules} />
 
         {linkedResources.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5" aria-label="Recursos reservados junto">
+          <ul
+            className="flex flex-wrap gap-1.5"
+            aria-label="Recursos reservados junto"
+          >
             {linkedResources.map((resource) => (
               <li key={resource.reserveId}>
                 <Badge
@@ -71,7 +86,9 @@ export const HistoryCard = memo(function HistoryCard({
                   className="max-w-48 rounded-md border-violet-500/20 bg-violet-500/5 font-medium text-violet-700 dark:bg-violet-400/10 dark:text-violet-200"
                 >
                   <span className="truncate">{resource.name}</span>
-                  <span className="tabular-nums opacity-70">× {resource.quantity}</span>
+                  <span className="tabular-nums opacity-70">
+                    × {resource.quantity}
+                  </span>
                 </Badge>
               </li>
             ))}

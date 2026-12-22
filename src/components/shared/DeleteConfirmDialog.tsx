@@ -58,16 +58,27 @@ export function DeleteConfirmDialog({
       <AlertDialogContent>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir {entityLabel} permanentemente?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Excluir {entityLabel} permanentemente?
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              <span className="font-semibold wrap-break-word text-foreground">{itemName}</span> será excluído de vez.{" "}
-              {consequences} Essa ação não pode ser desfeita. Se quiser só tirar de uso, desative em vez de excluir.
+              <span className="font-semibold wrap-break-word text-foreground">
+                {itemName}
+              </span>{" "}
+              será excluído de vez. {consequences} Essa ação não pode ser
+              desfeita. Se quiser só tirar de uso, desative em vez de excluir.
             </AlertDialogDescription>
           </AlertDialogHeader>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor={inputId} className="text-sm leading-snug font-normal">
-              Para confirmar, digite <span className="font-semibold wrap-break-word select-all">{itemName}</span>
+            <Label
+              htmlFor={inputId}
+              className="text-sm leading-snug font-normal"
+            >
+              Para confirmar, digite{" "}
+              <span className="font-semibold wrap-break-word select-all">
+                {itemName}
+              </span>
             </Label>
             <Input
               id={inputId}
@@ -83,7 +94,11 @@ export function DeleteConfirmDialog({
             <AlertDialogCancel type="button" disabled={isPending}>
               Voltar
             </AlertDialogCancel>
-            <Button type="submit" variant="destructive" disabled={!matches || isPending}>
+            <Button
+              type="submit"
+              variant="destructive"
+              disabled={!matches || isPending}
+            >
               <Trash2 className="size-4" />
               {isPending ? "Excluindo..." : "Excluir permanentemente"}
             </Button>

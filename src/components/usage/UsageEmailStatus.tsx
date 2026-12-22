@@ -23,7 +23,11 @@ const CLASSES: Record<number, string> = {
 
 function describe(email: UsageEmail | null | undefined) {
   if (!email)
-    return { label: "Não gerado", className: "text-muted-foreground", title: "O aviso ainda não foi gerado." };
+    return {
+      label: "Não gerado",
+      className: "text-muted-foreground",
+      title: "O aviso ainda não foi gerado.",
+    };
   const status = Number(email.status);
   const attempts = Number(email.attempts);
   const title =
@@ -36,7 +40,11 @@ function describe(email: UsageEmail | null | undefined) {
           : attempts > 0
             ? `Aguardando nova tentativa (${attempts} falha(s) até agora).`
             : "Aguardando envio.";
-  return { label: LABELS[status] ?? "—", className: CLASSES[status] ?? "", title };
+  return {
+    label: LABELS[status] ?? "—",
+    className: CLASSES[status] ?? "",
+    title,
+  };
 }
 
 /** Situação dos avisos por e-mail de check-in e check-out de uma sessão (fila do serviço de e-mail). */

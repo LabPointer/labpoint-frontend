@@ -1,5 +1,4 @@
-
 type EmailConmfirmationQuery = {
-    userId: string;
-    token: string;
-}
+  userId: string;
+  token: string;
+};

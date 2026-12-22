@@ -57,7 +57,9 @@ function RouteComponent() {
       <Alert variant="destructive" className="max-w-sm">
         <XCircle className="size-4" />
         <AlertTitle>Falha ao confirmar email</AlertTitle>
-        <AlertDescription>Redirecionando para a página de login...</AlertDescription>
+        <AlertDescription>
+          Redirecionando para a página de login...
+        </AlertDescription>
       </Alert>
     );
   }
@@ -66,7 +68,9 @@ function RouteComponent() {
     <Alert className="max-w-sm border-green-500/40 bg-green-500/10 text-green-700 dark:text-green-400">
       <CheckCircle className="size-4 text-green-600 dark:text-green-400" />
       <AlertTitle>Email confirmado!</AlertTitle>
-      <AlertDescription>Redirecionando para a página de login...</AlertDescription>
+      <AlertDescription>
+        Redirecionando para a página de login...
+      </AlertDescription>
     </Alert>
   );
 }
