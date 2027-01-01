@@ -12,7 +12,7 @@
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
-    "generate:types": "bunx openapi-typescript http://localhost:8080/openapi/v1.json -o src/lib/utils/api.ts"
+    "generate:api": "orval"
   },
   "dependencies": {
     "@base-ui/react": "latest",
@@ -43,7 +43,6 @@
     "jspdf-autotable": "latest",
     "lucide-react": "latest",
     "next-themes": "latest",
-    "openapi-fetch": "latest",
     "react": "latest",
     "react-day-picker": "latest",
     "react-dom": "latest",
@@ -69,6 +68,7 @@
     "@types/react-dom": "latest",
     "@vitejs/plugin-react": "latest",
     "nitro": "npm:nitro-nightly@latest",
+    "orval": "8.55.0",
     "typescript": "latest",
     "vite": "latest"
   },

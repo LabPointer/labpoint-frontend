@@ -16,10 +16,10 @@ O frontend usa apenas o arquivo `.env` (copie de `.env.example`):
 ```env
 HOST=0.0.0.0
 PORT=3000
-VITE_API_URL=http://localhost:8080
+VITE_API_URL=
 ```
 
-O navegador sempre chama `/api` na própria origem (`localhost` ou IP da máquina na rede local), e o frontend encaminha as requisições para `VITE_API_URL` (tanto em desenvolvimento quanto em produção).
+O navegador chama o backend **direto** (sem proxy). `VITE_API_URL` é gravada no build; vazia, usa a porta 8080 do mesmo host. O backend precisa liberar a origem do front no CORS com credenciais, e o cookie `auth-info` precisa ser emitido com `Path=/` (em domínios diferentes, com `Domain` compartilhado) para o SSR enxergá-lo.
 
 ## Comandos
 
@@ -29,7 +29,7 @@ Rodar a aplicação:
 bun install            # Instala as dependências
 bun run dev            # Roda localmente em http://localhost:3000
 bun run dev:host       # Roda exposto na rede local (http://<ip-da-maquina>)
-bun run generate:types # Atualiza a tipagem das rotas do backend para facilitar a requisição
+bun run generate:api # Gera com o Orval os tipos e funções da API (backend rodando) em src/lib/api/generated
 ```
 
 > [!WARNING]

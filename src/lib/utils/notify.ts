@@ -1,6 +1,8 @@
 import { toast } from "sonner";
 import { ApiError } from "#/lib/types/error-types";
-import { type components } from "#/lib/utils/api";
+import type {
+  ErroResponseDTO,
+} from "#/lib/api/generated/model";
 
 const base = { duration: 3000, position: "bottom-center" } as const;
 
@@ -12,11 +14,11 @@ export function notifySuccess(message: string) {
 }
 
 export function notifyError(
-  error: ApiError | components["schemas"]["ErroResponseDTO"] | undefined,
+  error: ApiError | ErroResponseDTO | undefined,
 ) {
   const message =
     error instanceof ApiError
-      ? `Erro ${error.status}: ${error.message}`
+      ? `Erro ${error.status}: ${error.message || "Erro desconhecido."}`
       : error
         ? `Erro ${error.statusCode}: ${error.message}`
         : "Erro desconhecido.";

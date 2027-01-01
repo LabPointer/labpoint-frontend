@@ -11,9 +11,9 @@ import {
   TableRow,
 } from "../ui/table";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ApiError } from "#/lib/types/error-types";
-import { useApi } from "#/lib/utils/restapi";
 import type { ResourceFilters } from "./ManageResourceSearchBar";
+import { getResource } from "#/lib/api/generated/endpoints";
+import { unwrapList } from "#/lib/utils/api-result";
 
 export type ManageResourceTableRowProps = {
   props: ResourceFilters;
@@ -25,31 +25,20 @@ export type ManageResourceTableRowProps = {
   }) => void;
 };
 
-const api = useApi();
-
 function resourceQuery({ search, canReserve, enabled }: ResourceFilters) {
   const query = useSuspenseQuery({
     queryKey: ["resource-data", search, canReserve, enabled],
     queryFn: async () => {
-      const res = await api.GET("/resource", {
-        params: {
-          query: {
+      return unwrapList(
+        getResource({
             Name: search,
-            CanReserve: canReserve,
+            Reservable: canReserve,
             Enabled: enabled,
-            limit: 30,
-            offset: 0,
-          },
-        },
-      });
-
-      const { response, data, error } = res;
-
-      if (!response.ok && error) {
-        throw new ApiError(error.message, response.status, error.logout);
-      }
-
-      return data ?? [];
+            Limit: 30,
+            Offset: 0,
+          }),
+        "Erro ao carregar dados.",
+      );
     },
   });
 

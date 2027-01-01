@@ -4,10 +4,16 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  getSpaceReserveAdmin,
+  patchSpaceReserveAdminEditReserveId,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AdminSpaceReserveEditRequestDTO,
+  AdminSpaceReserveResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 import {
   invalidateReservations,
   RESERVE_STATUS,
@@ -15,7 +21,7 @@ import {
 } from "./reserves";
 
 export type AdminReserve =
-  components["schemas"]["AdminSpaceReserveResponseDTO"];
+  AdminSpaceReserveResponseDTO;
 
 export type AdminReserveParams = {
   /** só reservas desses espaços (vazio = todos) */
@@ -48,26 +54,21 @@ export function useAdminReserves(params: AdminReserveParams) {
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/space-reserve/admin", {
-          params: {
-            query: {
+        getSpaceReserveAdmin({
               SpaceIds: spaceIds?.length ? spaceIds : undefined,
               StartAt: startAt,
               EndAt: endAt,
               ScheduleIds: scheduleIds?.length ? scheduleIds : undefined,
               AccountIds: accountIds?.length ? accountIds : undefined,
               Status: status,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar reservas.",
       ),
     placeholderData: keepPreviousData,
   });
 }
 
-type AdminEditBody = components["schemas"]["AdminSpaceReserveEditRequestDTO"];
+type AdminEditBody = AdminSpaceReserveEditRequestDTO;
 
 /** Campos `null` não são alterados pelo backend. */
 export function useEditAdminReserve() {
@@ -82,10 +83,7 @@ export function useEditAdminReserve() {
       body: AdminEditBody;
     }) =>
       assertOk(
-        await api.PATCH("/space-reserve/admin/edit/{reserveId}", {
-          params: { path: { reserveId } },
-          body,
-        }),
+        patchSpaceReserveAdminEditReserveId(reserveId, body),
       ),
     onSuccess: () => {
       notifySuccess("Reserva atualizada com sucesso!");
@@ -102,15 +100,12 @@ export function useCancelAdminReserve() {
   return useMutation({
     mutationFn: async (reserveId: number) =>
       assertOk(
-        await api.PATCH("/space-reserve/admin/edit/{reserveId}", {
-          params: { path: { reserveId } },
-          body: {
+        patchSpaceReserveAdminEditReserveId(reserveId, {
             status: RESERVE_STATUS.CANCELED,
             startAt: null,
             endAt: null,
             scheduleIds: null,
-          },
-        }),
+          }),
       ),
     onSuccess: () => {
       notifySuccess("Reserva cancelada com sucesso!");

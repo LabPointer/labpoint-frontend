@@ -5,10 +5,24 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { endOfMonth, startOfMonth } from "date-fns";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteResourceReserveCancelResourceReserveId,
+  getResourceReserve,
+  getResourceReserveAdmin,
+  patchResourceReserveAdminEditResourceReserveId,
+  patchResourceReserveEditResourceReserveId,
+  postResourceReserveCreateResourceId,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AdminResourceReserveEditRequestDTO,
+  AdminResourceReserveResponseDTO,
+  LinkedResourceDTO,
+  ResourceReserveCreateRequestDTO,
+  ResourceReserveEditRequestDTO,
+  ResourceReserveResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 import {
   invalidateReservations,
   RESERVE_STATUS,
@@ -17,11 +31,11 @@ import {
 } from "./reserves";
 
 export type ResourceReserve =
-  components["schemas"]["ResourceReserveResponseDTO"];
+  ResourceReserveResponseDTO;
 export type AdminResourceReserve =
-  components["schemas"]["AdminResourceReserveResponseDTO"];
+  AdminResourceReserveResponseDTO;
 /** Recurso vinculado a uma reserva de sala (vem dentro da reserva de sala). */
-export type LinkedResource = components["schemas"]["LinkedResourceDTO"];
+export type LinkedResource = LinkedResourceDTO;
 
 export type MyResourceReserveParams = {
   /** nome ou descrição do recurso */
@@ -90,9 +104,7 @@ export function useMyResourceReserves(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/resource-reserve", {
-          params: {
-            query: {
+        getResourceReserve({
               SearchQuery: search || undefined,
               StartAt: startAt,
               EndAt: endAt,
@@ -102,10 +114,7 @@ export function useMyResourceReserves(
               Standalone: standalone,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar reservas de recurso.",
       ),
     enabled: options.enabled ?? true,
@@ -161,9 +170,7 @@ export function useAdminResourceReserves(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/resource-reserve/admin", {
-          params: {
-            query: {
+        getResourceReserveAdmin({
               ResourceIds: resourceIds?.length ? resourceIds : undefined,
               StartAt: startAt,
               EndAt: endAt,
@@ -172,10 +179,7 @@ export function useAdminResourceReserves(
               Status: status,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar reservas de recurso.",
       ),
     enabled: options.enabled ?? true,
@@ -192,13 +196,10 @@ export function useCreateResourceReserve() {
       body,
     }: {
       resourceId: number;
-      body: components["schemas"]["ResourceReserveCreateRequestDTO"];
+      body: ResourceReserveCreateRequestDTO;
     }) =>
       assertOk(
-        await api.POST("/resource-reserve/create/{resourceId}", {
-          params: { path: { resourceId } },
-          body,
-        }),
+        postResourceReserveCreateResourceId(resourceId, body),
       ),
     onSuccess: () => {
       notifySuccess("Recurso reservado com sucesso!");
@@ -218,13 +219,10 @@ export function useEditResourceReserve() {
       body,
     }: {
       reserveId: number;
-      body: components["schemas"]["ResourceReserveEditRequestDTO"];
+      body: ResourceReserveEditRequestDTO;
     }) =>
       assertOk(
-        await api.PATCH("/resource-reserve/edit/{resourceReserveId}", {
-          params: { path: { resourceReserveId: reserveId } },
-          body,
-        }),
+        patchResourceReserveEditResourceReserveId(reserveId, body),
       ),
     onSuccess: () => {
       notifySuccess("Reserva de recurso atualizada com sucesso!");
@@ -240,9 +238,7 @@ export function useCancelResourceReserve() {
   return useMutation({
     mutationFn: async (reserveId: number) =>
       assertOk(
-        await api.DELETE("/resource-reserve/cancel/{resourceReserveId}", {
-          params: { path: { resourceReserveId: reserveId } },
-        }),
+        deleteResourceReserveCancelResourceReserveId(reserveId),
       ),
     onSuccess: () => {
       notifySuccess("Reserva de recurso cancelada com sucesso!");
@@ -253,7 +249,7 @@ export function useCancelResourceReserve() {
 }
 
 type AdminResourceEditBody =
-  components["schemas"]["AdminResourceReserveEditRequestDTO"];
+  AdminResourceReserveEditRequestDTO;
 
 export function useEditAdminResourceReserve() {
   const queryClient = useQueryClient();
@@ -267,10 +263,7 @@ export function useEditAdminResourceReserve() {
       body: AdminResourceEditBody;
     }) =>
       assertOk(
-        await api.PATCH("/resource-reserve/admin/edit/{resourceReserveId}", {
-          params: { path: { resourceReserveId: reserveId } },
-          body,
-        }),
+        patchResourceReserveAdminEditResourceReserveId(reserveId, body),
       ),
     onSuccess: () => {
       notifySuccess("Reserva de recurso atualizada com sucesso!");
@@ -287,16 +280,13 @@ export function useCancelAdminResourceReserve() {
   return useMutation({
     mutationFn: async (reserveId: number) =>
       assertOk(
-        await api.PATCH("/resource-reserve/admin/edit/{resourceReserveId}", {
-          params: { path: { resourceReserveId: reserveId } },
-          body: {
+        patchResourceReserveAdminEditResourceReserveId(reserveId, {
             status: RESERVE_STATUS.CANCELED,
             startAt: null,
             endAt: null,
             scheduleIds: null,
             quantity: null,
-          },
-        }),
+          }),
       ),
     onSuccess: () => {
       notifySuccess("Reserva de recurso cancelada com sucesso!");

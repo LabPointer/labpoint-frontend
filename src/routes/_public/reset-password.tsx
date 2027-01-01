@@ -1,9 +1,10 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import z from "zod";
 import { ResetPasswordForm } from "#/components/ResetPasswordForm";
-import { api } from "#/lib/utils/restapi";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { useState } from "react";
+import { postAuthResetPassword } from "#/lib/api/generated/endpoints";
+import type { ApiError } from "#/lib/types/error-types";
 
 const tokenSearchSchema = z.object({
   email: z.email("Email inválido"),
@@ -26,14 +27,13 @@ function RouteComponent() {
 
   async function handleFormSubmit(newPassword: string) {
     setIsSubmitting(true);
-    const { response, error } = await api.POST("/auth/reset-password", {
-      body: { email, token, newPassword },
-    });
-    setIsSubmitting(false);
-
-    if (!response.ok && error) {
-      notifyError(error);
+    try {
+      await postAuthResetPassword({ email, token, newPassword });
+    } catch (error) {
+      notifyError(error as ApiError);
       return;
+    } finally {
+      setIsSubmitting(false);
     }
 
     setIsRedirecting(true);

@@ -27,7 +27,6 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import { api } from "#/lib/utils/restapi";
 import { NotificationDot } from "@/components/shared/NotificationDot";
 import {
   DropdownMenu,
@@ -52,6 +51,7 @@ import {
 import { useCheckOutAlerts } from "@/components/usage/use-check-out-alerts";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
+import { postAuthSignOut } from "#/lib/api/generated/endpoints";
 
 const LinkButton = createLink(Button);
 
@@ -237,7 +237,7 @@ export function AppSidebar() {
   const checkOutAlerts = useCheckOutAlerts({ isAdmin });
 
   async function handleLogout() {
-    await api.POST("/auth/sign-out");
+    await postAuthSignOut().catch(console.error);
     await router.invalidate();
   }
 

@@ -15,14 +15,24 @@ import {
 } from "date-fns";
 import { useCallback } from "react";
 import type { ReservationStatus } from "#/lib/types/reservation-types";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteSpaceReserveCancelId,
+  getSpaceReserve,
+  getSpaceReserveExistingSchedulesSpaceId,
+  patchSpaceReserveEditReserveId,
+  postSpaceReserveCreateSpaceId,
+} from "#/lib/api/generated/endpoints";
+import type {
+  SpaceReserveCreateRequestDTO,
+  SpaceReserveEditRequestDTO,
+  SpaceReserveResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 import { resourceKeys } from "./resources";
 import type { Schedule } from "./schedules";
 
-export type Reserve = components["schemas"]["SpaceReserveResponseDTO"];
+export type Reserve = SpaceReserveResponseDTO;
 
 /** Valores de `EReserveStatus` no backend (Models/Types.cs): Booking, Confirmed, Canceled, Rejected, Blocked. */
 export const RESERVE_STATUS: Record<ReservationStatus, number> = {
@@ -130,13 +140,10 @@ export function useMonthReserves({
     queryFn: async ({ signal }) =>
       // O api.ts tipa o 200 de GET /space-reserve como SpaceResponseDTO[] (anotação errada no controller),
       // mas o corpo real é SpaceReserveResponseDTO[].
-      unwrapList(
-        await api.GET("/space-reserve", {
-          params: { query: { StartAt: startAt, EndAt: endAt } },
-          signal,
-        }),
+      (await unwrapList(
+        getSpaceReserve({ StartAt: startAt, EndAt: endAt }, { signal }),
         "Erro ao buscar reservas.",
-      ) as unknown as Reserve[],
+      )) as unknown as Reserve[],
     select,
     placeholderData: keepPreviousData,
   });
@@ -172,20 +179,15 @@ export function useRangeReserves({
   return useQuery({
     queryKey: reserveKeys.range(startAt, endAt, status, spaceIds),
     queryFn: async ({ signal }) =>
-      unwrapList(
-        await api.GET("/space-reserve", {
-          params: {
-            query: {
+      (await unwrapList(
+        getSpaceReserve({
               StartAt: windowStart,
               EndAt: windowEnd,
               Status: status,
               SpaceIds: spaceIds?.length ? spaceIds : undefined,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar reservas.",
-      ) as unknown as Reserve[],
+      )) as unknown as Reserve[],
     select,
     placeholderData: keepPreviousData,
   });
@@ -207,13 +209,7 @@ export function useExistingSchedules(
     queryKey: reserveKeys.existingSchedules(spaceId ?? 0, startAt, endAt),
     queryFn: async ({ signal }): Promise<Schedule[]> =>
       unwrapList(
-        await api.GET("/space-reserve/existing-schedules/{spaceId}", {
-          params: {
-            path: { spaceId: spaceId ?? 0 },
-            query: { StartAt: startAt, EndAt: endAt },
-          },
-          signal,
-        }),
+        getSpaceReserveExistingSchedulesSpaceId(spaceId ?? 0, { StartAt: startAt, EndAt: endAt }, { signal }),
         "Erro ao buscar horários ocupados.",
       ),
     enabled: Boolean(from) && spaceId !== undefined,
@@ -229,13 +225,10 @@ export function useCreateReserve() {
       body,
     }: {
       spaceId: number;
-      body: components["schemas"]["SpaceReserveCreateRequestDTO"];
+      body: SpaceReserveCreateRequestDTO;
     }) =>
       assertOk(
-        await api.POST("/space-reserve/create/{spaceId}", {
-          params: { path: { spaceId } },
-          body,
-        }),
+        postSpaceReserveCreateSpaceId(spaceId, body),
       ),
     onSuccess: () => {
       notifySuccess("Reserva criada com sucesso!");
@@ -254,13 +247,10 @@ export function useEditReserve() {
       body,
     }: {
       reserveId: number;
-      body: components["schemas"]["SpaceReserveEditRequestDTO"];
+      body: SpaceReserveEditRequestDTO;
     }) =>
       assertOk(
-        await api.PATCH("/space-reserve/edit/{reserveId}", {
-          params: { path: { reserveId } },
-          body,
-        }),
+        patchSpaceReserveEditReserveId(reserveId, body),
       ),
     onSuccess: () => {
       notifySuccess("Reserva atualizada com sucesso!");
@@ -276,9 +266,7 @@ export function useCancelReserve() {
   return useMutation({
     mutationFn: async (id: number) =>
       assertOk(
-        await api.DELETE("/space-reserve/cancel/{id}", {
-          params: { path: { id } },
-        }),
+        deleteSpaceReserveCancelId(id),
       ),
     onSuccess: () => {
       notifySuccess("Reserva cancelada com sucesso!");

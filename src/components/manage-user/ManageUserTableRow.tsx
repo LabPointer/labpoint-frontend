@@ -10,10 +10,10 @@ import {
   TableRow,
 } from "../ui/table";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ApiError } from "#/lib/types/error-types";
-import { useApi } from "#/lib/utils/restapi";
 import type { UserSearchFilters } from "./ManageUserSearchBar";
 import { Pencil } from "lucide-react";
+import { getAccountAdmin } from "#/lib/api/generated/endpoints";
+import { unwrapList } from "#/lib/utils/api-result";
 
 export type ManageUserTableRowProps = {
   props: UserSearchFilters;
@@ -26,8 +26,6 @@ const roleRecord: Record<number, string> = {
   2: "Root",
 };
 
-const api = useApi();
-
 function userQuery({
   searchQuery,
   role,
@@ -37,26 +35,17 @@ function userQuery({
   const query = useSuspenseQuery({
     queryKey: ["user-data", searchQuery, role, subjectId, status],
     queryFn: async () => {
-      const res = await api.GET("/account/admin", {
-        params: {
-          query: {
+      return unwrapList(
+        getAccountAdmin({
             SearchQuery: searchQuery,
             Role: role,
             SubjectId: subjectId,
             Enabled: status,
             Offset: 0,
             Limit: 30,
-          },
-        },
-      });
-
-      const { response, data, error } = res;
-
-      if (!response.ok && error) {
-        throw new ApiError(error.message, response.status, error.logout);
-      }
-
-      return data ?? [];
+          }),
+        "Erro ao carregar dados.",
+      );
     },
   });
 

@@ -1,12 +1,18 @@
 import { format, parseISO } from "date-fns";
-import type { components } from "#/lib/utils/api";
+import type {
+  ReportResourceStatDTO,
+  ReportResponseDTO,
+  ReportSpaceStatDTO,
+  ReportUserStatDTO,
+  ResourceReportResponseDTO,
+} from "#/lib/api/generated/model";
 import { isSinglePeriod, type MonthYearPeriod } from "#/lib/utils/month-year";
 
-type ApiReport = components["schemas"]["ReportResponseDTO"];
-type ApiSpaceStat = components["schemas"]["ReportSpaceStatDTO"];
-type ApiUserStat = components["schemas"]["ReportUserStatDTO"];
-type ApiResourceReport = components["schemas"]["ResourceReportResponseDTO"];
-type ApiResourceStat = components["schemas"]["ReportResourceStatDTO"];
+type ApiReport = ReportResponseDTO;
+type ApiSpaceStat = ReportSpaceStatDTO;
+type ApiUserStat = ReportUserStatDTO;
+type ApiResourceReport = ResourceReportResponseDTO;
+type ApiResourceStat = ReportResourceStatDTO;
 
 /** Relatório de salas (ocupação) ou de recursos reserváveis (utilização). */
 export type ReportKind = "spaces" | "resources";

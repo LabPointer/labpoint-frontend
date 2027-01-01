@@ -1,4 +1,3 @@
-import { api } from "#/lib/utils/restapi";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
@@ -6,6 +5,8 @@ import { CheckCircle, XCircle } from "lucide-react";
 import z from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
+import { confirmEmail } from "#/lib/api/generated/endpoints";
+import type { ApiError } from "#/lib/types/error-types";
 
 const emailConfirmationSearchSchema = z.object({
   userId: z.string().min(1, "User ID é obrigatório"),
@@ -27,12 +28,10 @@ function RouteComponent() {
   const { isLoading, isError } = useQuery({
     queryKey: ["query-confirm-email", userId, token],
     queryFn: async () => {
-      const { response, error } = await api.GET("/auth/confirm-email", {
-        params: { query: { Token: token, UserId: userId } },
-      });
-
-      if (!response.ok && error) {
-        notifyError(error);
+      try {
+        await confirmEmail({ Token: token, UserId: userId });
+      } catch (error) {
+        notifyError(error as ApiError);
         setTimeout(() => navigate({ to: "/", replace: true }), 3000);
         throw new Error("Falha ao confirmar email.");
       }

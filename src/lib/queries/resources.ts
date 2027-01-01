@@ -5,12 +5,23 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteResourceAdminDelete,
+  getResource,
+  getResourceReserveAvailabilityResourceId,
+  patchResourceAdminEdit,
+  postResourceAdminCreate,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AdminDeleteRequestDTO,
+  ResourceCreateRequestDTO,
+  ResourceEditRequestDTO,
+  ResourceResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 
-export type Resource = components["schemas"]["ResourceResponseDTO"];
+export type Resource = ResourceResponseDTO;
 
 /** Na edição de uma reserva, as unidades dela não contam como ocupadas. */
 export type ReserveExclusion = {
@@ -92,9 +103,7 @@ export function useResources(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/resource", {
-          params: {
-            query: {
+        getResource({
               Name: name || undefined,
               SearchQuery: search || undefined,
               Enabled: enabled,
@@ -112,10 +121,7 @@ export function useResources(
               ExcludeResourceReserveId: hasPeriod
                 ? exclude?.resourceReserveId
                 : undefined,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar recursos.",
       ),
     enabled: options.enabled ?? true,
@@ -133,19 +139,13 @@ async function fetchAvailability(
   exclude: ReserveExclusion | undefined,
   signal: AbortSignal,
 ): Promise<ScheduleAvailability> {
-  const rows = unwrapList(
-    await api.GET("/resource-reserve/availability/{resourceId}", {
-      params: {
-        path: { resourceId },
-        query: {
+  const rows = await unwrapList(
+    getResourceReserveAvailabilityResourceId(resourceId, {
           StartAt: startAt,
           EndAt: endAt,
           ExcludeSpaceReserveId: exclude?.spaceReserveId,
           ExcludeResourceReserveId: exclude?.resourceReserveId,
-        },
-      },
-      signal,
-    }),
+        }, { signal }),
     "Erro ao buscar a disponibilidade do recurso.",
   );
   return new Map(
@@ -200,8 +200,8 @@ export function useCreateResource() {
 
   return useMutation({
     mutationFn: async (
-      body: components["schemas"]["ResourceCreateRequestDTO"],
-    ) => assertOk(await api.POST("/resource/admin/create", { body })),
+      body: ResourceCreateRequestDTO,
+    ) => assertOk(postResourceAdminCreate(body)),
     onSuccess: () => {
       notifySuccess("Recurso criado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: resourceKeys.all });
@@ -214,8 +214,8 @@ export function useEditResource() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["ResourceEditRequestDTO"]) =>
-      assertOk(await api.PATCH("/resource/admin/edit", { body })),
+    mutationFn: async (body: ResourceEditRequestDTO) =>
+      assertOk(patchResourceAdminEdit(body)),
     onSuccess: () => {
       notifySuccess("Recurso editado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: resourceKeys.all });
@@ -232,8 +232,8 @@ export function useDeleteResource() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["AdminDeleteRequestDTO"]) =>
-      assertOk(await api.DELETE("/resource/admin/delete", { body })),
+    mutationFn: async (body: AdminDeleteRequestDTO) =>
+      assertOk(deleteResourceAdminDelete(body)),
     onSuccess: () => {
       notifySuccess("Recurso excluído permanentemente.");
       return queryClient.invalidateQueries();

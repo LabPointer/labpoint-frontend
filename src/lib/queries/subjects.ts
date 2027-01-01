@@ -4,12 +4,22 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteSubjectAdminDelete,
+  getSubject,
+  patchSubjectAdminEdit,
+  postSubjectAdminCreate,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AdminDeleteRequestDTO,
+  SubjectCreateRequestDTO,
+  SubjectEditRequestDTO,
+  SubjectResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 
-export type Subject = components["schemas"]["SubjectResponseDTO"];
+export type Subject = SubjectResponseDTO;
 export type SubjectParams = {
   name?: string;
   enabled?: boolean;
@@ -38,17 +48,12 @@ export function useSubjects(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/subject", {
-          params: {
-            query: {
+        getSubject({
               Name: name || undefined,
               Enabled: enabled,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar matérias.",
       ),
     enabled: options.enabled ?? true,
@@ -61,8 +66,8 @@ export function useCreateSubject() {
 
   return useMutation({
     mutationFn: async (
-      body: components["schemas"]["SubjectCreateRequestDTO"],
-    ) => assertOk(await api.POST("/subject/admin/create", { body })),
+      body: SubjectCreateRequestDTO,
+    ) => assertOk(postSubjectAdminCreate(body)),
     onSuccess: () => {
       notifySuccess("Matéria criada com sucesso!");
       return queryClient.invalidateQueries({ queryKey: subjectKeys.all });
@@ -75,8 +80,8 @@ export function useEditSubject() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["SubjectEditRequestDTO"]) =>
-      assertOk(await api.PATCH("/subject/admin/edit", { body })),
+    mutationFn: async (body: SubjectEditRequestDTO) =>
+      assertOk(patchSubjectAdminEdit(body)),
     onSuccess: () => {
       notifySuccess("Matéria editada com sucesso!");
       return queryClient.invalidateQueries({ queryKey: subjectKeys.all });
@@ -93,8 +98,8 @@ export function useDeleteSubject() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["AdminDeleteRequestDTO"]) =>
-      assertOk(await api.DELETE("/subject/admin/delete", { body })),
+    mutationFn: async (body: AdminDeleteRequestDTO) =>
+      assertOk(deleteSubjectAdminDelete(body)),
     onSuccess: () => {
       notifySuccess("Matéria excluída permanentemente.");
       return queryClient.invalidateQueries();
