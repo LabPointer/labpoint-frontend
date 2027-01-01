@@ -4,12 +4,22 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteScheduleAdminDelete,
+  getSchedule,
+  patchScheduleAdminEdit,
+  postScheduleAdminCreate,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AdminDeleteRequestDTO,
+  ScheduleCreateRequestDTO,
+  ScheduleEditRequestDTO,
+  ScheduleResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 
-export type Schedule = components["schemas"]["ScheduleResponseDTO"];
+export type Schedule = ScheduleResponseDTO;
 export type ScheduleParams = {
   shift?: number;
   enabled?: boolean;
@@ -82,19 +92,14 @@ export function useSchedules(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/schedule", {
-          params: {
-            query: {
+        getSchedule({
               shift,
               Enabled: enabled,
               StartAt: startAt,
               EndAt: endAt,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar horários.",
       ),
     enabled: options.enabled ?? true,
@@ -107,8 +112,8 @@ export function useCreateSchedule() {
 
   return useMutation({
     mutationFn: async (
-      body: components["schemas"]["ScheduleCreateRequestDTO"],
-    ) => assertOk(await api.POST("/schedule/admin/create", { body })),
+      body: ScheduleCreateRequestDTO,
+    ) => assertOk(postScheduleAdminCreate(body)),
     onSuccess: () => {
       notifySuccess("Horário criado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: scheduleKeys.all });
@@ -121,8 +126,8 @@ export function useEditSchedule() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["ScheduleEditRequestDTO"]) =>
-      assertOk(await api.PATCH("/schedule/admin/edit", { body })),
+    mutationFn: async (body: ScheduleEditRequestDTO) =>
+      assertOk(patchScheduleAdminEdit(body)),
     onSuccess: () => {
       notifySuccess("Horário editado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: scheduleKeys.all });
@@ -139,8 +144,8 @@ export function useDeleteSchedule() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["AdminDeleteRequestDTO"]) =>
-      assertOk(await api.DELETE("/schedule/admin/delete", { body })),
+    mutationFn: async (body: AdminDeleteRequestDTO) =>
+      assertOk(deleteScheduleAdminDelete(body)),
     onSuccess: () => {
       notifySuccess("Horário excluído permanentemente.");
       return queryClient.invalidateQueries();

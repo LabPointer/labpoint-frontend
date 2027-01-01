@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ResendEmailConfirmationForm } from "#/components/ResendEmailConfirmation";
-import { api } from "#/lib/utils/restapi";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { useState } from "react";
+import { postAuthResendConfirmation } from "#/lib/api/generated/endpoints";
+import type { ApiError } from "#/lib/types/error-types";
 
 export const Route = createFileRoute("/_public/resend-email-confirmation")({
   component: RouteComponent,
@@ -15,14 +16,13 @@ function RouteComponent() {
 
   async function handleOnSubmitForm(email: string) {
     setIsSubmitting(true);
-    const { response, error } = await api.POST("/auth/resend-confirmation", {
-      body: { email },
-    });
-    setIsSubmitting(false);
-
-    if (!response.ok && error) {
-      notifyError(error);
+    try {
+      await postAuthResendConfirmation({ email });
+    } catch (error) {
+      notifyError(error as ApiError);
       return;
+    } finally {
+      setIsSubmitting(false);
     }
 
     setIsRedirecting(true);

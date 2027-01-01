@@ -4,12 +4,22 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteSpaceAdminDelete,
+  getSpace,
+  patchSpaceAdminEdit,
+  postSpaceAdminCreate,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AdminDeleteRequestDTO,
+  SpaceCreateRequestDTO,
+  SpaceEditRequestDTO,
+  SpaceResponseDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 
-export type Space = components["schemas"]["SpaceResponseDTO"];
+export type Space = SpaceResponseDTO;
 export type SpaceParams = {
   search?: string;
   subjects?: number[];
@@ -63,9 +73,7 @@ export function useSpaces(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/space", {
-          params: {
-            query: {
+        getSpace({
               SearchQuery: search || undefined,
               Subjects: subjects?.length ? subjects : undefined,
               Resources: resources?.length ? resources : undefined,
@@ -76,10 +84,7 @@ export function useSpaces(
               Schedules: schedules?.length ? schedules : undefined,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar espaços.",
       ),
     enabled: options.enabled ?? true,
@@ -91,8 +96,8 @@ export function useCreateSpace() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["SpaceCreateRequestDTO"]) =>
-      assertOk(await api.POST("/space/admin/create", { body })),
+    mutationFn: async (body: SpaceCreateRequestDTO) =>
+      assertOk(postSpaceAdminCreate(body)),
     onSuccess: () => {
       notifySuccess("Espaço criado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: spaceKeys.all });
@@ -105,8 +110,8 @@ export function useEditSpace() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["SpaceEditRequestDTO"]) =>
-      assertOk(await api.PATCH("/space/admin/edit", { body })),
+    mutationFn: async (body: SpaceEditRequestDTO) =>
+      assertOk(patchSpaceAdminEdit(body)),
     onSuccess: () => {
       notifySuccess("Espaço editado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: spaceKeys.all });
@@ -123,8 +128,8 @@ export function useDeleteSpace() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (body: components["schemas"]["AdminDeleteRequestDTO"]) =>
-      assertOk(await api.DELETE("/space/admin/delete", { body })),
+    mutationFn: async (body: AdminDeleteRequestDTO) =>
+      assertOk(deleteSpaceAdminDelete(body)),
     onSuccess: () => {
       notifySuccess("Espaço excluído permanentemente.");
       return queryClient.invalidateQueries();

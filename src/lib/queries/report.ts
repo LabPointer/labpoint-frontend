@@ -3,7 +3,10 @@ import { unwrap } from "#/lib/utils/api-result";
 import type { MonthYearPeriod } from "#/lib/utils/month-year";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { toReportData, toResourceReportData } from "#/lib/utils/report";
-import { api } from "#/lib/utils/restapi";
+import {
+  getReport,
+  getReportResources,
+} from "#/lib/api/generated/endpoints";
 
 export const reportKeys = {
   all: ["report"] as const,
@@ -27,18 +30,13 @@ async function fetchReport(
   signal?: AbortSignal,
 ) {
   return unwrap(
-    await api.GET("/report", {
-      params: {
-        query: {
+    getReport({
           FromYear: from.year,
           FromMonth: from.month + 1,
           ToYear: to.year,
           ToMonth: to.month + 1,
           Refresh: refresh || undefined,
-        },
-      },
-      signal,
-    }),
+        }, { signal }),
     "Erro ao gerar o relatório.",
   );
 }
@@ -77,18 +75,13 @@ async function fetchResourceReport(
   signal?: AbortSignal,
 ) {
   return unwrap(
-    await api.GET("/report/resources", {
-      params: {
-        query: {
+    getReportResources({
           FromYear: from.year,
           FromMonth: from.month + 1,
           ToYear: to.year,
           ToMonth: to.month + 1,
           Refresh: refresh || undefined,
-        },
-      },
-      signal,
-    }),
+        }, { signal }),
     "Erro ao gerar o relatório de recursos.",
   );
 }

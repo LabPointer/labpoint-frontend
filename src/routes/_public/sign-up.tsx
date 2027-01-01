@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { SignUpForm } from "@/components/SignUpForm";
-import { api } from "#/lib/utils/restapi";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { useState } from "react";
+import { postAuthSignUp } from "#/lib/api/generated/endpoints";
+import type { ApiError } from "#/lib/types/error-types";
 
 export const Route = createFileRoute("/_public/sign-up")({
   component: RouteComponent,
@@ -20,14 +21,13 @@ function RouteComponent() {
     password: string,
   ) {
     setIsSubmitting(true);
-    const { response, error } = await api.POST("/auth/sign-up", {
-      body: { username: name, registration, email, password },
-    });
-    setIsSubmitting(false);
-
-    if (!response.ok && error) {
-      notifyError(error);
+    try {
+      await postAuthSignUp({ username: name, registration, email, password });
+    } catch (error) {
+      notifyError(error as ApiError);
       return;
+    } finally {
+      setIsSubmitting(false);
     }
 
     setIsRedirecting(true);

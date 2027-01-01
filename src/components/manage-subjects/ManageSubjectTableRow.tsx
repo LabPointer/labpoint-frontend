@@ -1,7 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Pencil } from "lucide-react";
-import { ApiError } from "#/lib/types/error-types";
-import { useApi } from "#/lib/utils/restapi";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import {
@@ -14,36 +12,27 @@ import {
   TableRow,
 } from "../ui/table";
 import type { SubjectFilters } from "./ManageSubjectSearchBar";
+import { getSubject } from "#/lib/api/generated/endpoints";
+import { unwrapList } from "#/lib/utils/api-result";
 
 export type ManageSubjectTableRowProps = {
   props: SubjectFilters;
   onEdit: (data: { id: number; name: string; enabled: boolean }) => void;
 };
 
-const api = useApi();
-
 function subjectQuery(filters: SubjectFilters) {
   const query = useSuspenseQuery({
     queryKey: ["subject-data", filters.search, filters.enabled],
     queryFn: async () => {
-      const res = await api.GET("/subject", {
-        params: {
-          query: {
+      return unwrapList(
+        getSubject({
             Name: filters.search.length > 0 ? filters.search : undefined,
             Enabled: filters.enabled,
             Limit: 30,
             Offset: 0,
-          },
-        },
-      });
-
-      const { response, data, error } = res;
-
-      if (!response.ok && error) {
-        throw new ApiError(error.message, response.status, error.logout);
-      }
-
-      return data ?? [];
+          }),
+        "Erro ao carregar dados.",
+      );
     },
   });
 

@@ -23,7 +23,8 @@ import {
 import { useDebounce } from "ahooks";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError } from "#/lib/types/error-types";
-import { useApi } from "#/lib/utils/restapi";
+import { getSubject } from "#/lib/api/generated/endpoints";
+import { unwrapList } from "#/lib/utils/api-result";
 
 export type UserSearchFilters = {
   searchQuery: string;
@@ -49,36 +50,21 @@ const statusRecord: Record<string, boolean | undefined> = {
   Inativo: false,
 };
 
-const api = useApi();
-
 function subjectQuery(name: string) {
   const debouncedName = useDebounce(name, { wait: 500 });
 
   const query = useQuery({
     queryKey: ["subject-data", debouncedName],
     queryFn: async () => {
-      const res = await api.GET("/subject", {
-        params: {
-          query: {
+      return unwrapList(
+        getSubject({
             Name: debouncedName.length > 0 ? debouncedName : undefined,
             Offset: 0,
             Limit: 20,
             Enabled: true,
-          },
-        },
-      });
-
-      const { response, data, error } = res;
-
-      if (!response.ok && error) {
-        throw new ApiError(
-          "Erro ao buscar matérias.",
-          response.status,
-          error?.logout ?? false,
-        );
-      }
-
-      return data ?? [];
+          }),
+        "Erro ao buscar matérias.",
+      );
     },
   });
 

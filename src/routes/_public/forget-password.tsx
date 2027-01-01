@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ForgetPasswordForm } from "@/components/ForgetPasswordForm";
-import { api } from "#/lib/utils/restapi";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { useState } from "react";
+import { postAuthForgotPassword } from "#/lib/api/generated/endpoints";
+import type { ApiError } from "#/lib/types/error-types";
 
 export const Route = createFileRoute("/_public/forget-password")({
   component: RouteComponent,
@@ -15,14 +16,13 @@ function RouteComponent() {
 
   async function handleOnSubmitForm(email: string) {
     setIsSubmitting(true);
-    const { response, error } = await api.POST("/auth/forgot-password", {
-      body: { email },
-    });
-    setIsSubmitting(false);
-
-    if (!response.ok && error) {
-      notifyError(error);
+    try {
+      await postAuthForgotPassword({ email });
+    } catch (error) {
+      notifyError(error as ApiError);
       return;
+    } finally {
+      setIsSubmitting(false);
     }
 
     setIsRedirecting(true);

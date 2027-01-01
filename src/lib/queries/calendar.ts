@@ -4,16 +4,29 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteCalendarAdminHolidayHolidayId,
+  getCalendarAdminAffected,
+  getCalendarDays,
+  postCalendarAdminHoliday,
+  postCalendarAdminRelease,
+  postCalendarAdminRevoke,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AffectedReservesResponseDTO,
+  CalendarDayResponseDTO,
+  HolidayCreateRequestDTO,
+  HolidayResponseDTO,
+  RevokeDateRequestDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrap, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 import { invalidateReservations, toApiDate } from "./reserves";
 
-export type CalendarDay = components["schemas"]["CalendarDayResponseDTO"];
-export type Holiday = components["schemas"]["HolidayResponseDTO"];
+export type CalendarDay = CalendarDayResponseDTO;
+export type Holiday = HolidayResponseDTO;
 export type AffectedReserves =
-  components["schemas"]["AffectedReservesResponseDTO"];
+  AffectedReservesResponseDTO;
 
 /** Valores de `EHolidaySource` no backend (Models/Types.cs). */
 export const HOLIDAY_SOURCE = {
@@ -57,10 +70,7 @@ export function useCalendarDays(
     queryKey: calendarKeys.days(startAt, endAt),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/calendar/days", {
-          params: { query: { StartAt: startAt, EndAt: endAt } },
-          signal,
-        }),
+        getCalendarDays({ StartAt: startAt, EndAt: endAt }, { signal }),
         "Erro ao carregar o calendário.",
       ),
     enabled: options.enabled ?? true,
@@ -75,10 +85,7 @@ export function useAffectedReserves(date: string | null) {
     queryKey: calendarKeys.affected(date ?? ""),
     queryFn: async ({ signal }) =>
       unwrap(
-        await api.GET("/calendar/admin/affected", {
-          params: { query: { date: date ?? "" } },
-          signal,
-        }),
+        getCalendarAdminAffected({ date: date ?? "" }, { signal }),
         "Erro ao buscar as reservas do dia.",
       ),
     enabled: date !== null,
@@ -99,7 +106,7 @@ export function useReleaseDates() {
   const invalidate = useInvalidateCalendar();
   return useMutation({
     mutationFn: async (dates: string[]) =>
-      assertOk(await api.POST("/calendar/admin/release", { body: { dates } })),
+      assertOk(postCalendarAdminRelease({ dates })),
     onSuccess: (_, dates) => {
       notifySuccess(
         dates.length === 1
@@ -115,8 +122,8 @@ export function useReleaseDates() {
 export function useRevokeDate() {
   const invalidate = useInvalidateCalendar();
   return useMutation({
-    mutationFn: async (body: components["schemas"]["RevokeDateRequestDTO"]) =>
-      assertOk(await api.POST("/calendar/admin/revoke", { body })),
+    mutationFn: async (body: RevokeDateRequestDTO) =>
+      assertOk(postCalendarAdminRevoke(body)),
     onSuccess: (_, body) => {
       notifySuccess(
         body.keepReserves
@@ -133,8 +140,8 @@ export function useAddHoliday() {
   const invalidate = useInvalidateCalendar();
   return useMutation({
     mutationFn: async (
-      body: components["schemas"]["HolidayCreateRequestDTO"],
-    ) => assertOk(await api.POST("/calendar/admin/holiday", { body })),
+      body: HolidayCreateRequestDTO,
+    ) => assertOk(postCalendarAdminHoliday(body)),
     onSuccess: () => {
       notifySuccess("Feriado cadastrado.");
       return invalidate();
@@ -148,9 +155,7 @@ export function useRemoveHoliday() {
   return useMutation({
     mutationFn: async (holidayId: number) =>
       assertOk(
-        await api.DELETE("/calendar/admin/holiday/{holidayId}", {
-          params: { path: { holidayId } },
-        }),
+        deleteCalendarAdminHolidayHolidayId(holidayId),
       ),
     onSuccess: () => {
       notifySuccess("Feriado removido.");

@@ -1,9 +1,10 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { SignInForm } from "@/components/SignInForm";
 import { getClientSession } from "#/lib/client/session";
-import { api } from "#/lib/utils/restapi";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
 import { useState } from "react";
+import { postAuthSignIn } from "#/lib/api/generated/endpoints";
+import type { ApiError } from "#/lib/types/error-types";
 
 export const Route = createFileRoute("/_public/")({ component: Home });
 
@@ -18,26 +19,21 @@ function Home() {
     rememberMe: boolean,
   ) {
     setIsSubmitting(true);
-    const { response, error } = await api.POST("/auth/sign-in", {
-      body: { registration, password, rememberMe },
-    });
-    setIsSubmitting(false);
-
-    if (!response.ok) {
-      notifyError(
-        error ?? {
-          statusCode: response.status,
-          message: "Erro ao fazer login.",
-          logout: false,
-        },
-      );
+    try {
+      await postAuthSignIn({ registration, password, rememberMe });
+    } catch (error) {
+      const apiError = error as ApiError;
+      apiError.message ||= "Erro ao fazer login.";
+      notifyError(apiError);
       return;
+    } finally {
+      setIsSubmitting(false);
     }
 
     if (!getClientSession()) {
       setIsRedirecting(false);
       notifyError({
-        statusCode: response.status,
+        statusCode: 200,
         message:
           "O login foi aceito, mas a sessão não foi encontrada no cookie auth-info.",
         logout: false,
@@ -50,7 +46,7 @@ function Home() {
     if (router.state.location.pathname !== "/space-reserve") {
       setIsRedirecting(false);
       notifyError({
-        statusCode: response.status,
+        statusCode: 200,
         message:
           "A sessão foi lida, mas não foi possível abrir a página de reservas.",
         logout: false,

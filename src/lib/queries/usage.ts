@@ -5,16 +5,34 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { components } from "#/lib/utils/api";
+import {
+  getUsageAdmin,
+  getUsageMine,
+  getUsageReserveResourceResourceReserveId,
+  getUsageReserveSpaceSpaceReserveId,
+  getUsageTokenToken,
+  postUsageAdminUsageIdCheckOut,
+  postUsageTokenTokenCheckIn,
+  postUsageTokenTokenCheckOut,
+  postUsageUsageIdCheckIn,
+  postUsageUsageIdCheckOut,
+  putUsageAdminUsageIdEntries,
+  putUsageUsageIdEntries,
+} from "#/lib/api/generated/endpoints";
+import type {
+  UsageEntriesRequestDTO,
+  UsageEntryResponseDTO,
+  UsageSessionResponseDTO,
+  UsageSummaryDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrap, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 import { invalidateReservations, reserveKeys } from "./reserves";
 
-export type UsageSession = components["schemas"]["UsageSessionResponseDTO"];
-export type UsageEntry = components["schemas"]["UsageEntryResponseDTO"];
-export type UsageEntriesBody = components["schemas"]["UsageEntriesRequestDTO"];
-export type UsageSummary = components["schemas"]["UsageSummaryDTO"];
+export type UsageSession = UsageSessionResponseDTO;
+export type UsageEntry = UsageEntryResponseDTO;
+export type UsageEntriesBody = UsageEntriesRequestDTO;
+export type UsageSummary = UsageSummaryDTO;
 
 /** Valores de `EUsageStatus` no backend (Models/Types.cs). */
 export const USAGE_STATUS = {
@@ -125,10 +143,7 @@ export function useUsageByToken(token: string) {
     queryKey: usageKeys.token(token),
     queryFn: async ({ signal }) =>
       unwrap(
-        await api.GET("/usage/token/{token}", {
-          params: { path: { token } },
-          signal,
-        }),
+        getUsageTokenToken(token, { signal }),
         "Link inválido ou expirado.",
       ),
     retry: false,
@@ -140,10 +155,7 @@ export function useTokenCheckIn(token: string) {
   return useMutation({
     mutationFn: async (body: UsageEntriesBody) =>
       assertOk(
-        await api.POST("/usage/token/{token}/check-in", {
-          params: { path: { token } },
-          body,
-        }),
+        postUsageTokenTokenCheckIn(token, body),
       ),
     onSuccess: () => {
       notifySuccess("Check-in confirmado!");
@@ -158,10 +170,7 @@ export function useTokenCheckOut(token: string) {
   return useMutation({
     mutationFn: async (body: UsageEntriesBody) =>
       assertOk(
-        await api.POST("/usage/token/{token}/check-out", {
-          params: { path: { token } },
-          body,
-        }),
+        postUsageTokenTokenCheckOut(token, body),
       ),
     onSuccess: () => {
       notifySuccess("Check-out confirmado!");
@@ -183,18 +192,13 @@ export function useMyUsages(
     queryKey: usageKeys.mine({ statuses, startAt, endAt, limit, offset }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/usage/mine", {
-          params: {
-            query: {
+        getUsageMine({
               Statuses: statuses?.length ? statuses : undefined,
               StartAt: startAt,
               EndAt: endAt,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar as sessões de uso.",
       ),
     enabled: options.enabled ?? true,
@@ -210,10 +214,7 @@ export function useCheckIn() {
   return useMutation({
     mutationFn: async ({ usageId, body }: UsageMutationArgs) =>
       assertOk(
-        await api.POST("/usage/{usageId}/check-in", {
-          params: { path: { usageId } },
-          body,
-        }),
+        postUsageUsageIdCheckIn(usageId, body),
       ),
     onSuccess: () => {
       notifySuccess("Check-in confirmado!");
@@ -228,10 +229,7 @@ export function useSaveUsageEntries() {
   return useMutation({
     mutationFn: async ({ usageId, body }: UsageMutationArgs) =>
       assertOk(
-        await api.PUT("/usage/{usageId}/entries", {
-          params: { path: { usageId } },
-          body,
-        }),
+        putUsageUsageIdEntries(usageId, body),
       ),
     onSuccess: () => {
       notifySuccess("Relatório salvo.");
@@ -246,10 +244,7 @@ export function useCheckOut() {
   return useMutation({
     mutationFn: async ({ usageId, body }: UsageMutationArgs) =>
       assertOk(
-        await api.POST("/usage/{usageId}/check-out", {
-          params: { path: { usageId } },
-          body,
-        }),
+        postUsageUsageIdCheckOut(usageId, body),
       ),
     onSuccess: () => {
       notifySuccess("Check-out confirmado!");
@@ -269,17 +264,11 @@ export async function fetchReserveUsage(
 ) {
   return kind === "space"
     ? unwrapList(
-        await api.GET("/usage/reserve/space/{spaceReserveId}", {
-          params: { path: { spaceReserveId: reserveId } },
-          signal,
-        }),
+        getUsageReserveSpaceSpaceReserveId(reserveId, { signal }),
         "Erro ao buscar o relatório de uso.",
       )
     : unwrapList(
-        await api.GET("/usage/reserve/resource/{resourceReserveId}", {
-          params: { path: { resourceReserveId: reserveId } },
-          signal,
-        }),
+        getUsageReserveResourceResourceReserveId(reserveId, { signal }),
         "Erro ao buscar o relatório de uso.",
       );
 }
@@ -324,9 +313,7 @@ export function useAdminUsages(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/usage/admin", {
-          params: {
-            query: {
+        getUsageAdmin({
               StartAt: startAt,
               EndAt: endAt,
               Statuses: statuses?.length ? statuses : undefined,
@@ -334,10 +321,7 @@ export function useAdminUsages(
               AccountIds: accountIds?.length ? accountIds : undefined,
               Limit: limit,
               Offset: offset,
-            },
-          },
-          signal,
-        }),
+            }, { signal }),
         "Erro ao buscar as sessões de uso.",
       ),
     enabled: options.enabled ?? true,
@@ -351,10 +335,7 @@ export function useAdminSaveUsageEntries() {
   return useMutation({
     mutationFn: async ({ usageId, body }: UsageMutationArgs) =>
       assertOk(
-        await api.PUT("/usage/admin/{usageId}/entries", {
-          params: { path: { usageId } },
-          body,
-        }),
+        putUsageAdminUsageIdEntries(usageId, body),
       ),
     onSuccess: () => {
       notifySuccess("Relatório atualizado.");
@@ -369,10 +350,7 @@ export function useAdminCheckOut() {
   return useMutation({
     mutationFn: async ({ usageId, body }: UsageMutationArgs) =>
       assertOk(
-        await api.POST("/usage/admin/{usageId}/check-out", {
-          params: { path: { usageId } },
-          body,
-        }),
+        postUsageAdminUsageIdCheckOut(usageId, body),
       ),
     onSuccess: () => {
       notifySuccess("Check-out encerrado.");

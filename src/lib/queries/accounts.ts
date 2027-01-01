@@ -5,10 +5,21 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import type { components } from "#/lib/utils/api";
+import {
+  deleteAccountAdminDelete,
+  getAccountAdmin,
+  getAccountMe,
+  patchAccountAdminEdit,
+  patchAccountEdit,
+} from "#/lib/api/generated/endpoints";
+import type {
+  AccountEditRequestDTO,
+  AccountResponseDTO,
+  AdminAccountDeleteRequestDTO,
+  AdminAccountEditRequestDTO,
+} from "#/lib/api/generated/model";
 import { assertOk, unwrap, unwrapList } from "#/lib/utils/api-result";
 import { notifyError, notifySuccess } from "#/lib/utils/notify";
-import { api } from "#/lib/utils/restapi";
 
 /**
  * Cargos na ordem do enum do backend (EAccountRole): o índice do array é o valor enviado/recebido.
@@ -34,7 +45,7 @@ export function roleLabel(role: number | undefined) {
   return role === undefined ? "—" : (ROLE_LABELS[role] ?? "—");
 }
 
-export type Account = components["schemas"]["AccountResponseDTO"];
+export type Account = AccountResponseDTO;
 
 export type AccountParams = {
   search?: string;
@@ -62,14 +73,14 @@ export function useMe() {
     queryKey: accountKeys.me(),
     queryFn: async ({ signal }) =>
       unwrap(
-        await api.GET("/account/@me", { signal }),
+        getAccountMe({ signal }),
         "Erro ao carregar seu perfil.",
       ),
   });
 }
 
 export type MyAccountEditPayload = Partial<
-  components["schemas"]["AccountEditRequestDTO"]
+  AccountEditRequestDTO
 >;
 
 /**
@@ -86,7 +97,7 @@ export function useEditMyAccount() {
       subjectId = null,
     }: MyAccountEditPayload) =>
       unwrap(
-        await api.PATCH("/account/edit", { body: { username, subjectId } }),
+        patchAccountEdit({ username, subjectId }),
         "Erro ao atualizar perfil.",
       ),
     onSuccess: async (account) => {
@@ -123,19 +134,15 @@ export function useAccounts(
     }),
     queryFn: async ({ signal }) =>
       unwrapList(
-        await api.GET("/account/admin", {
-          params: {
-            query: {
+        getAccountAdmin({
               SearchQuery: search || undefined,
               Role: role,
               Enabled: enabled,
               SubjectId: subjectId,
               Limit: limit,
-              Page: page,
-            },
-          },
-          signal,
-        }),
+              // `Page` não aparece na spec do backend; mantido como era. Confirmar na API.
+              ...({ Page: page } as object),
+            }, { signal }),
         "Erro ao buscar usuários.",
       ),
     enabled: options.enabled ?? true,
@@ -177,14 +184,14 @@ export function useAccountsPage(
 }
 
 export type AccountEditPayload =
-  components["schemas"]["AdminAccountEditRequestDTO"];
+  AdminAccountEditRequestDTO;
 
 export function useEditAccount() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async (body: AccountEditPayload) =>
-      assertOk(await api.PATCH("/account/admin/edit", { body })),
+      assertOk(patchAccountAdminEdit(body)),
     onSuccess: () => {
       notifySuccess("Usuário editado com sucesso!");
       return queryClient.invalidateQueries({ queryKey: accountKeys.all });
@@ -202,8 +209,8 @@ export function useDeleteAccount() {
 
   return useMutation({
     mutationFn: async (
-      body: components["schemas"]["AdminAccountDeleteRequestDTO"],
-    ) => assertOk(await api.DELETE("/account/admin/delete", { body })),
+      body: AdminAccountDeleteRequestDTO,
+    ) => assertOk(deleteAccountAdminDelete(body)),
     onSuccess: () => {
       notifySuccess("Usuário excluído permanentemente.");
       return queryClient.invalidateQueries();
